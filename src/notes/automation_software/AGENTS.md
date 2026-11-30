@@ -25,6 +25,13 @@ your audience could ask followups, and
 only provide the most important bits from which your audience can come up with
 the followups if need be.
 
+Discussions between agents and the human are a question-heavy conversation,
+the primary way agents interact with the human:
+descriptions kept short, and high level with abstractions, and
+bunches of questions, which lead to more explanations and questions.
+This way, it's easier to process, but also more lively.
+E.g., ask the human questions to try to come up with research ideas.
+
 Exploit first-principles thinking.
 Start from the highest level picture, reason about the basics, and
 recursively break down into details as needed.
