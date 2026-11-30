@@ -136,6 +136,12 @@ almost always very outdated."
     than a day is confirmed with its owning agent or withdrawn
 - messages the human only for what the ordering cannot say, e.g. deadlines
 
+🧑 "AMH is designed to have agents look at logs and records of human words, not
+agent output. The logs only store what I said. Not what agent said, and the
+insight is that what the human comment set is enough."
+🤖 so to find what the human wants or still waits on, read the human's words in
+the task records; do not mine agent output
+
 Human messages must describe the actual request, decision, or task in
 plain words; file paths, mail UIDs, and line numbers are source refs,
 not descriptions, and should be avoided.
