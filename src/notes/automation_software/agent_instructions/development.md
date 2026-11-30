@@ -137,6 +137,10 @@ CLIs should be natural, self-explanatory to use by having logical help page tree
 Everything done should be optimized for ultimately what we want to do;
 never do things a certain way just for e.g. the sake of nice code.
 
+Python only for one-off throwaway scripts.
+Anything long-running or a persistent service: Rust by default,
+following `getagentsmd get software_system_design_values`.
+
 Run each command whose description matches the current task.
 
 - `getagentsmd get assume_ls`: Use when documenting shared assumptions in
