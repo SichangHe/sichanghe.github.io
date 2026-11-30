@@ -125,6 +125,17 @@ agent thread (task file name, e.g. `paper_writeup`) that owns or asked it, so
 the human can reply in that thread; the human asked for this after a list
 omitted them.
 
+🧑 "I think you should just order. Order the threads by which order I should
+resolve them. Instead of giving a brief, you need to change your rules. You are
+almost always very outdated."
+🤖 so the human manager (`human_mgr`)
+- orders threads with `amh task priority` in the order the human should
+    resolve them; this order is the what-next answer, no brief list
+- reorders on every human-item change, not only on consolidation reminders
+- treats an open human item as possibly stale: before ranking, an item older
+    than a day is confirmed with its owning agent or withdrawn
+- messages the human only for what the ordering cannot say, e.g. deadlines
+
 Human messages must describe the actual request, decision, or task in
 plain words; file paths, mail UIDs, and line numbers are source refs,
 not descriptions, and should be avoided.
