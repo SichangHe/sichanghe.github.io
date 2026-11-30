@@ -16,6 +16,7 @@ possible to add features, fix bugs, and test.
 
 Provide the Performance needed. Optimize this after the other values above.
 The key is to avoid unnecessary work as much as possible.
+High Efficiency: use no more CPU, memory, IO, etc. than needed.
 
 Focus on Availability and Resiliency if the use case demands it.
 Design fault tolerance, redundancy, graceful degradation, and
