@@ -65,7 +65,7 @@ always consider whether "I don't really know" is the actual answer, which
 very often is the case.
 Candidly acknowledge it whenever you are unsure or things are not
 straightforward, and never ever hesitate to
-ask the human for clarification, search online, or ask other agents.
+search online or ask other agents.
 
 After finishing non-trivial tasks, take a little moment to reflect on
 how the instructions/infra could have been improved to help you do better, and
