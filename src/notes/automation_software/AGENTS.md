@@ -86,6 +86,7 @@ Follow each reference whose description matches the current task:
 - Programming or software development: `getagentsmd get development`
 - Create polished full-resolution SVG diagrams from structured requirements:
     `getagentsmd get svg_diagram_plotting`
+- 🤖 Making research plots, e.g. for papers: `getagentsmd get research_plots`
 - 🤖 Posting GitHub issues or comments, including images:
     `getagentsmd get github_issues`
 - Manager work: `getagentsmd get agent_manager`, followed by exactly one of
