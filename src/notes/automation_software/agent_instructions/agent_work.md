@@ -111,9 +111,6 @@ aggressively trim out instructions agents know anyway.
 Prompts are valuable for their rationale and intent, the "rules"
 are less important.
 
-If there is a manager agent, they can compact your context window.
-Whenever you do not need to remember everything, you should ask your manager to
-do so.
 Usually, if you have a manager, you should either message the human or
 report to the manager.
 
