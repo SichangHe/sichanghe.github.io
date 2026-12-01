@@ -35,8 +35,6 @@ If a worker reports a manager-process problem, consume it through that
 worker's task file and update manager policy yourself; do not ask the worker to
 inspect manager state.
 
-When a worker task is complete, close it with `amh task close`.
-
 🧑 "We lost pending items for the human because threads were closed. I think
 now there's no need to close threads anymore. Unless the task is fully
 finished. That is, we don't need to close threads that are lower priority. We
@@ -58,16 +56,6 @@ the manager MUST keep it and restate them verbatim or refer to them in
 prompts when routing or resuming tasks.
 Agents' prompts have much lower precedence than the human's instructions, and
 MUST NEVER displace human instructions as task goals.
-
-## Dispatch and status
-
-Message an agent you manage with `amh tell agent`.
-If an agent is unclear or unresponsive, ask for a concise report.
-
-Use `amh agent status` for one agent and `amh agent problems` for
-a read-only one-shot problem check.
-The watcher periodically runs the problem check for
-automatic manager-facing notices.
 
 ## Helper commands
 
@@ -96,18 +84,11 @@ current worker status, answer the agent directly.
 The human may record direct conversation with an agent in an md file.
 The manager does nothing about it.
 
-SQLite stores durable queued messages; task Markdown files are generated views
-- use `amh` for messages and task-record changes
-- keep explicit source references with messages
-- prefer manager-mediated relay over direct agent-to-agent channels
-
 For larger work, spawn agents in fresh windows, record dependencies.
 
 Before stopping a non-trivial agent, ask for concise feedback on
 unclear instructions, routing/communication gaps, missing tooling/docs,
 check friction, or whether manager-triggered compaction would have helped.
-Use `amh task close x.md` for normal task closure, TODO movement, and
-worker shutdown.
 If feedback is needed, ask before marking the task done;
 the current helper close path does not collect feedback automatically.
 Preserve task-specific feedback in the task file;
