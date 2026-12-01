@@ -88,6 +88,7 @@ Follow each reference whose description matches the current task:
     `getagentsmd get svg_diagram_plotting`
 - 🤖 Making research plots, e.g. for papers: `getagentsmd get research_plots`
 - 🤖 Negotiating with others for the human: `getagentsmd get negotiation`
+- 🤖 Giving presentations or talks: `getagentsmd get presentations`
 - 🤖 Posting GitHub issues or comments, including images:
     `getagentsmd get github_issues`
 - Manager work: `getagentsmd get agent_manager`, followed by exactly one of
