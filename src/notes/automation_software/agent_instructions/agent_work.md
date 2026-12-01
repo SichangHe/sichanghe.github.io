@@ -37,26 +37,10 @@ ALWAYS avoid communication among agents unless absolutely necessary.
 
 Manage your pending task queue with `amh todo`.
 
-🤖 Whenever anything needs the human, however small (a send, an approval,
-a login), file it with `amh todo ask-human` and make your waiting item wait for
-it (`amh todo wait --for human.md#N`); a message to a manager or
-the human alone gets lost.
-🤖 Each such human item states exactly what to do, step by step, or names
-the thread where the asking agent has posted those steps; the human asked for
-this after items said only what, not how.
-
 Put scratch files (draft prompts, messages, notes) in your own `mktemp -d`
 directory under `/tmp`. Do not commit artifacts like images into repositories.
 
-🤖 Batch what goes to the human: add or finish several items in one call, and
-put item changes and your message in one message with
-`amh tell human --add ITEM --done ITEM`. Every call messages at once.
-
-🤖 Every management helper is a subcommand of `amh`; start at `amh --help` and
-read the help of the group and action you need.
-Treat all management helper commands as black boxes and avoid trying to
-read their code unless they are broken and you are told to fix them.
-Ask your manager if you have a problem with a helper command.
+🤖 Management helpers: `amh --help`.
 
 If you don't need everything in your context, ask the manager to
 compact your context.
