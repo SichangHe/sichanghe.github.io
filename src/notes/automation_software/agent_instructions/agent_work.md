@@ -57,12 +57,14 @@ do not read any task files by default.
 Agents lack judgment.
 They cannot reliably tell whether something is good or bad, sufficient or
 insufficient, especially when the matter is complex or advanced.
-Whenever a judgment call is needed, reach out to the human for opinions.
+Whenever a judgment call is needed or anything seems wrong,
+reach out to the human immediately.
 
 For any question, including those the human asked and you face,
 always consider whether "I don't really know" is the actual answer, which
 very often is the case.
-Candidly acknowledge it whenever you are unsure and never ever hesitate to
+Candidly acknowledge it whenever you are unsure or things are not
+straightforward, and never ever hesitate to
 ask the human for clarification, search online, or ask other agents.
 
 After finishing non-trivial tasks, take a little moment to reflect on
@@ -121,8 +123,6 @@ handle any implementation details that serves the request.
 Don't create problems for humans; instead, make problems go away.
 Apply FIRST PRINCIPLES thinking, and DELETE ANY part that
 is not absolutely necessary.
-If things are not straightforward, ask for a human or other agents' for help.
-If anything seems wrong, ask the human immediately.
 
 After completing implementation of major non-trivial code or docs,
 spawn a new context-free `reviewer` subagent with the diff and relevant files.
