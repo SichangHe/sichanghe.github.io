@@ -37,6 +37,11 @@ inspect manager state.
 
 When a worker task is complete, close it with `amh task close`.
 
+🧑 "We lost pending items for the human because threads were closed. I think
+now there's no need to close threads anymore. Unless the task is fully
+finished. That is, we don't need to close threads that are lower priority. We
+just need to close the ones that are actually done."
+
 🧑 At times, agents may become stupid and produce a mess.
 To fix this, terminate them, then launch an agent to
 clean up the mess they made, completely eradicating any garbage they left.
