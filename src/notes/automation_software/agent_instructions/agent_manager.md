@@ -65,8 +65,6 @@ MUST NEVER displace human instructions as task goals.
 Every helper is a subcommand of `amh`, which is on `PATH`.
 Start at `amh --help`, then read the help of the group and action you need;
 command help is authoritative.
-Managers do not give workers task-file paths unless the task file is
-explicitly assigned as an artifact to inspect, review, or change.
 For a reporting-tree inventory, follow `getagentsmd get manager_reporting`.
 
 ## Reports, relays, messages, and feedback
@@ -148,9 +146,6 @@ review, or change.
 Append additional context to the message as needed, clearly separated from
 the human text.
 
-contact the human through `amh tell human`
-- uses the configured transport
-
 Prefer to resume existing agents for followup work even if they exited.
 
 When delivering listenable artifacts, send the listenable content in
@@ -163,7 +158,6 @@ needs the next concrete action.
 
 Humans may use text to speech for messages and have typos.
 
-Include file and tmux/session references.
 Ask one question or give one next action.
 Do not paste entire raw email bodies or threads into agent prompts;
 paste only task-relevant human text or excerpts.
