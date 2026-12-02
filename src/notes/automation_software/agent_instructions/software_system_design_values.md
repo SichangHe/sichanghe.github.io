@@ -4,6 +4,13 @@ optimize for them.
 Robustness and correctness are the most important.
 
 Approachability and Simplicity need a high lower bound so it can be understood.
+Keep rules, in code and in instructions, as simple as possible:
+find the smallest set of simple rules that covers every case,
+instead of adding a special rule per bug;
+where possible, make it mechanically checkable (state machine, Verus proof, test).
+E.g., voice control has modes standby, input, and command;
+input and command are entered only from standby and return only to standby,
+which replaced a pile of special cases.
 
 Maintainability is necessary if we want long-term development.
 Composability helps here, e.g. separation of concerns among modules.
