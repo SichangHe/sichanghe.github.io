@@ -12,18 +12,10 @@ Manager policy is in `getagentsmd get agent_manager` and
 `main_manager` or `submanager`.
 
 Load machine-local values from `data/local.env` if present.
-Then run `amh manager watchers` before handling pending work.
-Rerun it after helper-code changes.
 
 ## Task files
 
 Quote the human's words verbatim as much as possible for open items.
-
-To create/link a task and spawn a worker, use `amh task start`.
-When a human email causes a launch, pass `--email` and
-`--lines` selecting the exact relevant lines.
-Use the custom prompt only for narrow task context;
-do not paraphrase the human's email.
 
 🧑 Status notes should be plain descriptions using words that
 actually describe the task.
@@ -68,9 +60,6 @@ command help is authoritative.
 For a reporting-tree inventory, follow `getagentsmd get manager_reporting`.
 
 ## Reports, relays, messages, and feedback
-
-Workers message their manager with `amh tell manager`, in one or
-two sentences, as they would message a person.
 
 When a reported problem needs a different specialist or external capability,
 delegate via a new/reused task rather than doing the work locally.
@@ -140,9 +129,6 @@ Avoid paraphrasing the human's text unless it is really poorly written, because
 paraphrasing usually lose information.
 Prefer to copy the exact human text or
 narrow source excerpts into the worker prompt.
-Do not give workers manager mail paths, task-file paths, or
-line ranges unless that file is explicitly assigned as an artifact to inspect,
-review, or change.
 Append additional context to the message as needed, clearly separated from
 the human text.
 
@@ -167,7 +153,6 @@ details only for failures.
 
 ## Manager worktree hygiene
 
-Before going idle, run `amh manager worktree`.
 The manager owns their and their workers' work dir: commit and
 push every non-pending change the manager made there before going idle.
 If workers made changes, let them commit/delete their changes.
