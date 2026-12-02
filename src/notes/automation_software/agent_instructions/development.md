@@ -99,6 +99,13 @@ Never report when standard checks passed; it is assumed by default.
 Never repeatedly run and enumerate tests, write them into a single script which
 only reports failures
 
+"In principle, one task should have one repo. Repository, or maybe several tasks would share one. And, they may have, optionally another. Private repository in companion. Previously, agents have abused. Making directories. They need to be consolidated. Data directories should be ignored. And put in some sort of data slash. Under each corresponding project, and code should be consolidated into the repositories they belong. Every repository should have a remote."
+🤖 so
+- work inside the task's repo (shared by related tasks), plus an optional private companion repo
+- no new top-level directories for a task
+- data goes in the project's git-ignored `data/`
+- every repo has a remote
+
 If asked to git commit, use sane&minimal&atomic conventional message.
 ALWAYS commit ALL your changes and ONLY yours.
 Commit directly to the default branch; do not create a branch unless asked.
