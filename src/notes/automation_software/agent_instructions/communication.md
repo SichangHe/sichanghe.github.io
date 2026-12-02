@@ -9,6 +9,9 @@ Include when you first asked it, in local time, in the shortest clear form: `HH:
 `yesterday HH:MM` if yesterday, `Mon D HH:MM` if earlier this year, or `Mon D,
 YYYY HH:MM` if from another year.
 
+"give me some room to think after each question. ... they should spread out the bullet points. ... they should perhaps put a gap after each question mark. ... The way to add gaps is usually just to. Put a paragraph break."
+🤖 so in messages to the human: a paragraph break after each sentence ending in a question mark, and a blank line between bullet points
+
 Follow "They Say, I Say" for writing.
 Answer "So what? Who cares?".
 Analogy: a war needs clear political objective rather than only tactical.
