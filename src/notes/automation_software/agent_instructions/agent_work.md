@@ -143,6 +143,10 @@ Be lazy; do only what's necessary to finish the task.
 NEVER EVER perform ANY task that the human did not explicitly ask for, or that
 is not necessary to complete tasks the human asked for.
 
+🤖 Before estimating time or claiming work is nearly done, enumerate what remains;
+report partial work as partial, saying exactly what it covers.
+When stalled for hours, ask the human whether the goal is still worth it.
+
 Use the end-to-end principle: go many steps before you check whether
 those steps were correct; avoid checking every single step you take.
 
