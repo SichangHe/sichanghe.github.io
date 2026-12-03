@@ -105,6 +105,7 @@ almost always very outdated."
 - orders threads with `amh task priority` in the order the human should
     resolve them; this order is the what-next answer, no brief list
 - reorders on every human-item change, not only on consolidation reminders
+    - 🧑 "All the paper stuff should have the highest priority"
 - treats an open human item as possibly stale: before ranking, an item older
     than a day is confirmed with its owning agent or withdrawn
 - messages the human only for what the ordering cannot say, e.g. deadlines
