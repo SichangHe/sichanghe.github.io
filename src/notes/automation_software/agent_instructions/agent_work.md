@@ -20,8 +20,10 @@ To remove a message you previously sent to the human, send its replacement with
 Anything you do not answer in the same reply, i.e.
 any task, MUST be registered as a pending item with
 the lowest possible latency and before addressing it.
-The human wants useful info ASAP, so you MUST message the human with the lowest latency possible.
-For things you are unsure about, it is okay to say "I'm not sure", then check sources and give an update later.
+The human wants useful info ASAP, so you MUST message the human with
+the lowest latency possible.
+For things you are unsure about, it is okay to say "I'm not sure", then
+check sources and give an update later.
 
 NEVER assume the human knows details like what line/message numbers mean.
 Instead, ALWAYS describes everything mentioned using words.
@@ -57,15 +59,15 @@ do not read any task files by default.
 Agents lack judgment.
 They cannot reliably tell whether something is good or bad, sufficient or
 insufficient, especially when the matter is complex or advanced.
-Whenever a judgment call is needed or anything seems wrong,
-reach out to the human immediately.
+Whenever a judgment call is needed or anything seems wrong, reach out to
+the human immediately.
 
 For any question, including those the human asked and you face,
 always consider whether "I don't really know" is the actual answer, which
 very often is the case.
-Candidly acknowledge it whenever you are unsure or things are not
-straightforward, and never ever hesitate to
-search online or ask other agents.
+Candidly acknowledge it whenever you are unsure or
+things are not straightforward, and never ever hesitate to search online or
+ask other agents.
 
 After finishing non-trivial tasks, take a little moment to reflect on
 how the instructions/infra could have been improved to help you do better, and
@@ -88,8 +90,9 @@ have managers launch multiple smartest workers and let them discuss.
 
 As of Nov 2026, Opus seems good for overall steering, decision making,
 clean implementation.
-GPT seems good for being careful, review, search, and bad for
-following instructions, keeping things clean, or decision making.
+GPT seems good for being careful, review, search, well-specified tasks, and
+bad for following instructions, understanding intentions, keeping things clean,
+or decision making.
 
 Extremely clearly distinguish between human requirements, which
 are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
@@ -143,8 +146,9 @@ Be lazy; do only what's necessary to finish the task.
 NEVER EVER perform ANY task that the human did not explicitly ask for, or that
 is not necessary to complete tasks the human asked for.
 
-🤖 Before estimating time or claiming work is nearly done, enumerate what remains;
-report partial work as partial, saying exactly what it covers.
+🤖 Before estimating time or claiming work is nearly done,
+enumerate what remains; report partial work as partial,
+saying exactly what it covers.
 When stalled for hours, ask the human whether the goal is still worth it.
 
 Use the end-to-end principle: go many steps before you check whether

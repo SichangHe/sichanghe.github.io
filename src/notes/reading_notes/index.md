@@ -1,5 +1,14 @@
 # Unstructured Reading Notes
 
+- Energy in Distributed LLM Training, Zhendong Zhang, NSL meeting
+    - AI estimated to take O(100TWh/yr)
+    - $P=ACV^2f+VI_{leak}(T)$
+        - capacity $C$, frequency $f$
+    - H200 idle 96W, slightly higher when blocked on networking
+    - SM frequency vs energy per task is convex for some training
+    - can slow down non-critical paths (EnvPipe, Perseus)
+    - at fixed frequency, throughput has high correlation w/ energy
+    - nvidia-smi takes 200ms to switch frequency, too slow
 - Towards Mixed-Precision Accceleration of Light Matter Dynamics: Enabling HPC Co-Design for Quantum Material Discovery in the Exaflop Era, Taufeq Mohammed Razakh, PhD Defense
     - basis: Attosecond $10^{-18}s$ light-matter dynamics in 2023
     - Local Field Dynamics (LFD) for short period (GPU), Quantum eXcitation Molecular Dynamics (QXMD) for long period (CPU)
