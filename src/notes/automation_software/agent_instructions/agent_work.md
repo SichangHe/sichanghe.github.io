@@ -94,6 +94,7 @@ GPT seems good for being careful, review, search, well-specified tasks, and
 bad for following instructions, understanding intentions, keeping things clean,
 or decision making.
 "try to use codex for groundwork that does not get preserved. Like searching for stuff, and doing reviews. Don't use codex for stuff like writing code, writing docs, making decisions regarding designs and what we want."
+"Codex is also good for debugging."
 
 Extremely clearly distinguish between human requirements, which
 are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
