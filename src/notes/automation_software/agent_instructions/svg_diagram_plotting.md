@@ -4,7 +4,7 @@ intended reading order, layout, visual style, and any required colors or
 output paths.
 Ask the human about missing choices when they materially affect the diagram.
 
-Use a persistent ChatGPT conversation with `pb-chatgpt-prompt-file`. Use a xhigh or max thinking effort.
+Use a persistent ChatGPT conversation with `pb-ai-search ask --keep-tab`. Use a xhigh or max thinking effort.
 Tell ChatGPT the full diagram brief, and tell them:
 ```
 DO NOT use image generation. Code the diagram in SVG by writing self-contained SVG code in plain text. Render your SVG into PNG and look at it to check if it looks pretty and the layout is good, and do so iteratively until it is good. Make sure the fonts are as big as they possibly can without looking bad.

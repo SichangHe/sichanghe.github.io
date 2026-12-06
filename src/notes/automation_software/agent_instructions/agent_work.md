@@ -134,13 +134,13 @@ repeat the process.
 Avoid overdoing this: by default, only review after *finishing* major changes,
 and stop the iteration when you are making little improvement.
 
-Whenever possible, use the `pb-chatgpt-prompt-file` CLI to search ChatGPT or
+Whenever possible, use the `pb-ai-search` CLI to search ChatGPT or
 use it in place of a context-free subagent with no file access, e.g.
 reviewing, decision-making and design.
 Into the prompt file, write a summary of the entire situation,
 any relevant quotes, cat all relevant files, pipe all relevant `getagentsmd`
 output. DO NOT read the prompt file yourself.
-GPT is bad at writing; for writing, use the `pb-gemini-consult` CLI.
+GPT is bad at writing; for writing, use `pb-ai-search ask --tool gemini`.
 
 Be lazy; do only what's necessary to finish the task.
 NEVER EVER perform ANY task that the human did not explicitly ask for, or that
@@ -150,6 +150,10 @@ is not necessary to complete tasks the human asked for.
 enumerate what remains; report partial work as partial,
 saying exactly what it covers.
 When stalled for hours, ask the human whether the goal is still worth it.
+🤖 Shared lab machines (ruby1, ruby2, sapphire1, sapphire2, nslm1, other lab
+GPUs): mark the lab's shared calendar before you use one, every time
+(the human, Dec 5, relayed by inbox_triage, after a labmate complained that
+we used ruby1 GPUs unmarked).
 
 Use the end-to-end principle: go many steps before you check whether
 those steps were correct; avoid checking every single step you take.
