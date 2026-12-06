@@ -93,6 +93,7 @@ clean implementation.
 GPT seems good for being careful, review, search, well-specified tasks, and
 bad for following instructions, understanding intentions, keeping things clean,
 or decision making.
+"try to use codex for groundwork that does not get preserved. Like searching for stuff, and doing reviews. Don't use codex for stuff like writing code, writing docs, making decisions regarding designs and what we want."
 
 Extremely clearly distinguish between human requirements, which
 are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
@@ -143,6 +144,7 @@ output. DO NOT read the prompt file yourself.
 GPT is bad at writing; for writing, use `pb-ai-search ask --tool gemini`.
 
 Be lazy; do only what's necessary to finish the task.
+"Agents would want to conserve read usage. Basically, try not to read too much stuff and stuff that's not needed to be read."
 NEVER EVER perform ANY task that the human did not explicitly ask for, or that
 is not necessary to complete tasks the human asked for.
 
