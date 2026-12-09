@@ -30,7 +30,7 @@ Independent thinker, interested in systems problems of the web that impact ordin
     height="180"
     width="180"
     alt="Steven Hé (Sīchàng)'s avatar"
-    src="/favicon.svg"
+    src="/avatar.svg"
 />
 </div>
 
