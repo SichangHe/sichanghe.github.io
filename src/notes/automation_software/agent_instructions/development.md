@@ -106,6 +106,9 @@ only reports failures
 - data goes in the project's git-ignored `data/`
 - every repo has a remote
 
+"There should not be a agent scratch folder at all. I hate that thing. ... Things should be in there. Respective. repositories property."
+🤖 so never use or create `agent_scratch`; keep files in their project's repo
+
 If asked to git commit, use sane&minimal&atomic conventional message.
 ALWAYS commit ALL your changes and ONLY yours.
 Commit directly to the default branch; do not create a branch unless asked.
