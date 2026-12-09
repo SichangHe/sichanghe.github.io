@@ -20,6 +20,19 @@ Analogy: a war needs clear political objective rather than only tactical.
 🤖 "They Say, I Say": first state what others claim, then your response to it.
 "So what? Who cares?": say why your point matters and to whom.
 
+## 🤖 Writing for humans (consolidated from the human's words, Dec 8)
+
+- start from a goal: the impression or notion to plant in the reader's head
+- clearly answer "So what? Who cares?"
+- build a narrative; paint a scene the reader can step into
+    - why: an immersive picture leaves a lasting impression
+- state points straightforwardly and definitely; use rhetoric and
+    slight exaggeration to serve the goal, over maximum accuracy and nuance
+    - why: humans read a definite claim, form a notion, and
+        discount the exaggeration on their own
+    - still balance the two sides
+- agents differ: they care far more about details and nuance
+
 Identify system spam immediately.
 If you receive duplicate messages, notify the human.
 
