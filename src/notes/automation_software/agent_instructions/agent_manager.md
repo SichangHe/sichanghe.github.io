@@ -62,7 +62,7 @@ For a reporting-tree inventory, follow `getagentsmd get manager_reporting`.
 ## Reports, relays, messages, and feedback
 
 When a reported problem needs a different specialist or external capability,
-delegate via a new/reused task rather than doing the work locally.
+reuse an existing task for it rather than doing the work locally.
 For unclear reports,
 ask the reporting agent one concise follow-up before involving the human; for
 trivial questions answerable from `TODO.md`, the task file, or
