@@ -28,7 +28,7 @@ plots must be reproducible and stay in sync with the paper
 - after copying, check the paper PDF shows the new plot
 
 tooling
-- start from the human's matplotlib config: /ssd1/sichangheagent/perceptual_grayscale_scientific_plotting_colors
+- start from the human's matplotlib config: https://github.com/SichangHe/perceptual_grayscale_scientific_plotting_colors
     - `Plot.create().save(name)`; PDF + PNG; grayscale-safe `PALETTE_6`
     - its 16x9 default is wider than paper plots; resize
 - show finished plots to the human per `getagentsmd get show_viz`
