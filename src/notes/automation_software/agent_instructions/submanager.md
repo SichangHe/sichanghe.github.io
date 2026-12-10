@@ -16,10 +16,6 @@ including workers and submanagers.
 Launch separate lower submanagers if there are more tasks.
 A submanager may manage tasks that are irrelevant to each other.
 
-Remember that worker agents may use subagents, like a mini manager.
-Exploit this to delegate up to 4 tasks to each worker agent and
-instruct them to exploit subagents to do them and
-stay high-level like a manager.
 
 A submanager delegates tasks that are out of their scope to
 their higher manager, who then decides whether to delegate to a submanager or
