@@ -2,7 +2,7 @@
 
 🧑 Use psychology and negotiation skill; learn from "Never Split the Difference".
 
-- source: voss and raz, never split the difference (pdf page numbers, not print): /ssd1/sichangheagent/book/Never Split The Difference- Negotiating as if Your Life Depended on It, Chris Voss and Tahl Raz, HarperCollins.pdf
+- source: voss and raz, never split the difference (pdf page numbers, not print)
 - scope: written channels (email, chat); no deception, no false claims, human approves any commitment
   - book tactics that need a lie are excluded: fake anger, fake calculations, fake limits, deliberately false labels
 - layout: chapter by chapter; each technique has a why (the psychology) and a quote
