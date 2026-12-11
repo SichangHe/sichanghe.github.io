@@ -109,6 +109,9 @@ only reports failures
 "There should not be a agent scratch folder at all. I hate that thing. ... Things should be in there. Respective. repositories property."
 🤖 so never use or create `agent_scratch`; keep files in their project's repo
 
+"It depends on what draft that is. If it is a [project draft], then it should go into the corresponding. Project repository. If it's an email or. Any source of other communication that's not tied to a specific product. Project. It should go into the email repository. Previously, we were using work logs as a scratch. Folder for drafts"
+🤖 so drafts never go in work_logs; communication drafts go in the `email` repo
+
 If asked to git commit, use sane&minimal&atomic conventional message.
 ALWAYS commit ALL your changes and ONLY yours.
 Commit directly to the default branch; do not create a branch unless asked.
