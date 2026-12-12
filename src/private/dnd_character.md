@@ -19,5 +19,5 @@ draft, 2024 rules
 - also builds new allies through play
 - shrunk by the accident; looks unusually small for an elf
     - flavor only; still Medium size by the rules
-- wounds from the accident
+- wounds from the accident; lost a limb, hidden under the robe
 - wears a large robe hiding most of their body; others can't tell what they are
