@@ -112,6 +112,9 @@ only reports failures
 "It depends on what draft that is. If it is a [project draft], then it should go into the corresponding. Project repository. If it's an email or. Any source of other communication that's not tied to a specific product. Project. It should go into the email repository. Previously, we were using work logs as a scratch. Folder for drafts"
 🤖 so drafts never go in work_logs; communication drafts go in the `email` repo
 
+"Email drafts are allowed, and so are other forms of email-like communications. ... [drafts] should still be in the same. File naming convention, but have. Parenthesized draft comments."
+🤖 so the `email` repo holds drafts of emails and email-like messages, named like sent ones, with a parenthesized draft note
+
 If asked to git commit, use sane&minimal&atomic conventional message.
 ALWAYS commit ALL your changes and ONLY yours.
 Commit directly to the default branch; do not create a branch unless asked.
