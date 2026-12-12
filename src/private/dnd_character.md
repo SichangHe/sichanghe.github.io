@@ -21,3 +21,6 @@ draft, 2024 rules
     - flavor only; still Medium size by the rules
 - wounds from the accident; lost their right arm, hidden under the robe
 - wears a large robe hiding most of their body; others can't tell what they are
+- original name unknown; left to the DM to reveal
+- was a noble diplomat before the accident
+- several elves had such accidents and vanished; people Nemo meets may mistake Nemo for different ones
