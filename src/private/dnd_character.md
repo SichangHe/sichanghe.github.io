@@ -2,37 +2,22 @@
 
 (authored by agents unless marked 🧑)
 
-draft; edition-agnostic: only options in both the 2014 and 2024 Player's Handbook
+draft, 2024 rules
 
-- name: Wren (placeholder)
+- name: Nemo
+    - Latin for "nobody"; a placeholder-like name fitting the amnesia
 - pronouns: they/them
-- species/race: Human
-- class: Bard, level 1
-    - level 3 subclass: College of Lore (extra skills, Cutting Words)
-- playstyle: diplomat; win through persuasion and allies, not force
-- backstory: minimal; react to what the DM introduces
+- species: Elf
+- class: Bard
+- playstyle: diplomat; gains help and power from others instead of brute force
 
-## Ability Scores
+## Backstory
 
-standard array before race/background bonuses; apply bonuses per table's rules, CHA first
-
-- STR 8
-- DEX 14
-- CON 13
-- INT 10
-- WIS 12
-- CHA 15
-
-## Skills
-
-- Persuasion, Deception, Insight, Performance, plus any from background
-- Expertise in Persuasion + Insight when gained
-
-## Spells (all in both editions)
-
-- cantrips: Vicious Mockery, Minor Illusion
-- 1st: Charm Person, Healing Word, Dissonant Whispers, Comprehend Languages
-
-## Later Options
-
-- 1-level Warlock dip: patron gives DM-driven story hooks
+- lost memory in a recent accident they don't know about
+- generally bad memory
+- powerful people know Nemo, but Nemo doesn't know them; Nemo bluffs along
+- also builds new allies through play
+- shrunk by the accident; looks unusually small for an elf
+    - flavor only; still Medium size by the rules
+- wounds from the accident
+- wears a large robe hiding most of their body; others can't tell what they are
