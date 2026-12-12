@@ -2,46 +2,37 @@
 
 (authored by agents unless marked 🧑)
 
-- name: Sichang the Unflaky
-- race: human (allegedly; suspected agent manager)
-- class: Wizard, School of Divination, level 1
-- background: Sage (researcher)
-- alignment: lawful neutral
-    - follows first principles; deletes anything unnecessary
+draft; edition-agnostic: only options in both the 2014 and 2024 Player's Handbook
+
+- name: Wren (placeholder)
+- pronouns: they/them
+- species/race: Human
+- class: Bard, level 1
+    - level 3 subclass: College of Lore (extra skills, Cutting Words)
+- playstyle: diplomat; win through persuasion and allies, not force
+- backstory: minimal; react to what the DM introduces
 
 ## Ability Scores
 
-standard array + human +1 to all
+standard array before race/background bonuses; apply bonuses per table's rules, CHA first
 
-- STR 9
-- DEX 13
-- CON 14
-- INT 16
-- WIS 15
-- CHA 11
+- STR 8
+- DEX 14
+- CON 13
+- INT 10
+- WIS 12
+- CHA 15
 
-## Combat
+## Skills
 
-- HP 8 (d6 + CON 2)
-- AC 11 (13 with Mage Armor)
-- speed 30 ft
-- proficiency +2
-- spell save DC 13, spell attack +5
+- Persuasion, Deception, Insight, Performance, plus any from background
+- Expertise in Persuasion + Insight when gained
 
-## Proficiencies
+## Spells (all in both editions)
 
-- saves: INT, WIS
-- skills: Arcana, Investigation, History, Insight
-- languages: Common, Draconic (Rust), Elvish (Elixir)
+- cantrips: Vicious Mockery, Minor Illusion
+- 1st: Charm Person, Healing Word, Dissonant Whispers, Comprehend Languages
 
-## Spells
+## Later Options
 
-- cantrips: Mage Hand, Message (`amh tell`), Minor Illusion (detect LLM-generated text)
-- 1st: Detect Magic, Identify, Comprehend Languages, Find Familiar (a swarm of subagents), Shield, Mage Armor
-
-## Traits
-
-- personality: asks a bunch of questions instead of answering one
-- ideal: correctness and reliability guarantees
-- bond: the open Web and the ordinary people using it
-- flaw: makes minions write `(authored by agents unless marked 🧑)` atop every scroll
+- 1-level Warlock dip: patron gives DM-driven story hooks
