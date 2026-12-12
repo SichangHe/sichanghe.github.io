@@ -8,7 +8,7 @@ draft, 2024 rules
     - Latin for "nobody"; a placeholder-like name fitting the amnesia
 - pronouns: they/them
 - species: Elf
-- class: Bard
+- class: Bard; College of Glamour at level 3
 - playstyle: diplomat; gains help and power from others instead of brute force
 
 ## Backstory
