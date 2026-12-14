@@ -37,9 +37,13 @@
 - lost their right arm; wears a large robe hiding most of their body
 - playstyle: diplomat; gains help and power from others instead of brute force
 
-## 2024 Rules (5.5e) Spells
+## 2024 Rules (5.5e)
 
-🧑 chosen by the human
+🧑 chosen by the human; point buy
+
+- STR 8, DEX 13, CON 13, INT 11, WIS 13, CHA 20
+
+spells:
 
 - cantrips: Mending, True Strike, Vicious Mockery
 - 1st: Animal Friendship, Charm Person, Cure Wounds, Dissonant Whispers, Healing Word
