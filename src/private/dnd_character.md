@@ -46,6 +46,6 @@
 spells:
 
 - cantrips: Mending, True Strike, Vicious Mockery
-- 1st: Animal Friendship, Charm Person, Cure Wounds, Dissonant Whispers, Healing Word
+- 1st: Animal Friendship, Charm Person, Dissonant Whispers, Healing Word
 - 2nd: Mirror Image, Shatter, Suggestion
-- 3rd: Slow
+- 3rd: Hypnotic Pattern
