@@ -113,7 +113,8 @@ only reports failures
 🤖 so drafts never go in work_logs; communication drafts go in the `email` repo
 
 "Email drafts are allowed, and so are other forms of email-like communications. ... [drafts] should still be in the same. File naming convention, but have. Parenthesized draft comments."
-🤖 so the `email` repo holds drafts of emails and email-like messages, named like sent ones, with a parenthesized draft note
+🧑 "[graphs = drafts] ... it should be a line inside the file."
+🤖 so the `email` repo holds drafts of emails and email-like messages, named like sent ones; mark a draft with a parenthesized line inside the file, e.g. `(draft: not sent)`
 
 If asked to git commit, use sane&minimal&atomic conventional message.
 ALWAYS commit ALL your changes and ONLY yours.
