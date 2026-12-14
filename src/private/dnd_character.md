@@ -49,3 +49,13 @@ spells:
 - 1st: Animal Friendship, Charm Person, Dissonant Whispers, Healing Word
 - 2nd: Mirror Image, Shatter, Suggestion
 - 3rd: Hypnotic Pattern
+
+other 2024 spells, 🧑 from the human's sheet:
+
+- species: High Elf (Elven Lineage)
+    - Message (cantrip)
+    - Detect Magic: 1/long rest free; also castable with slots
+    - Misty Step: 1/long rest free; also castable with slots
+- feat: Magic Initiate (Cleric), spellcasting ability Charisma
+    - Spare the Dying, Thaumaturgy (cantrips)
+    - Guiding Bolt: 1/long rest free; also castable with slots
