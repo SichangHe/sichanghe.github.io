@@ -84,3 +84,11 @@
 _site
 *_files/
 !src/robots.txt
+# Binary assets, downloaded from the `assets` release by scripts/fetch_assets.sh
+src/avatar.svg
+theme/favicon.svg
+src/diary/spring_2024_activities/flower_summit_talk_youtube.png
+src/notes/class_notes/media/image1.png
+src/notes/class_notes/media/image1.tiff
+src/notes/class_notes/media/image2.tiff
+src/notes/class_notes/media/math202image1.png

@@ -22,3 +22,10 @@
 - scroll position is per page and session
   - explicit URL fragments take precedence
 - run `node scripts/check.mjs` to check Lua metadata against a temporary Git repository
+
+## `fetch_assets.sh`
+
+Binary files (images, PDFs) are not committed.
+They live in the [`assets` release](https://github.com/SichangHe/sichanghe.github.io/releases/tag/assets);
+run `scripts/fetch_assets.sh` before `mdbook build` or `mdbook serve` to download them into place.
+To add one, upload it to that release and add a line to the script.
