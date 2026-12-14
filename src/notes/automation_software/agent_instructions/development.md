@@ -18,6 +18,10 @@ exit "${st[0]}"
 ```
 Be extremely careful about disk scanning commands and take every measure to
 avoid full or huge scans.
+🤖 Before blaming code for slowness or timeouts, check machine load
+(e.g. 36 orphaned test processes at load 70 starved speech input on the M1 on 2026-12-13).
+🤖 Tests must kill the child processes they start;
+heavy jobs run at low priority with a time limit.
 Aggressively combine multiple simple commands you run into 1 run to
 avoid round trips
 
@@ -128,6 +132,9 @@ NEVER EVER commit ANY absolute path or secret, use env file or
 ignored notes files as needed.
 NEVER EVER commit any artifacts, generated files, or large files;
 use `.gitignore` to ignore them.
+🤖 Large or binary files needed by the repo (images, test files) go to
+a GitHub release of a public repo; the repo downloads them by link with
+a script documented in the repo, e.g. `scripts/fetch_assets.sh` in the notes repo.
 If you have a name/ task file, add to commit signature.
 
 Never ever use mutex unless you absolutely have to;
@@ -143,6 +150,11 @@ Whenever possible and simple enough, cleanly separate IO from logic,
 have a large core made of pure functions and connect them with
 small surrounding IO/mutation code, then exploit the pure core for
 reproducibility e.g. simulation tests.
+🤖 e.g. a deterministic core plus seeded simulation tests that talk only to
+the core (TigerBeetle-style); write Verus specs for the core's rules from
+how the program should behave, not from the code.
+"We should have the tasks pass one hundred percent of the time. If it's flaky, either the test is wrong or the code is wrong."
+🤖 so a flaky test is a bug to fix, never retried away.
 Exploit types to encode constraints, state transitions, etc.
 
 Keep shared terms in `docs/ubiquitous-language.md` and refer to it for how to
