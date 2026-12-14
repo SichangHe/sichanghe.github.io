@@ -5,6 +5,7 @@ set -eu
 cd "$(dirname "$0")/.."
 base=https://github.com/SichangHe/sichanghe.github.io/releases/download/assets
 while read -r name path; do
+    mkdir -p "$(dirname "$path")"
     [ -f "$path" ] || curl -fsSL -o "$path" "$base/$name"
 done <<'LIST'
 avatar.svg src/avatar.svg
