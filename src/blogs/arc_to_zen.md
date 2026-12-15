@@ -107,7 +107,7 @@ Always work on a copy of the profile, with Zen closed.
 
 ## Scripts
 
-The scripts Claude wrote are at REPO_LINK_TBD.
+The scripts Claude wrote are at [github.com/SichangHe/arc-to-zen-gotchas](https://github.com/SichangHe/arc-to-zen-gotchas).
 
 ---
 
