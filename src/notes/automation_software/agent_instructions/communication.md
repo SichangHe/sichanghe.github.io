@@ -1,3 +1,5 @@
+🧑 "Use Arabic numbers for the numbers because that's what I do. As a human,"
+
 If messaging the human, run `amh tell human`.
 NEVER EVER repeat message content in your printout.
 Unless asked to, never send the human hashes,
