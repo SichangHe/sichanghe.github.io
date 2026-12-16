@@ -38,3 +38,4 @@ fork & fix one day
 - don't focus on another window right after switching space
 - some windows get stuck on top in stack mode
 - switching to an app does not focus on any window of it (e.g. sioyek)
+- switching to another app (e.g. mail) lets Zen browser steal focus & jump back to its space

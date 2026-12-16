@@ -20,6 +20,8 @@ about:networking#dns
 
 ## history page
 
+Firefox:
+
 ```url
 chrome://browser/content/places/places.xhtml
 ```

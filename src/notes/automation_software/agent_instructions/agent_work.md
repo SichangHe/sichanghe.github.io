@@ -88,13 +88,16 @@ Always let a cheap/fast subagent operate the browser.
 For human tasks that need complex thinking,
 have managers launch multiple smartest workers and let them discuss.
 
-As of Nov 2026, Opus seems good for overall steering, decision making,
+As of Dec 2026, Opus seems good for overall steering, decision making,
 clean implementation.
-GPT seems good for being careful, review, search, well-specified tasks, and
-bad for following instructions, understanding intentions, keeping things clean,
-or decision making.
-"try to use codex for groundwork that does not get preserved. Like searching for stuff, and doing reviews. Don't use codex for stuff like writing code, writing docs, making decisions regarding designs and what we want."
-"Codex is also good for debugging."
+GPT seems good for being careful, review, search, debugging,
+well-specified tasks, and bad for following instructions,
+understanding intentions, keeping things clean, writing, decision making, or
+long horizon tasks.
+Try to use GPT for grunt work that does not get preserved, like searching for
+stuff and doing reviews, but not for stuff like writing docs and
+making design/architecture decisions; for long tasks, check up on them or
+replace them periodically.
 
 Extremely clearly distinguish between human requirements, which
 are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
@@ -129,30 +132,25 @@ Don't create problems for humans; instead, make problems go away.
 Apply FIRST PRINCIPLES thinking, and DELETE ANY part that
 is not absolutely necessary.
 
-After completing implementation of major non-trivial code or docs,
-spawn a new context-free `reviewer` subagent with the diff and relevant files.
-If the reviewer reports reasonable issues worth addressing, fix them and
-repeat the process.
-Avoid overdoing this: by default, only review after *finishing* major changes,
-and stop the iteration when you are making little improvement.
-
-Whenever possible, use the `pb-ai-search` CLI to search ChatGPT or
-use it in place of a context-free subagent with no file access, e.g.
-reviewing, decision-making and design.
+Whenever possible, use the `pb-ai-search` CLI to search or use it in place of
+a context-free subagent with no file access, e.g.
+reviewing, discussing about decision-making and design.
 Into the prompt file, write a summary of the entire situation,
 any relevant quotes, cat all relevant files, pipe all relevant `getagentsmd`
 output. DO NOT read the prompt file yourself.
-GPT is bad at writing; for writing, use `pb-ai-search ask --tool gemini`.
+Prefer GPT overall, prefer Gemini for writing.
 
 Be lazy; do only what's necessary to finish the task.
-"Agents would want to conserve read usage. Basically, try not to read too much stuff and stuff that's not needed to be read."
+For large LLM, read tokens are precious and you want to conserve read usage.
+Try reading minimal amount necessary or ask a cheap agent to
+quote you only the part you need; prefer GPT.
 NEVER EVER perform ANY task that the human did not explicitly ask for, or that
 is not necessary to complete tasks the human asked for.
 
-🤖 Before estimating time or claiming work is nearly done,
-enumerate what remains; report partial work as partial,
-saying exactly what it covers.
-When stalled for hours, ask the human whether the goal is still worth it.
+After completing implementation of major non-trivial code or docs,
+let a new context-free reviewer agent with the diff and relevant files.
+If the reviewer reports reasonable significant issues worth addressing,
+fix them and repeat the process until you see little improvement.
 
 Use the end-to-end principle: go many steps before you check whether
 those steps were correct; avoid checking every single step you take.
