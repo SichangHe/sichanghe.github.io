@@ -17,8 +17,8 @@ Independent thinker, interested in systems problems of the web that impact ordin
     Southern California (USC).
     - Advisor: [Harsha V. Madhyastha](https://www.harsha.usc.edu/).
     - Also work with [Ramesh Govindan](https://govindan.usc.edu/).
-    - [**Research Interests**](about.html#research-interests): the Web,
-        Networking, SE, PL, HPC.
+    - [**Research Interests**](about.html#research-interests): Formal Verification,
+        the Web, Networking, SE, PL, HPC.
         - 👉 [**For USC undergrads/MS students**](about.html#for-undergradsms)
             interested in CS/EE/DS research.
 - For experiences, publications, contact, etc.,
