@@ -10,8 +10,8 @@ Current:
 - Anti-MLsys: Detect and understand LLM-generated web content.
 - Efficient LLM agents for the Web/ programming through domain knowledge.
 - Efficient scalable agentic software development with strong correctness and
-    reliability guarantees,
-    e.g., LLM agents writing formally verified Rust in [Verus](https://github.com/verus-lang/verus).
+    reliability guarantees.
+- Formal verification of networked systems using [Verus](https://github.com/verus-lang/verus) and LLM agents.
 
 Wider areas:
 
