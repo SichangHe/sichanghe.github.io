@@ -11,7 +11,7 @@ Current:
 - Efficient LLM agents for the Web/ programming through domain knowledge.
 - Efficient scalable agentic software development with strong correctness and
     reliability guarantees.
-- Formal verification of networked systems using [Verus](https://github.com/verus-lang/verus) and LLM agents.
+- Formal verification for networked systems, e.g., using LLM agents and tools like [Verus](https://github.com/verus-lang/verus).
 
 Wider areas:
 
