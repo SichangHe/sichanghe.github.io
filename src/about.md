@@ -7,11 +7,11 @@ Independent thinker, interested in systems problems of the web that impact ordin
 
 Current:
 
+- Formal verification for networked systems using LLM agents and tools like [Verus](https://github.com/verus-lang/verus).
 - Anti-MLsys: Detect and understand LLM-generated web content.
 - Efficient LLM agents for the Web/ programming through domain knowledge.
 - Efficient scalable agentic software development with strong correctness and
     reliability guarantees.
-- Formal verification for networked systems using LLM agents and tools like [Verus](https://github.com/verus-lang/verus).
 
 Wider areas:
 
