@@ -8,7 +8,7 @@
 Hello there, Steven here:
 
 <!-- 🧑 -->
-Independent thinker, interested in systems problems of the web that impact ordinary people.
+Independent thinker, interested in formal verification and systems problems of the web that impact ordinary people.
 
 - Systems programmer, Rustacean, Pythonista, Elixirist, Vimmer.
 - Analytical, skeptical, empirical, optimistic nihilist.

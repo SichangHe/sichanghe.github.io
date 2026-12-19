@@ -1,7 +1,7 @@
 # About
 
 <!-- 🧑 -->
-Independent thinker, interested in systems problems of the web that impact ordinary people.
+Independent thinker, interested in formal verification and systems problems of the web that impact ordinary people.
 
 ## Research Interests
 
