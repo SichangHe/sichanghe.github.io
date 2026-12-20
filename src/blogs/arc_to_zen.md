@@ -22,8 +22,9 @@ Below is the memo itself.
 Finally, I have to ditch Arc.
 
 I held on for years—Arc brought real innovations code editors have had for
-decades: auto-hide vertical tab bar, maximum free screen space, and
-a single keyboard shortcut for switching tabs and choosing from history.
+decades: auto-hide vertical tab bar, maximum free screen space,
+pinning tabs instead of bookmarks, and a single keyboard shortcut for
+switching tabs and choosing from history.
 
 Arc is proprietary, so I kind of knew I was on borrowed time.
 When Chromium dropped Manifest V2, I stopped updating Arc so
