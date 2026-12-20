@@ -206,6 +206,7 @@
         - [🤖 Longevity](notes/reading_notes/longevity.md)
         - [🤖 Death and Disability](notes/reading_notes/causes_of_death.md)
 - [Blogs](blogs/index.md)
+    - [Moving from Arc Browser to Zen: the Tricky Bits](blogs/arc_to_zen.md)
     - [Replacing an AirTag Battery was Frustrating](blogs/replace_airtag_battery.md)
     - [My Programming Language Journey: How I Ended Up Using Rust and
         Python Most After Trying A Dozen
@@ -216,7 +217,6 @@
         Colormaps](blogs/perfect_grayscale.md)
     - [What an mdBook Preprocessor Does](blogs/what_does_mdbook.md)
     - [Drafts]()
-        - [Moving from Arc to Zen: the Tricky Bits](blogs/arc_to_zen.md)
         - [Learn Like Machine Learning Models](blogs/learn_like_models.md)
         - [We are Learning Async Rust
             Wrong](blogs/learning_async_rust_wrong.md)
