@@ -7,6 +7,7 @@
   - use full Git history for dates
 - `page-meta.lua` reads mdBook's preprocessor JSON
   - appends existing blog/news footers and source-file commit dates
+  - `theme/js/footnotes.js` moves mdBook’s final footnote list and divider above the comments footer
   - omits dates for files without commits
   - resolves linked pages to their source repository and follows renames
     - uses the link's history when the target repository history is unavailable

@@ -15,6 +15,7 @@ build-dir = "_site"
 [output.html]
 additional-css = ["theme/css/override.css"]
 additional-js = [
+    "theme/js/footnotes.js",
     "theme/js/math.js",
     "theme/js/scroll.js",
     "theme/js/keyboard.js",
@@ -37,6 +38,8 @@ command = "lua scripts/page-meta.lua"
 footers = [
     { regex = "^blogs/", padding = """
 
+<footer>
+
 [*Steven Hé (Sīchàng)'s Blogs*](/blogs/)
 
 <script src="https://giscus.app/client.js" data-repo="SichangHe/sichanghe.github.io" data-repo-id="R_kgDOJoD14g"
@@ -44,8 +47,11 @@ footers = [
     data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme"
     data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
     </script>
+</footer>
 """ },
     { regex = "^news/", padding = """
+
+<footer>
 
 [*News | Steven Hé (Sīchàng)*](/news/2025spring.html)
 
@@ -54,6 +60,7 @@ footers = [
     data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme"
     data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
     </script>
+</footer>
 """ },
 ]
 before = ["links", "katex"]
