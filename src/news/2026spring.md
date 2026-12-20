@@ -2,8 +2,7 @@
 
 - (2026-12-20) ✍️ New blog post: [Moving from Arc Browser to Zen: the Tricky Bits](/blogs/arc_to_zen.html).
 - (2026-12) 🌐🤖 I’ve shifted my research focus to formal verification for
-    networked systems. How can LLM agents help us prove that these systems
-    meet their specifications?
+    networked systems, with help from coding agents.
 - (2026-06) 🤖 I joined Midas Intelligence, where I built
     [Midas Lex](https://github.com/midas-intelligence/midas-lex) to help
     coding agents write specifications and proofs for Rust programs in
