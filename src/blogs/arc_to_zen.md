@@ -1,156 +1,140 @@
-# Moving from Arc to Zen: the Tricky Bits
+# Moving from Arc Browser to Zen: the Tricky Bits
 
-(Written by agent; Steven'll come back to clean it up later.)
+I migrated from Arc to Zen about a month ago.
+This memo talks about where I had to intervene, to serve as a reference in
+case anyone is doing the same:
 
-Arc updated itself, dropped Manifest V2, and took full uBlock Origin with it.
-I moved to Zen, a Firefox fork with Arc-style Spaces.
-The happy path is "click Import".
-**This post records everything that was not the happy path**, on
-macOS 14.4 with an M3 Pro, Arc with five profiles, and Zen 1.24.2b.
+- Unlimited browsing history.
+- Cookies, so I stay logged in.
+- Browser extensions I use.
 
-## Do not touch the app bundle
+Example code of what you may want to run is in
+[my arc-to-zen-gotchas repo](https://github.com/SichangHe/arc-to-zen-gotchas).
 
-To force-install extensions, the documented Firefox way is
-`distribution/policies.json` inside the app.
-**On macOS, writing anything into `Zen.app` or `Firefox.app` breaks the code
-signature**, and Gatekeeper then calls the app "damaged and dangerous".
-`codesign --verify --deep --strict` confirms it.
-Removing the file (and `xattr -cr` for stray attributes) restores
-"Notarized Developer ID".
+Overall, I've not had much complaint about Zen.
 
-What works instead: drop the signed `.xpi` from addons.mozilla.org into
-`<profile>/extensions/<addon-id>.xpi` and set
-`extensions.autoDisableScopes` to `0` in `user.js`.
-All of them come up active, signed, and untouched by Gatekeeper.
-
-## Know which profile is real
-
-I created a profile with `zen -CreateProfile`, configured it, and
-Zen ignored it.
-On first launch, Zen made its own `Default (release)` profile and
-pinned it in `profiles.ini` under an `[Install…]` section with `Locked=1`.
-**The `Default=1` flag on a profile does not win against the install lock.**
-Check `profiles.ini` (or the `-profile` argument of the running process)
-before writing a single pref.
-
-## `0` does not mean unlimited
-
-Firefox's Chromium importer caps history with
-`browser.migrate.chrome.history.limit` (2000 URLs) and
-`browser.migrate.history.maxAgeInDays` (180).
-I set both to `0`, expecting "no limit".
-**`0` means zero: zero URLs from the last zero days**, so
-the reimport silently imported nothing.
-Large numbers (`100000000`, `36500`) are what you want.
-
-Even then, Zen's Arc importer brought in under a thousand more visits.
-It has a cap of its own that these prefs do not reach.
-
-## Writing history by hand
-
-So I wrote the history into `places.sqlite` directly.
-Arc's `History` is plain Chromium SQLite: `urls` plus `visits`,
-timestamps in microseconds since 1601.
-Firefox wants microseconds since 1970.
-
-The catch is `moz_places.url_hash`, which Firefox computes with
-a C++ SQL function that `sqlite3` does not have.
-It is reimplementable:
-
-```python
-G = 0x9E3779B9
-def hs(b):
-    h = 0
-    for c in b:
-        h = ((((h << 5) | (h >> 27)) & 0xFFFFFFFF) ^ c) * G & 0xFFFFFFFF
-    return h
-
-def url_hash(url):
-    b = url.encode()
-    i = b.find(b":")
-    prefix = hs(b[:i]) & 0xFFFF if i >= 0 else 0
-    return (prefix << 32) + hs(b[:1500])
-```
-
-I checked it against every row Zen had already written; zero mismatches.
-The other gotchas:
-
-- `moz_origins` is maintained by triggers Firefox creates at runtime,
-  not stored in the file, so origins must be inserted manually.
-- `rev_host` is the reversed host plus a trailing dot.
-- Set `frecency = -1` and `recalc_frecency = 1`;
-  Firefox recomputes rankings in the background.
-- `moz_historyvisits` has a `userContextId` column, so
-  each Arc profile's visits can be tied to its container.
-
-Result: 897,078 visits back to 2022.
-Run it on a copy first, back up the original, and keep the browser closed.
-
-## Cookies: decrypt, strip, convert
-
-Zen's importer does not move cookies.
-Arc's are AES-128-CBC with a key from PBKDF2-SHA1 over the
-"Arc Safe Storage" Keychain password, salt `saltysalt`, 1003 rounds, and
-an IV of 16 spaces.
-**Since Chromium cookie DB version 24, the plaintext starts with
-the SHA-256 of the host**, 32 bytes to strip before the actual value.
-
-Firefox's `moz_cookies` then mixes units:
-`expiry` is in milliseconds,
-`lastAccessed` and `creationTime` in microseconds.
-Container cookies go under `originAttributes = ^userContextId=N`.
-Zen's Arc import had already created one container per extra Arc profile,
-so the mapping was straightforward; 1,634 cookies, none undecryptable.
-
-## Containers are not profiles
-
-Zen imports extra Arc profiles as containers.
-Containers separate cookies, site storage, and cache.
-They share history, bookmarks, extensions, and saved passwords.
-For me that was enough; for someone splitting work and personal identity,
-it may not be.
-
-## Cache does not move
-
-Chromium and Gecko caches are different formats with no converter.
-It is only a cache. It rebuilds.
-
-## Extensions and their settings
-
-Most of my extensions exist on addons.mozilla.org under the same name.
-Two lessons:
-
-- Search by name finds look-alikes.
-  Check daily users and last update before trusting a match.
-- Sideloaded extensions get no toolbar placement;
-  they sit in Zen's overflow menu and look missing.
-
-Extension settings live in Arc's `Local Extension Settings` and
-`Sync Extension Settings` LevelDB folders.
-Small stores are only in the `.log` file, which a 60-line Python parser can
-read: 32 KiB blocks, 7-byte record headers, write batches of
-varint-prefixed keys and values.
-Writing them into Firefox's extension storage is not practical, so
-I exported JSON for the extensions with an import button
-(Vimium, SponsorBlock, DeArrow) and set the rest by hand.
-
-## "Boosts" were not where I thought
-
-Arc's `boosts` folder was empty.
-The scripts I thought of as Boosts were actually in the
-"User JavaScript and CSS" extension's storage, already
-written as userscripts with `// ==UserScript==` headers.
-They import into Violentmonkey as a zip of `.user.js` files.
-The one real Arc Boost appears only as an ID; its content apparently lives on
-Arc's servers.
-
-## Things I would do differently
-
-- Read the prefs' source before assuming `0` means unlimited.
-- Find the locked profile before configuring anything.
-- Never write into a signed app bundle.
-- Test every database write on a copy, then compare counts.
+Arc is being sunset in a few days, so
+I am finally rushing this memo out after (lots of) procrastination.
+Below is the memo itself.
 
 ---
 
-*2026-11-13*
+Finally, I have to ditch Arc.
+
+I held on for years—Arc brought real innovations code editors have had for
+decades: auto-hide vertical tab bar, maximum free screen space,
+pinning tabs instead of bookmarks, and a single keyboard shortcut for
+switching tabs and choosing from history.
+
+Arc is proprietary, so I kind of knew I was on borrowed time.
+When Chromium dropped Manifest V2, I stopped updating Arc so
+I could keep uBlock Origin.[^ubo] Then, Arc updated itself anyway and
+broke uBlock Origin.
+Still, migrating browsers is such a pain that I procrastinated for
+about another year.
+
+[^ubo]: uBlock Origin is the best ad blocker, and it does not work with Manifest V3.
+
+Now Arc is being sunset.
+Not only that,
+[The Browser Company announced they would remotely disable Arc instances on
+December 22,
+2026](https://tidbits.com/2026/10/26/the-browser-company-kicks-arc-to-the-curb-on-22-december-2026/),
+an outrageous move.
+I take this as a lesson to never trust a company with software I rely on.
+
+Long story short: I looked at alternatives and decided
+[Zen Browser](https://zen-browser.app/) would suit my needs.
+Zen is an open-source Firefox fork with Arc-style Spaces, and **so far,
+it has held up.**
+
+Zen can import from Arc, but **its importer leaves a lot behind**.
+This would have been a big hassle back in the day, but
+nowadays it just means I had to make Claude some wishes, and
+it took only an hour or two in total.
+
+## Unlimited browsing history
+
+History was what made Arc smooth.
+I press <kbd>Command</kbd><kbd>T</kbd>, type a few words, and
+easily choose the exact page I want,
+even one I visited years ago.[^vimium_history]
+
+[^vimium_history]: Technically, Vimium offers the same thing, but it is less well-integrated and
+may not work in some tabs.
+
+Unfortunately, Zen's importer takes only the last 180 days, at most 2000 pages,
+and just the last few visits to each page. That's useless.
+
+This somehow cannot be configured to be unlimited in e.g.
+<about:config>, so I asked Claude to
+copy the history straight into Zen's database.
+Both browsers keep history in SQLite, so most of it is renaming columns and
+converting timestamps.
+Claude told me one interesting snag:
+each Firefox history row carries a `url_hash`, computed by a C++ function that
+plain `sqlite3` does not have.
+Claude rewrote it in a few lines of Python to
+match the rows Zen had already written.
+
+Now <kbd>Command</kbd><kbd>T</kbd> in Zen finds my old pages again.
+
+## Cookies, so I stay logged in
+
+Zen's importer does not move cookies at all, so I would have had to log in to
+every site again.
+
+Claude decrypted Arc's cookies with the key macOS keeps in the Keychain and
+wrote them into Zen. One surprise:
+newer Chromium versions put a 32-byte hash of the site's domain in front of
+each decrypted cookie, which has to be cut off.
+Every cookie came over, and I mostly stayed logged in.
+
+## Browser extensions
+
+This is the most tedious part by far.
+
+Most of my extensions exist for Firefox under the same name, but
+getting the settings to carry over is harder.
+Arc keeps them in its own database files that Firefox cannot read, so
+Claude extracted them, and I imported the ones with an import button (Vimium,
+SponsorBlock, DeArrow) and redid the rest by hand.
+
+Arc "Boosts" did not survive.
+Claude claimed it had exported them, but it had found the wrong data, so
+the Boosts were lost, and I rewrote some of them by hand.
+I should have used a user script extension in the first place.
+
+## Where Claude messed up
+
+Writing into the app.
+To preinstall Firefox extensions, Claude added a file inside `Zen.app`, which
+broke its code signature, and macOS then calls the app "damaged".
+Putting the extensions in the profile folder works instead.
+
+Finding the correct profile.
+Zen locks its first profile in `profiles.ini`, so settings written to
+any other profile are silently ignored.
+What did the trick was writing to the profile Zen actually uses, with
+Zen closed.
+
+## Small uncomfortable bits
+
+Tab switching did not sort by last-visited, and
+instead was like other browsers and used the order they show up in the tab bar.
+Turns out I needed to set `browser.ctrlTab.sortByRecentlyUsed = true` in
+<about:config>.
+
+Pinning tabs is <kbd>Shift</kbd><kbd>Command</kbd><kbd>D</kbd> instead of
+<kbd>Command</kbd><kbd>D</kbd>. I've been getting this wrong.
+
+Arc "profiles" are replaced with "containers" in Zen and only isolate cookies.
+Though, I think that shares a bit more in terms of settings and
+is actually a better design.
+
+---
+
+Note: this was Zen 1.24.2b; the Arc importer may behave differently in
+other versions.
+
+*Started: 2026-11-13. Finished: 2026-12-19.*

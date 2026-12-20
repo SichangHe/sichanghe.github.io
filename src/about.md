@@ -8,8 +8,7 @@ Independent thinker, interested in formal verification and systems problems of t
 Current:
 
 - Formal verification for networked systems using LLM agents and tools like [Verus](https://github.com/verus-lang/verus).
-- Anti-MLsys: Detect and understand LLM-generated web content.
-- Efficient LLM agents for the Web/ programming through domain knowledge.
+- Using domain knowledge to make programming agents more efficient.
 - Efficient scalable agentic software development with strong correctness and
     reliability guarantees.
 
@@ -23,7 +22,11 @@ Wider areas:
     databases.
 - Programming language infrastructure to enable robust static analysis.
 
-Previous: Federated learning, Internet routing, content provenance (C2PA).
+Previous:
+
+- Detecting LLM-generated web content.
+- Using domain knowledge to make Web agents more efficient.
+- Federated learning, Internet routing, content provenance (C2PA).
 
 ## Leisure Interests & Personal Trivia
 

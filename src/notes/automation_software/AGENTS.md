@@ -1,6 +1,7 @@
 (authored by human unless marked 🤖)
 
 Do not stress disks, understand CPU/RAM/IO stress; check and make sure no code you run does, including third-party code. Cache this check in `resource_usage.md` in each repo with a check date/commit.
+By default, anything we write should not. Take more resources than needed.
 
 I am a computer scientist working on systems.
 Follow Clear Writing Principles,
