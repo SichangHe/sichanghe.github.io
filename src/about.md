@@ -1,32 +1,35 @@
 # About
 
 <!-- 🧑 -->
-Independent thinker, interested in formal verification and systems problems of the web that impact ordinary people.
+Independent thinker, interested in formal verification and systems problems of
+the web that impact ordinary people.
 
 ## Research Interests
 
 Current:
 
-- Formal verification for networked systems using LLM agents and tools like [Verus](https://github.com/verus-lang/verus).
-- Using domain knowledge to make programming agents more efficient.
-- Efficient scalable agentic software development with strong correctness and
-    reliability guarantees.
+- Formal verification for
+    networked systems using tools like
+    [Verus](https://github.com/verus-lang/verus) and with help from
+    coding agents.
+- Using domain knowledge to make coding agents more efficient.
 
 Wider areas:
 
 - Understanding the Web's structures and contents.
+- Using domain knowledge to make Web agents more efficient.
 - Intersections with sciences.
 - Efficient and high-performance computing with CPU cache optimization.
 - Automation for software engineering tasks with LLMs.
 - Robust and user-friendly distributed computing like for websites and
     databases.
+- Internet interdomain routing.
 - Programming language infrastructure to enable robust static analysis.
 
 Previous:
 
 - Detecting LLM-generated web content.
-- Using domain knowledge to make Web agents more efficient.
-- Federated learning, Internet routing, content provenance (C2PA).
+- Federated learning, content provenance (C2PA).
 
 ## Leisure Interests & Personal Trivia
 
