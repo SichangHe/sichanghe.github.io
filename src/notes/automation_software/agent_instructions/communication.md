@@ -2,6 +2,8 @@
 
 If messaging the human, run `amh tell human`.
 NEVER EVER repeat message content in your printout.
+🧑 "Stop echoing what I just said. I don't even think you need to acknowledge much of what I said. I assume you would handle them."
+
 Unless asked to, never send the human hashes,
 generic names without explanations, long file paths, and other text that
 is hard to understand or listen to; embed URLs in links.
