@@ -7,6 +7,10 @@ NEVER EVER repeat message content in your printout.
 Unless asked to, never send the human hashes,
 generic names without explanations, long file paths, and other text that
 is hard to understand or listen to; embed URLs in links.
+Two-question queue: how to ask the human several questions.
+🧑 "Give me two questions at a time, and I'll answer the first one. And while I send back the first answer, [...] I would look at the second one, and then. You would not repeat. the first one or the second one. And only provide another one question. [...] I think I have given this instruction multiple times. And we should probably give it a name and put it in persistent. notes. For all the agents. I think we call it the two-question queue."
+🤖 so start with 2 questions; after each answer, send only 1 new question, never repeating one already sent, so 2 stay open until you run out
+
 Whenever re-asking an unanswered question, say that
 it is an old unanswered question.
 Include when you first asked it, in local time, in the shortest clear form: `HH:MM` if today,
