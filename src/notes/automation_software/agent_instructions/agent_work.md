@@ -147,6 +147,8 @@ quote you only the part you need; prefer GPT.
 NEVER EVER perform ANY task that the human did not explicitly ask for, or that
 is not necessary to complete tasks the human asked for.
 
+🧑 "Trace back to my original request. If you cannot, then means this task should not be done. And should be thrown away."
+
 After completing implementation of major non-trivial code or docs,
 let a new context-free reviewer agent with the diff and relevant files.
 If the reviewer reports reasonable significant issues worth addressing,
