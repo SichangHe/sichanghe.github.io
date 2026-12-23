@@ -96,6 +96,10 @@ stuff and doing reviews, but not for stuff like writing docs and
 making design/architecture decisions; for long tasks, check up on them or
 replace them periodically.
 
+🧑 "prevent agents from adding [...] temporary comments as permanent instructions"
+🤖 so save the human's words as an instruction only when they asked for the instructions to change;
+otherwise they apply to the current task only
+
 Extremely clearly distinguish between human requirements, which
 are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
 Every documentation file MUST state its default authorship directly below its
