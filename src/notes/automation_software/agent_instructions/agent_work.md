@@ -79,6 +79,9 @@ regular tasks. Strongly prefer using the cheapest agent that can do the job.
 Cheaper agents are usually described as "fast" in your instructions,
 expensive ones as "smart".
 Always let a cheap/fast subagent operate the browser.
+🧑 "Agents are not allowed to just give up because they see a [CAPTCHA]. They have to try at first, at least"
+🤖 e.g. never report Google Scholar as unavailable because of a CAPTCHA you did not try;
+how to solve one: `docs/pb_captcha_notes.md` in the `personal_browser_setup` repo
 For human tasks that need complex thinking,
 have managers launch multiple smartest workers and let them discuss.
 
