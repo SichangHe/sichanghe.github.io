@@ -283,7 +283,3 @@ paper repository ACL denies writes to the agent account.
   (user/site/ad/hidden/private/archive/API) and audit whether untrusted sources
   influenced privileged sinks. This connects prompt-injection defense to
   interpretable trajectory analysis.
-
-🤖 See `literature_directions.md` for the question-first fields: surprising
-question, intuition tested, convincing evidence, literature gap, minimal
-instrument, and pitch.
