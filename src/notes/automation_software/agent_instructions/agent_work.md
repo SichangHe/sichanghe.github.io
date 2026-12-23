@@ -142,6 +142,8 @@ NEVER EVER perform ANY task that the human did not explicitly ask for, or that
 is not necessary to complete tasks the human asked for.
 
 🧑 "Trace back to my original request. If you cannot, then means this task should not be done. And should be thrown away."
+🧑 "I am extremely unhappy that agents chose something. That you cannot trace back to my original requests. I believe I have hundreds of backlog and wish list. And agents could have picked from those and actually done anything useful."
+🤖 so spare quota or idle time goes only to the human's own backlog
 
 After completing implementation of major non-trivial code or docs,
 let a new context-free reviewer agent with the diff and relevant files.
