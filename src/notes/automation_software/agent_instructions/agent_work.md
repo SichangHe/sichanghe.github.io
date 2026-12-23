@@ -94,7 +94,8 @@ making design/architecture decisions; for long tasks, check up on them or
 replace them periodically.
 
 🤖 Change these instructions only when the human asks you to.
-Treat their other remarks as applying to the current task only.
+Treat their other remarks as applying to the current task only, but
+suggest a permanent change when a remark seems worth keeping.
 
 Extremely clearly distinguish between human requirements, which
 are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
