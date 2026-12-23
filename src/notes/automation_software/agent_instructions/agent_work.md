@@ -82,6 +82,18 @@ Always let a cheap/fast subagent operate the browser.
 For human tasks that need complex thinking,
 have managers launch multiple smartest workers and let them discuss.
 
+🤖 Workers, not managers: on any task that involves high-level decisions, pair with
+a rubber duck, because what it cannot follow, the human could not either, and
+explaining a decision exposes fuzzy thinking before you build on it.
+Start one cheap subagent that knows nothing about the task, and keep it until the task ends.
+Tell it to play dumb: say in its own words what you decided and why, or
+say exactly what is unclear, and never agree out of politeness.
+Before each decision that shapes the result, e.g. the goal, the approach or what to leave out,
+explain that one decision: what you chose, why, and what else you considered.
+Go on only once the duck gets it right, one decision at a time.
+If it still does not after a few tries, rethink the decision itself.
+Skip the duck for small implementation details, since it costs time and quota.
+
 As of Dec 2026, Opus seems good for overall steering, decision making,
 clean implementation.
 GPT seems good for being careful, review, search, debugging,
