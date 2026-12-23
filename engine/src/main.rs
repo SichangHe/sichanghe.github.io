@@ -1,5 +1,6 @@
 //! Builds the website: `site_engine REPOSITORY OUTPUT`.
 mod edit_time;
+mod links;
 mod summary;
 mod text;
 
@@ -20,7 +21,7 @@ use crate::{
 
 const SITE: &str = "https://sichanghe.github.io/";
 /// The CV is published by another repository; its page here only feeds search.
-const EXTERNAL: &str = "curriculum_vitae/index.html";
+const EXTERNAL_DIR: &str = "curriculum_vitae";
 const N_RECENT: usize = 30;
 /// Pages mdBook generated that have no counterpart here.
 const MOVED_TO_SITE_MAP: [&str; 2] = ["print.html", "toc.html"];
@@ -71,6 +72,7 @@ fn main() -> Result<()> {
             body: render(&expand_includes(&file)?, &mut math),
         });
     }
+    let mut written = Vec::new();
     for (i, page) in pages.iter().enumerate() {
         let section = page
             .chapter
@@ -89,18 +91,16 @@ fn main() -> Result<()> {
         let content = format!("{}{footer}{edited}", page.body.html());
         let before = i.checked_sub(1).map(|i| pages[i].url.as_str());
         let after = pages.get(i + 1).map(|page| page.url.as_str());
-        write(
-            out,
+        let html = fill(
+            &template,
             &page.url,
-            &fill(
-                &template,
-                &page.url,
-                &page.chapter.name,
-                &content,
-                before,
-                after,
-            ),
-        )?;
+            &page.chapter.name,
+            &content,
+            before,
+            after,
+        );
+        write(out, &page.url, &html)?;
+        written.push((page.url.clone(), html));
     }
 
     let site_map = fill(
@@ -132,8 +132,19 @@ fn main() -> Result<()> {
         "toc.js",
         &read(&theme.join("toc.js"))?.replace("{{toc}}", &sidebar(&chapters)),
     )?;
-    write(out, "sitemap.xml", &sitemap_xml(&pages))?;
-    write(out, "search.json", &search_index(&pages)?)
+    write(
+        out,
+        "sitemap.xml",
+        &sitemap_xml(&pages, &read(&src.join("robots.txt"))?),
+    )?;
+    write(out, "search.json", &search_index(&pages)?)?;
+
+    let exists = |url: &str| Path::new(url).starts_with(EXTERNAL_DIR) || out.join(url).is_file();
+    for (url, link) in links::broken(&written, exists) {
+        // GitHub shows lines of this form on the page of the build.
+        println!("::warning title=Broken link::{url} links to {link}");
+    }
+    Ok(())
 }
 
 fn read(path: &Path) -> Result<String> {
@@ -335,10 +346,17 @@ fn unix_order(time: &str) -> i64 {
     ((days * 24 + n(11, 13)) * 60 + n(14, 16) - offset_min) * 60 + n(17, 19)
 }
 
-fn sitemap_xml(pages: &[Page]) -> String {
+/// Leaves out what `robots.txt` hides from search engines.
+fn sitemap_xml(pages: &[Page], robots: &str) -> String {
+    let hidden: Vec<&str> = robots
+        .lines()
+        .filter_map(|line| line.strip_prefix("Disallow: /"))
+        .map(str::trim)
+        .collect();
     let mut urls: Vec<String> = pages
         .iter()
-        .filter(|page| page.url != EXTERNAL)
+        .filter(|page| !Path::new(&page.url).starts_with(EXTERNAL_DIR))
+        .filter(|page| !hidden.iter().any(|prefix| page.url.starts_with(prefix)))
         .map(|page| {
             let edited = page
                 .edited

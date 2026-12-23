@@ -8,6 +8,7 @@
     const toggle = document.getElementById("mdbook-search-toggle");
     const MAX_RESULTS = 50;
     const EXCERPT_CHARS = 160;
+    const splitTerms = query => query.toLowerCase().split(/\s+/).filter(Boolean);
     let sections;
     async function load() {
         const response = await fetch(`${path_to_root}search.json`);
@@ -41,7 +42,8 @@
     function resultItem(section, terms) {
         const item = document.createElement("li");
         const link = document.createElement("a");
-        link.href = path_to_root + section.url;
+        const [page, id = ""] = section.url.split("#");
+        link.href = `${path_to_root}${page}?highlight=${encodeURIComponent(terms.join(" "))}${id && `#${id}`}`;
         appendMarked(link, section.title, terms);
         const excerpt = document.createElement("span");
         excerpt.className = "teaser";
@@ -50,9 +52,28 @@
         item.append(link, excerpt);
         return item;
     }
+    // Marks the words of a followed search result; Escape removes the marks.
+    function markPage() {
+        const terms = splitTerms(new URLSearchParams(location.search).get("highlight") ?? "");
+        if (!terms.length) return;
+        const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT, node =>
+            node.parentElement.closest(".katex, script, style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const node of nodes) {
+            const lower = node.data.toLowerCase();
+            if (!terms.some(term => lower.includes(term))) continue;
+            const marked = document.createDocumentFragment();
+            appendMarked(marked, node.data, terms);
+            node.replaceWith(marked);
+        }
+    }
+    function unmarkPage() {
+        for (const mark of document.querySelectorAll("main mark")) mark.replaceWith(mark.textContent);
+    }
     async function search() {
         const query = bar.value;
-        const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+        const terms = splitTerms(query);
         outer.classList.toggle("hidden", !terms.length);
         if (!terms.length) return;
         header.textContent = "Loading…";
@@ -88,11 +109,15 @@
     });
     document.addEventListener("keydown", event => {
         if (event.ctrlKey || event.metaKey || event.altKey) return;
-        if (event.key === "Escape") return show(false);
+        if (event.key === "Escape") {
+            unmarkPage();
+            return show(false);
+        }
         if (event.target.closest("input, textarea, [contenteditable]")) return;
         if (event.key === "/" || event.key === "s") {
             event.preventDefault();
             show(true);
         }
     });
+    markPage();
 })();
