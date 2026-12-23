@@ -87,8 +87,6 @@ Avoid paraphrasing the human's text unless it is really poorly written, because
 paraphrasing usually lose information.
 Prefer to copy the exact human text or
 narrow source excerpts into the worker prompt.
-Append additional context to the message as needed, clearly separated from
-the human text.
 
 Prefer to resume existing agents for followup work even if they exited.
 
