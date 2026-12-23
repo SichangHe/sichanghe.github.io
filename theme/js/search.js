@@ -75,7 +75,7 @@
         const query = bar.value;
         const terms = splitTerms(query);
         outer.classList.toggle("hidden", !terms.length);
-        if (!terms.length) return;
+        if (!terms.length) return list.replaceChildren();
         header.textContent = "Loading…";
         try {
             sections ??= load();
@@ -99,7 +99,9 @@
     toggle.addEventListener("click", () => show(wrapper.classList.contains("hidden")));
     bar.addEventListener("input", search);
     document.getElementById("mdbook-searchbar-outer").addEventListener("submit", event => event.preventDefault());
+    // While an input method composes, e.g. Pinyin, the keys belong to it.
     wrapper.addEventListener("keydown", event => {
+        if (event.isComposing) return;
         const links = [...list.querySelectorAll("a")];
         const step = {ArrowDown: 1, ArrowUp: -1}[event.key];
         if (event.key === "Enter" && event.target === bar) links[0]?.click();
@@ -108,7 +110,7 @@
         (links[links.indexOf(document.activeElement) + step] ?? bar).focus();
     });
     document.addEventListener("keydown", event => {
-        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
         if (event.key === "Escape") {
             unmarkPage();
             return show(false);

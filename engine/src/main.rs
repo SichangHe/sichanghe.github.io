@@ -140,9 +140,17 @@ fn main() -> Result<()> {
     write(out, "search.json", &search_index(&pages)?)?;
 
     let exists = |url: &str| Path::new(url).starts_with(EXTERNAL_DIR) || out.join(url).is_file();
-    for (url, link) in links::broken(&written, exists) {
-        // GitHub shows lines of this form on the page of the build.
-        println!("::warning title=Broken link::{url} links to {link}");
+    let broken: Vec<String> = links::broken(&written, exists)
+        .into_iter()
+        .map(|(url, link)| format!("{url} links to {link}"))
+        .collect();
+    if !broken.is_empty() {
+        // GitHub shows a line of this form, with `%0A` for line breaks, on the page of the build.
+        println!(
+            "::warning title={} dead links::{}",
+            broken.len(),
+            broken.join("%0A")
+        );
     }
     Ok(())
 }
