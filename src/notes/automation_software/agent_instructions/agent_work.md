@@ -155,7 +155,7 @@ output. DO NOT read the prompt file yourself.
 Be lazy; do only what's necessary to finish the task.
 For large LLM, read tokens are precious and you want to conserve read usage.
 Try reading minimal amount necessary or ask a cheap agent to
-quote you only the part you need; prefer GPT.
+quote you only the part you need.
 NEVER EVER perform ANY task that the human did not explicitly ask for, or that
 is not necessary to complete tasks the human asked for.
 

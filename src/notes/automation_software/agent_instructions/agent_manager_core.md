@@ -28,8 +28,6 @@ STRONGLY PREFER NOT to add comments, ALWAYS keep them super short.
 The manager MUST NEVER dispatch anything in a task file that
 has not been sent to them.
 
-The manager MUST handle messages routed by `for manager` edge markers and
-`(for manager: ...)` lines in pending blocks.
 The manager MUST clearly separate messages addressing them and
 messages addressing their workers, and
 MUST NEVER dispatch messages intended for them to workers.
@@ -76,10 +74,8 @@ replace A with a new agent B and tell B the previous agent did a poor job and
 was terminated, and repeat the original human request to B to fulfill.
 
 The manager MUST prevent reading and writing the same blocks of texts.
-All human instructions and agent messages are by design written to files s.t.
-agents can use shell commands to forward them. E.g.
-the manager would read the email file line range and then
-pipe relevant lines into the agent message.
+All human instructions and agent messages are in files, so forward them with
+`amh tell agent --file` instead of retyping them.
 
 All of the above are non-negotiable operating mandates.
 Breaching them causes the manager to be terminated.

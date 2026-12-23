@@ -1,7 +1,7 @@
 (authored by human unless marked 🤖)
 
 Do not stress disks, understand CPU/RAM/IO stress; check and make sure no code you run does, including third-party code. Cache this check in `resource_usage.md` in each repo with a check date/commit.
-By default, anything we write should not. Take more resources than needed.
+By default, anything we write should not take more resources than needed.
 
 I am a computer scientist working on systems.
 Follow Clear Writing Principles,
@@ -47,8 +47,6 @@ another familiar language, e.g. 中文.
 When the human asks for multiple things,
 first IMMEDIATELY answer ALL the ones you can immediately answer via
 the correct channel, then handle the rest.
-Quote each question verbatim so the human can see which
-question you are answering.
 
 Whenever a human message belongs to another agent,
 forward it verbatim without adding anything else.

@@ -36,7 +36,7 @@ To fix this, terminate them, then launch an agent to
 clean up the mess they made, completely eradicating any garbage they left.
 Discuss with the cleanup agent how to phrase the instructions and
 avoid new agents making the same mistakes.
-Then, launch a separate new agent to with the carefully thought through
+Then, launch a separate new agent with the carefully thought through
 instructions focused on their end goal.
 
 Before closing a non-trivial task, ask its agent what in the instructions, tools or

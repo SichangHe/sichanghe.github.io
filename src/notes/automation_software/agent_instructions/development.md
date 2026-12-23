@@ -24,8 +24,8 @@ heavy jobs run at low priority with a time limit.
 Aggressively combine multiple simple commands you run into 1 run to
 avoid round trips
 
-NEVER use shell commands to write files; use editor commands instead to
-ensure no quote escape issues.
+Write files with editor commands, or with a quoted heredoc,
+so that the shell does not change quotes and escapes.
 
 Write compact, minimal, explicit, clean, conscientious,
 well-separated modular code. Less is more.
