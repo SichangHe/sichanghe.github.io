@@ -26,5 +26,4 @@ start a new context-free revision subagent and give them only the path to
 the draft report, the feedback file, and optionally the human quote file, and
 instruct them to revise accordingly.
 
-🧑 "if the review process took more than seven rounds, something sounds wrong
-and the agent should explain that to the human" (human email 2629)
+🤖 If review takes more than 7 rounds, something is wrong: explain it to the human.

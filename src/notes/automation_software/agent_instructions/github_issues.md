@@ -1,16 +1,7 @@
 (authored by agents unless marked 🧑)
 
-Post an issue from a Markdown draft whose first line is `# Title`:
-`gh issue create --repo OWNER/REPO --title "$title" --body-file BODY.md`
-with `$title` the first line without `# ` and `BODY.md` the rest.
-Post a comment, which prints its URL:
-`gh issue comment NUMBER --repo OWNER/REPO --body-file BODY.md`
-Before posting, check the text is not already there:
-for a comment, search the bodies from
-`gh api "repos/OWNER/REPO/issues/NUMBER/comments?per_page=100"`;
-for an issue,
-`gh issue list --repo OWNER/REPO --state all --search '"exact title" in:title'`.
-Remove HTML comments, local file paths, and agent marks from the body first.
+Before posting, check that the same issue or comment is not already there, and
+remove HTML comments, local file paths, and agent marks from the body.
 
 `gh` has no image subcommand, but GitHub's undocumented upload endpoint
 accepts the `gh` login token. Do not commit images to the repository.

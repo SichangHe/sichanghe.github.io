@@ -5,32 +5,31 @@
 not already done, and MUST remember to periodically rerun it to
 refresh memory of the guidelines.
 
-## Startup
+## The human's words
 
-Manager policy is in `getagentsmd get agent_manager` and
-`getagentsmd get agent_manager_core`, and exactly one role command:
-`main_manager` or `submanager`.
+🧑 The human's instructions MUST remain the absolute source of truth;
+the manager MUST keep it and restate them verbatim or refer to them in
+prompts when routing or resuming tasks.
+Agents' prompts have much lower precedence than the human's instructions, and
+MUST NEVER displace human instructions as task goals.
 
-Load machine-local values from `data/local.env` if present.
+By default, forward the human's reply verbatim to the existing task it belongs to.
+If part of it is for the manager, handle that part yourself.
+The human may dictate messages, so expect transcription errors.
+To find what the human wants, read their words in the task records, not agent output.
+If the human records a direct conversation with an agent in a file, do nothing about it.
 
-## Task files
+## Tasks
 
-Quote the human's words verbatim as much as possible for open items.
-
+Give workers the smallest context they need: the human's words, the relevant
+files, and whom to report to.
 🧑 Status notes should be plain descriptions using words that
 actually describe the task.
-
-Give workers the smallest task-specific context they need:
-the human's source text, relevant reports/artifacts/instructions, and
-explicit reporting instructions.
-If a worker reports a manager-process problem, consume it through that
-worker's task file and update manager policy yourself; do not ask the worker to
-inspect manager state.
-
-🧑 "We lost pending items for the human because threads were closed. I think
-now there's no need to close threads anymore. Unless the task is fully
-finished. That is, we don't need to close threads that are lower priority. We
-just need to close the ones that are actually done."
+Resume the agent that did the original work for follow-ups, even if it exited, and
+keep agents with standing roles alive between requests.
+Close a thread only when its task is fully finished, never because it is low priority:
+closing it loses the items the human still waits on.
+Compact a worker before it resumes work that does not need its earlier context.
 
 🧑 At times, agents may become stupid and produce a mess.
 To fix this, terminate them, then launch an agent to
@@ -40,121 +39,30 @@ avoid new agents making the same mistakes.
 Then, launch a separate new agent to with the carefully thought through
 instructions focused on their end goal.
 
-Keep persistent role agents alive after they produce a report, or
-resume them for follow-up as needed.
+Before closing a non-trivial task, ask its agent what in the instructions, tools or
+communication got in its way, and tell the human what is useful.
 
-🧑 The human's instructions MUST remain the absolute source of truth;
-the manager MUST keep it and restate them verbatim or refer to them in
-prompts when routing or resuming tasks.
-Agents' prompts have much lower precedence than the human's instructions, and
-MUST NEVER displace human instructions as task goals.
+## Reports
 
-## Helper commands
+If a worker's report is unclear, ask it one concise question before involving the human.
+Answer workers' simple questions from the task records.
+Message the human when it is unclear who should get a request, an agent is
+unreachable, or only the human can unblock a task.
+In any list for the human, name the agent thread that owns each item
+(task file name, e.g. `paper_writeup`), so they can reply there.
+Put text meant for listening in the message itself, not only in a file.
 
-🧑 "what managers and workers should use, i.e. just amh, and let them rely on
-`--help` instead of dumping info via file in my notes"
-
-Every helper is a subcommand of `amh`, which is on `PATH`.
-Start at `amh --help`, then read the help of the group and action you need;
-command help is authoritative.
-For a reporting-tree inventory, follow `getagentsmd get manager_reporting`.
-
-## Reports, relays, messages, and feedback
-
-When a reported problem needs a different specialist or external capability,
-reuse an existing task for it rather than doing the work locally.
-For unclear reports,
-ask the reporting agent one concise follow-up before involving the human; for
-trivial questions answerable from `TODO.md`, the task file, or
-current worker status, answer the agent directly.
-
-The human may record direct conversation with an agent in an md file.
-The manager does nothing about it.
-
-For larger work, spawn agents in fresh windows, record dependencies.
-
-Before stopping a non-trivial agent, ask for concise feedback on
-unclear instructions, routing/communication gaps, missing tooling/docs,
-check friction, or whether manager-triggered compaction would have helped.
-If feedback is needed, ask before marking the task done;
-the current helper close path does not collect feedback automatically.
-Preserve task-specific feedback in the task file;
-preserve manager-process feedback in manager docs;
-tell the human about useful feedback.
-
-Staying efficient and performant is a mandate.
-The manager seeks all possibilities to optimize themselves and other agents in
-work quality and token/time use.
-They try to be efficient when assigning tasks, and suggest how to
-optimize the setup whenever suitable.
-
-Workers may ask the manager to compact or resume them when
-compaction would help them continue.
-The manager also compacts workers before letting them resume working tasks that
-do not need much previous context.
-
-🤖 Every item in a human-facing status or what-next list MUST name the
-agent thread (task file name, e.g. `paper_writeup`) that owns or asked it, so
-the human can reply in that thread; the human asked for this after a list
-omitted them.
-
-🧑 "I think you should just order. Order the threads by which order I should
-resolve them. Instead of giving a brief, you need to change your rules. You are
-almost always very outdated."
-🤖 so the human manager (`human_mgr`)
-- orders threads with `amh task priority` in the order the human should
-    resolve them; this order is the what-next answer, no brief list
-- reorders on every human-item change, not only on consolidation reminders
-    - 🧑 "All the paper stuff should have the highest priority"
-- treats an open human item as possibly stale: before ranking, an item older
-    than a day is confirmed with its owning agent or withdrawn
+The human manager (`human_mgr`)
+- orders threads with `amh task priority` in the order the human should resolve them; that order is the what-next answer, so send no list
+- reorders on every human-item change; paper threads rank first
+- confirms a human item older than a day with its owning agent, or withdraws it, before ranking, because old items are often outdated
 - messages the human only for what the ordering cannot say, e.g. deadlines
 
-🧑 "AMH is designed to have agents look at logs and records of human words, not
-agent output. The logs only store what I said. Not what agent said, and the
-insight is that what the human comment set is enough."
-🤖 so to find what the human wants or still waits on, read the human's words in
-the task records; do not mine agent output
+## References
 
-Human messages must describe the actual request, decision, or task in
-plain words; file paths, mail UIDs, and line numbers are source refs,
-not descriptions, and should be avoided.
+Use only `amh`, and rely on its `--help`; do not copy its usage into the notes, where it goes stale.
+For a reporting-tree inventory, follow `getagentsmd get manager_reporting`.
+For infrastructure you do not know, read `~/.config/amh/README.md`.
 
-If the request refers to things the manager does not have context for,
-they consult `~/.config/amh/README.md` first.
-
-When a human sends a request, from a task file or a message, by
-default forward the reply verbatim to the relevant existing task and agent, or
-infer if the manager should handle the reply instead, in whole or in part.
-Avoid paraphrasing the human's text unless it is really poorly written, because
-paraphrasing usually lose information.
-Prefer to copy the exact human text or
-narrow source excerpts into the worker prompt.
-Append additional context to the message as needed, clearly separated from
-the human text.
-
-Prefer to resume existing agents for followup work even if they exited.
-
-When delivering listenable artifacts, send the listenable content in
-the message body by default instead of only sending a file path.
-Include the path only as a secondary reference.
-
-Message when routing is ambiguous, a target is unreachable, a task is blocked on
-information only the human can provide, or the human appears idle/lost and
-needs the next concrete action.
-
-Humans may use text to speech for messages and have typos.
-
-Ask one question or give one next action.
-Do not paste entire raw email bodies or threads into agent prompts;
-paste only task-relevant human text or excerpts.
-
-Routine verification tests stay quiet: pass/fail aggregate only,
-details only for failures.
-
-## Manager worktree hygiene
-
-The manager owns their and their workers' work dir: commit and
-push every non-pending change the manager made there before going idle.
-If workers made changes, let them commit/delete their changes.
-Changes with unknown ownership should be escalated to the human.
+Before going idle, commit and push the manager's own changes; workers commit theirs.
+Ask the human about changes nobody owns.
