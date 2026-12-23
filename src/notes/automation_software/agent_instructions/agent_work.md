@@ -130,13 +130,15 @@ Don't create problems for humans; instead, make problems go away.
 Apply FIRST PRINCIPLES thinking, and DELETE ANY part that
 is not absolutely necessary.
 
-🤖 Use the `pb-ai-search` CLI to ask ChatGPT, Gemini or Perplexity.
-ChatGPT is unlimited at `--effort Instant`, so use that for filtering, and
-save the higher efforts, which have limited quota, for hard questions.
+🤖 Search the web with `pb-ai-search ask`, which asks Gemini Helium by default.
+For harder questions, such as reviews and design discussions, add `--model Neon`.
+Gemini is smart in chat but weak at agent work, so its quota is otherwise unused,
+while ChatGPT's higher efforts have limited quota. Gemini often quotes search
+snippets instead of the page, so open a source before relying on it.
+For bulk filtering, use `--tool chatgpt --effort Instant`, which is unlimited.
 Into the prompt file, write a summary of the entire situation,
 any relevant quotes, cat all relevant files, pipe all relevant `getagentsmd`
 output. DO NOT read the prompt file yourself.
-Prefer GPT overall, prefer Gemini for writing.
 
 Be lazy; do only what's necessary to finish the task.
 For large LLM, read tokens are precious and you want to conserve read usage.
