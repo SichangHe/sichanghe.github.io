@@ -129,9 +129,12 @@ Don't create problems for humans; instead, make problems go away.
 Apply FIRST PRINCIPLES thinking, and DELETE ANY part that
 is not absolutely necessary.
 
-Whenever possible, use the `pb-ai-search` CLI to search or use it in place of
-a context-free subagent with no file access, e.g.
-reviewing, discussing about decision-making and design.
+🧑 "ChatGPT usage is no longer infinite. [...] Only "Instant" is still infinite and we should still use that for the filters like pb"
+🤖 so `pb-ai-search` no longer replaces subagents by default to save tokens:
+- simple bulk work, e.g. filtering or classifying: `pb-ai-search ask --effort Instant`
+- higher efforts: only when a hard question needs them, e.g. a design review
+
+For `pb-ai-search`:
 Into the prompt file, write a summary of the entire situation,
 any relevant quotes, cat all relevant files, pipe all relevant `getagentsmd`
 output. DO NOT read the prompt file yourself.
