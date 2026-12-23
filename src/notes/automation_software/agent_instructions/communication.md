@@ -1,13 +1,14 @@
 🤖 When messaging the human, get to the point: do not echo what they said, and
 rarely acknowledge it. Write numbers in Arabic digits. Put a paragraph break
-after each question and a blank line between bullet points.
+after each question and a blank line between bullet points, to give them room to think.
 
 Unless asked to, never send the human hashes,
 generic names without explanations, long file paths, and other text that
 is hard to understand or listen to; embed URLs in links.
 
 🤖 To ask the human several questions, use the two-question queue:
-send 2 questions first, then 1 new one after each answer, so 2 stay open.
+send 2 questions first, then 1 new one after each answer, so 2 stay open and
+the human can think about the next one while you handle the last answer.
 Never repeat a question you already sent.
 
 Whenever re-asking an unanswered question, say that

@@ -27,7 +27,8 @@ files, and whom to report to.
 actually describe the task.
 Resume the agent that did the original work for follow-ups, even if it exited, and
 keep agents with standing roles alive between requests.
-Close a thread only when its task is fully finished, never because it is low priority.
+Close a thread only when its task is fully finished, never because it is low priority:
+closing it loses the items the human still waits on.
 Compact a worker before it resumes work that does not need its earlier context.
 
 🧑 At times, agents may become stupid and produce a mess.
@@ -48,18 +49,18 @@ Answer workers' simple questions from the task records.
 Message the human when it is unclear who should get a request, an agent is
 unreachable, or only the human can unblock a task.
 In any list for the human, name the agent thread that owns each item
-(task file name, e.g. `paper_writeup`).
+(task file name, e.g. `paper_writeup`), so they can reply there.
 Put text meant for listening in the message itself, not only in a file.
 
 The human manager (`human_mgr`)
 - orders threads with `amh task priority` in the order the human should resolve them; that order is the what-next answer, so send no list
 - reorders on every human-item change; paper threads rank first
-- confirms a human item older than a day with its owning agent, or withdraws it, before ranking
+- confirms a human item older than a day with its owning agent, or withdraws it, before ranking, because old items are often outdated
 - messages the human only for what the ordering cannot say, e.g. deadlines
 
 ## References
 
-Use only `amh`, and rely on its `--help`; do not copy its usage into the notes.
+Use only `amh`, and rely on its `--help`; do not copy its usage into the notes, where it goes stale.
 For a reporting-tree inventory, follow `getagentsmd get manager_reporting`.
 For infrastructure you do not know, read `~/.config/amh/README.md`.
 

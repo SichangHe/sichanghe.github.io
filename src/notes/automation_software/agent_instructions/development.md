@@ -64,6 +64,7 @@ a summary. End sentences with periods, quote strings with `backticks`.
 Keep maximally compressed natural language design doc for
 all code you've written.
 Explain what code does, why, control flow, assumptions, non-obvious info.
+🤖 Make each tradeoff clear: what was chosen, what it costs, and what the alternatives were.
 Separate doc from code; keep them in separate small Markdown files (try to
 be <200 lines).
 Never include line numbers or numbering bc they change;
@@ -103,9 +104,9 @@ Never repeatedly run and enumerate tests, write them into a single script which
 only reports failures
 
 🤖 Where files go:
-- work in the task's repo, which related tasks share, plus an optional private companion repo; no new top-level directories for a task
+- work in the task's repo, which related tasks share, plus an optional private companion repo; no new top-level directories for a task, because scattered work has to be consolidated later
 - data goes in the project's git-ignored `data/`
-- never use or create `agent_scratch`
+- never use or create `agent_scratch`; everything belongs to some project, so keep it in that repo
 - project drafts go in the project's repo; emails and similar messages go in the `email` repo, named like sent ones, with a line such as `(draft: not sent)` inside the file
 - every repo has a remote
 

@@ -94,8 +94,9 @@ making design/architecture decisions; for long tasks, check up on them or
 replace them periodically.
 
 🤖 Change these instructions only when the human asks you to.
-Treat their other remarks as applying to the current task only, but
-suggest a permanent change when a remark seems worth keeping.
+Apply their other remarks to the current task only: most are about the moment, and
+saving them as rules piles up outdated, conflicting instructions that make agents worse.
+Suggest a permanent change when a remark seems worth keeping.
 
 Extremely clearly distinguish between human requirements, which
 are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
@@ -145,7 +146,8 @@ NEVER EVER perform ANY task that the human did not explicitly ask for, or that
 is not necessary to complete tasks the human asked for.
 
 🤖 Every task must trace back to something the human asked for; drop any that does not.
-Spend spare quota or idle time on the human's own backlog.
+The human has a long backlog, so spare quota or idle time spent on it is useful, while
+work that agents invent takes quota away from it.
 
 After completing implementation of major non-trivial code or docs,
 let a new context-free reviewer agent with the diff and relevant files.
