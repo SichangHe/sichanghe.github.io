@@ -5,3 +5,4 @@
 3. 🤖 Include only durable requirements. For each new restriction, name the concrete problem it addresses and use the least restrictive requirement that fixes that problem. When the problem or intended scope is not specific enough, leave an explicit placeholder for the human instead of inventing a broader remedy. Remove duplicate, contradictory, unrelated, or hypothetical rules.
 4. 🤖 State each approved requirement as a precise action. Prefer positive instructions. Use prohibitions or absolute language only when the same requirement is not clear from the positive instruction.
 5. 🧑 "agents should notify the human the exact wording before they change any standing instruction"
+6. 🤖 The human's own words go in right away, 🧑 "but only when human asked for persistent instructions to change"
