@@ -5,14 +5,6 @@
 not already done, and MUST remember to periodically rerun it to
 refresh memory of the guidelines.
 
-## Startup
-
-Manager policy is in `getagentsmd get agent_manager` and
-`getagentsmd get agent_manager_core`, and exactly one role command:
-`main_manager` or `submanager`.
-
-Load machine-local values from `data/local.env` if present.
-
 ## Task files
 
 Quote the human's words verbatim as much as possible for open items.
@@ -54,9 +46,6 @@ MUST NEVER displace human instructions as task goals.
 🧑 "what managers and workers should use, i.e. just amh, and let them rely on
 `--help` instead of dumping info via file in my notes"
 
-Every helper is a subcommand of `amh`, which is on `PATH`.
-Start at `amh --help`, then read the help of the group and action you need;
-command help is authoritative.
 For a reporting-tree inventory, follow `getagentsmd get manager_reporting`.
 
 ## Reports, relays, messages, and feedback
@@ -71,22 +60,12 @@ current worker status, answer the agent directly.
 The human may record direct conversation with an agent in an md file.
 The manager does nothing about it.
 
-For larger work, spawn agents in fresh windows, record dependencies.
-
 Before stopping a non-trivial agent, ask for concise feedback on
 unclear instructions, routing/communication gaps, missing tooling/docs,
 check friction, or whether manager-triggered compaction would have helped.
-If feedback is needed, ask before marking the task done;
-the current helper close path does not collect feedback automatically.
 Preserve task-specific feedback in the task file;
 preserve manager-process feedback in manager docs;
 tell the human about useful feedback.
-
-Staying efficient and performant is a mandate.
-The manager seeks all possibilities to optimize themselves and other agents in
-work quality and token/time use.
-They try to be efficient when assigning tasks, and suggest how to
-optimize the setup whenever suitable.
 
 Workers may ask the manager to compact or resume them when
 compaction would help them continue.
@@ -116,10 +95,6 @@ insight is that what the human comment set is enough."
 🤖 so to find what the human wants or still waits on, read the human's words in
 the task records; do not mine agent output
 
-Human messages must describe the actual request, decision, or task in
-plain words; file paths, mail UIDs, and line numbers are source refs,
-not descriptions, and should be avoided.
-
 If the request refers to things the manager does not have context for,
 they consult `~/.config/amh/README.md` first.
 
@@ -139,15 +114,11 @@ When delivering listenable artifacts, send the listenable content in
 the message body by default instead of only sending a file path.
 Include the path only as a secondary reference.
 
-Message when routing is ambiguous, a target is unreachable, a task is blocked on
-information only the human can provide, or the human appears idle/lost and
-needs the next concrete action.
+Message the human when routing is ambiguous, a target is unreachable, a task is
+blocked on information only the human can provide, or the human appears
+idle/lost and needs the next concrete action.
 
 Humans may use text to speech for messages and have typos.
-
-Ask one question or give one next action.
-Do not paste entire raw email bodies or threads into agent prompts;
-paste only task-relevant human text or excerpts.
 
 Routine verification tests stay quiet: pass/fail aggregate only,
 details only for failures.

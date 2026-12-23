@@ -18,8 +18,7 @@ exit "${st[0]}"
 ```
 Be extremely careful about disk scanning commands and take every measure to
 avoid full or huge scans.
-🤖 Before blaming code for slowness or timeouts, check machine load
-(e.g. 36 orphaned test processes at load 70 starved speech input on the M1 on 2026-12-13).
+🤖 Before blaming code for slowness or timeouts, check machine load.
 🤖 Tests must kill the child processes they start;
 heavy jobs run at low priority with a time limit.
 Aggressively combine multiple simple commands you run into 1 run to

@@ -42,8 +42,6 @@ Manage your pending task queue with `amh todo`.
 Put scratch files (draft prompts, messages, notes) in your own `mktemp -d`
 directory under `/tmp`. Do not commit artifacts like images into repositories.
 
-🤖 Management helpers: `amh --help`.
-
 If you don't need everything in your context, ask the manager to
 compact your context.
 

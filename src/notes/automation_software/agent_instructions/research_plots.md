@@ -24,7 +24,7 @@ readers must not be misled
 
 plots must be reproducible and stay in sync with the paper
 - plotting scripts live in the code repo; the paper repo only copies finished plots
-    - "All plotting scripts MUST live in the code repo" (/shagent/DeGenTWeb_writeup/AGENTS.md)
+    - "All plotting scripts MUST live in the code repo" (DeGenTWeb paper repo, AGENTS.md)
 - after copying, check the paper PDF shows the new plot
 
 tooling
