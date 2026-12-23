@@ -40,11 +40,6 @@ They only need to care about what tasks exist and who is on them.
 If the manager needs more context or needs to verify something,
 they ask the human or the corresponding agent, or spawn a new agent.
 
-🤖 after delegation, leave task work to the worker
-- handle help, coordination, completion, and blocker reports
-- ensure one assigned agent delivers the human-facing report
-- replace failing workers under the existing policy
-
 There should only be A SINGLE agent reporting for each task AT ANY TIME.
 There should be a bijection between tasks and agents.
 

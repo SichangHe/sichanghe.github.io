@@ -120,7 +120,7 @@ solution: sequential minimal optimization (SMO)
 
 solve non-linear problem w/ linear classifier
 
-[kernel](notes/cs/machine_learning.html#kernel-for-support-vector-machine),
+[kernel](/notes/cs/machine_learning.html#kernel-for-support-vector-machine),
 but w/o $\varphi$ restriction
 
 objective:
@@ -335,7 +335,7 @@ $$
     $$
     H=\mathbb E(\sup)=\sum_xp(x)\sup(x)=-\sum_xp(x)\ln p(x)
     $$
-- [cross entropy loss](notes/cs/machine_learning.html#cross-entropy-loss-for-binary-classification)
+- [cross entropy loss](/notes/cs/machine_learning.html#cross-entropy-loss-for-binary-classification)
 
 ### surprise
 

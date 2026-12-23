@@ -18,8 +18,7 @@ exit "${st[0]}"
 ```
 Be extremely careful about disk scanning commands and take every measure to
 avoid full or huge scans.
-🤖 Before blaming code for slowness or timeouts, check machine load
-(e.g. 36 orphaned test processes at load 70 starved speech input on the M1 on 2026-12-13).
+🤖 Before blaming code for slowness or timeouts, check machine load.
 🤖 Tests must kill the child processes they start;
 heavy jobs run at low priority with a time limit.
 Aggressively combine multiple simple commands you run into 1 run to
@@ -65,6 +64,7 @@ a summary. End sentences with periods, quote strings with `backticks`.
 Keep maximally compressed natural language design doc for
 all code you've written.
 Explain what code does, why, control flow, assumptions, non-obvious info.
+🤖 Make each tradeoff clear: what was chosen, what it costs, and what the alternatives were.
 Separate doc from code; keep them in separate small Markdown files (try to
 be <200 lines).
 Never include line numbers or numbering bc they change;
@@ -103,22 +103,12 @@ Never report when standard checks passed; it is assumed by default.
 Never repeatedly run and enumerate tests, write them into a single script which
 only reports failures
 
-"In principle, one task should have one repo. Repository, or maybe several tasks would share one. And, they may have, optionally another. Private repository in companion. Previously, agents have abused. Making directories. They need to be consolidated. Data directories should be ignored. And put in some sort of data slash. Under each corresponding project, and code should be consolidated into the repositories they belong. Every repository should have a remote."
-🤖 so
-- work inside the task's repo (shared by related tasks), plus an optional private companion repo
-- no new top-level directories for a task
+🤖 Where files go:
+- work in the task's repo, which related tasks share, plus an optional private companion repo; no new top-level directories for a task, because scattered work has to be consolidated later
 - data goes in the project's git-ignored `data/`
+- never use or create `agent_scratch`; everything belongs to some project, so keep it in that repo
+- project drafts go in the project's repo; emails and similar messages go in the `email` repo, named like sent ones, with a line such as `(draft: not sent)` inside the file
 - every repo has a remote
-
-"There should not be a agent scratch folder at all. I hate that thing. ... Things should be in there. Respective. repositories property."
-🤖 so never use or create `agent_scratch`; keep files in their project's repo
-
-"It depends on what draft that is. If it is a [project draft], then it should go into the corresponding. Project repository. If it's an email or. Any source of other communication that's not tied to a specific product. Project. It should go into the email repository. Previously, we were using work logs as a scratch. Folder for drafts"
-🤖 so drafts never go in work_logs; communication drafts go in the `email` repo
-
-"Email drafts are allowed, and so are other forms of email-like communications. ... [drafts] should still be in the same. File naming convention, but have. Parenthesized draft comments."
-🧑 "[graphs = drafts] ... it should be a line inside the file."
-🤖 so the `email` repo holds drafts of emails and email-like messages, named like sent ones; mark a draft with a parenthesized line inside the file, e.g. `(draft: not sent)`
 
 If asked to git commit, use sane&minimal&atomic conventional message.
 ALWAYS commit ALL your changes and ONLY yours.
@@ -153,8 +143,7 @@ reproducibility e.g. simulation tests.
 🤖 e.g. a deterministic core plus seeded simulation tests that talk only to
 the core (TigerBeetle-style); write Verus specs for the core's rules from
 how the program should behave, not from the code.
-"We should have the tasks pass one hundred percent of the time. If it's flaky, either the test is wrong or the code is wrong."
-🤖 so a flaky test is a bug to fix, never retried away.
+🤖 Tests pass 100% of the time: a flaky test means the test or the code is wrong; fix it, never retry it away.
 Exploit types to encode constraints, state transitions, etc.
 
 Keep shared terms in `docs/ubiquitous-language.md` and refer to it for how to

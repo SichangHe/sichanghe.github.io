@@ -94,9 +94,6 @@ ideas:
   stale evidence. For generated artifacts, generate sites, attach obligations,
   run security checks, and measure review/repair quality.
 
-🤖 See `literature_directions.md` candidate 4 and candidate 5 for the
-question-first versions of these ideas.
-
 ## Web Dependency
 
 - [Poster: Web Dependency Analyzer to Identify Resource Dependencies and

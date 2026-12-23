@@ -11,6 +11,8 @@
   - Markdown and math: `md_render` in the `mdbook_ls` repository, pinned by commit; shared with the live preview
   - edit time: last commit that touched the file, read in one pass per repository; symbolic links use the history of the repository they point into
   - writes `sitemap.xml` for search engines, `site_map.html` for people, `search.json` for the search box
+  - warns about links inside the site that lead nowhere, also on the GitHub page of the build; does not stop the build, so one bad link never blocks publishing
+  - pages hidden by `src/robots.txt` stay out of `sitemap.xml`
   - `print.html` and `toc.html`, made by mdBook before, redirect to the site map
 - `theme/`
   - `page.html`: page template, holes written `{{name}}`; `toc.js`: sidebar
