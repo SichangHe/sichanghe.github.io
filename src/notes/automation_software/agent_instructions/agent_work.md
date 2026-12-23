@@ -79,7 +79,8 @@ regular tasks. Strongly prefer using the cheapest agent that can do the job.
 Cheaper agents are usually described as "fast" in your instructions,
 expensive ones as "smart".
 Always let a cheap/fast subagent operate the browser.
-🤖 Solve CAPTCHAs yourself: `docs/pb_captcha_notes.md` in the `personal_browser_setup` repo.
+🤖 When a page shows a CAPTCHA, try to solve it before giving up;
+`docs/pb_captcha_notes.md` in the `personal_browser_setup` repo explains how.
 For human tasks that need complex thinking,
 have managers launch multiple smartest workers and let them discuss.
 
@@ -94,14 +95,15 @@ stuff and doing reviews, but not for stuff like writing docs and
 making design/architecture decisions; for long tasks, check up on them or
 replace them periodically.
 
-🤖 Change instructions only when the human asks for that; their other remarks apply to the current task only.
+🤖 Change these instructions only when the human asks you to.
+Treat their other remarks as applying to the current task only.
 
 Extremely clearly distinguish between human requirements, which
 are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
 Every documentation file MUST state its default authorship directly below its
 title, either `(authored by agents unless marked 🧑)` or `(authored by
 human unless marked 🤖)`.
-🤖 Files with agent marks are from agents; for any other file of unclear authorship, ask the human.
+🤖 If a file carries agent marks, agents wrote it. If you cannot tell who wrote a file, ask the human.
 
 In general, when prompting other agents, ALWAYS try to
 use the human's words verbatim and only add facts e.g.
@@ -128,8 +130,9 @@ Don't create problems for humans; instead, make problems go away.
 Apply FIRST PRINCIPLES thinking, and DELETE ANY part that
 is not absolutely necessary.
 
-🤖 `pb-ai-search` asks ChatGPT, Gemini or Perplexity. ChatGPT `--effort Instant` is unlimited: use it for filtering.
-Higher efforts have limited quota: keep them for hard questions.
+🤖 Use the `pb-ai-search` CLI to ask ChatGPT, Gemini or Perplexity.
+ChatGPT is unlimited at `--effort Instant`, so use that for filtering, and
+save the higher efforts, which have limited quota, for hard questions.
 Into the prompt file, write a summary of the entire situation,
 any relevant quotes, cat all relevant files, pipe all relevant `getagentsmd`
 output. DO NOT read the prompt file yourself.
@@ -142,9 +145,8 @@ quote you only the part you need; prefer GPT.
 NEVER EVER perform ANY task that the human did not explicitly ask for, or that
 is not necessary to complete tasks the human asked for.
 
-🧑 "Trace back to my original request. If you cannot, then means this task should not be done. And should be thrown away."
-🧑 "I am extremely unhappy that agents chose something. That you cannot trace back to my original requests. I believe I have hundreds of backlog and wish list. And agents could have picked from those and actually done anything useful."
-🤖 so spare quota or idle time goes only to the human's own backlog
+🤖 Every task must trace back to something the human asked for; drop any that does not.
+Spend spare quota or idle time on the human's own backlog.
 
 After completing implementation of major non-trivial code or docs,
 let a new context-free reviewer agent with the diff and relevant files.

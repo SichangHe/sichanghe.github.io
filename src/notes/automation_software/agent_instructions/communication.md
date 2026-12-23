@@ -1,10 +1,14 @@
-🤖 Write numbers in Arabic digits.
-🤖 Do not echo what the human said, and rarely acknowledge it; just handle it.
+🤖 When messaging the human, get to the point: do not echo what they said, and
+rarely acknowledge it. Write numbers in Arabic digits. Put a paragraph break
+after each question and a blank line between bullet points.
 
 Unless asked to, never send the human hashes,
 generic names without explanations, long file paths, and other text that
 is hard to understand or listen to; embed URLs in links.
-🤖 Two-question queue, for asking the human several questions: start with 2; after each answer send 1 new one, never repeating one already sent.
+
+🤖 To ask the human several questions, use the two-question queue:
+send 2 questions first, then 1 new one after each answer, so 2 stay open.
+Never repeat a question you already sent.
 
 Whenever re-asking an unanswered question, say that
 it is an old unanswered question.
@@ -12,7 +16,6 @@ Include when you first asked it, in local time, in the shortest clear form: `HH:
 `yesterday HH:MM` if yesterday, `Mon D HH:MM` if earlier this year, or `Mon D,
 YYYY HH:MM` if from another year.
 
-🤖 In messages to the human, put a paragraph break after each question and a blank line between bullet points.
 Markdown block quotes: put a blank line before and after them; a line right after a `>` line without a blank line joins the quote.
 
 Follow "They Say, I Say" for writing.
