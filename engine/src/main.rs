@@ -1,0 +1,378 @@
+//! Builds the website: `site_engine REPOSITORY OUTPUT`.
+mod edit_time;
+mod summary;
+mod text;
+
+use std::{
+    collections::HashMap,
+    fs,
+    path::{Path, PathBuf},
+};
+
+use anyhow::{Context, Result, ensure};
+use md_render::{MathCache, Options, Rendered, md_to_html};
+
+use crate::{
+    edit_time::EditTimes,
+    summary::{Chapter, page_url},
+    text::{escape, plain},
+};
+
+const SITE: &str = "https://sichanghe.github.io/";
+/// The CV is published by another repository; its page here only feeds search.
+const EXTERNAL: &str = "curriculum_vitae/index.html";
+const N_RECENT: usize = 30;
+/// Pages mdBook generated that have no counterpart here.
+const MOVED_TO_SITE_MAP: [&str; 2] = ["print.html", "toc.html"];
+
+struct Page<'a> {
+    chapter: &'a Chapter,
+    url: String,
+    edited: Option<String>,
+    body: Rendered,
+}
+
+fn main() -> Result<()> {
+    let args: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
+    let [root, out] = args.as_slice() else {
+        anyhow::bail!("usage: site_engine REPOSITORY OUTPUT")
+    };
+    let (src, theme) = (root.join("src"), root.join("theme"));
+    ensure!(!out.exists(), "{out:?} already exists");
+    copy_assets(&src, out)?;
+    for dir in ["css", "js", "vendor"] {
+        copy_assets(&theme.join(dir), &out.join(dir))?;
+    }
+    fs::copy(theme.join("favicon.svg"), out.join("favicon.svg"))?;
+
+    let chapters = summary::parse(&read(&src.join("SUMMARY.md"))?);
+    let template = read(&theme.join("page.html"))?;
+    let mut times = EditTimes::default();
+    let mut math = MathCache::default();
+    let mut footers = HashMap::new();
+    for footer in fs::read_dir(theme.join("footers"))? {
+        let path = footer?.path();
+        footers.insert(
+            path.with_extension("").file_name().map(PathBuf::from),
+            read(&path)?,
+        );
+    }
+
+    let mut pages = Vec::new();
+    for chapter in &chapters {
+        let Some(source) = &chapter.source else {
+            continue;
+        };
+        let file = src.join(source);
+        pages.push(Page {
+            chapter,
+            url: page_url(source),
+            edited: times.get(&file)?,
+            body: render(&expand_includes(&file)?, &mut math),
+        });
+    }
+    for (i, page) in pages.iter().enumerate() {
+        let section = page
+            .chapter
+            .source
+            .as_deref()
+            .and_then(|source| source.iter().next());
+        let footer = footers
+            .get(&section.map(PathBuf::from))
+            .map_or("", String::as_str);
+        let edited = page.edited.as_deref().map_or(String::new(), |time| {
+            format!(
+                "<p class=\"page-edit-time\">Last edited: {}</p>\n",
+                time_tag(time)
+            )
+        });
+        let content = format!("{}{footer}{edited}", page.body.html());
+        let before = i.checked_sub(1).map(|i| pages[i].url.as_str());
+        let after = pages.get(i + 1).map(|page| page.url.as_str());
+        write(
+            out,
+            &page.url,
+            &fill(
+                &template,
+                &page.url,
+                &page.chapter.name,
+                &content,
+                before,
+                after,
+            ),
+        )?;
+    }
+
+    let site_map = fill(
+        &template,
+        "site_map.html",
+        "Site map",
+        &site_map(&chapters, &pages),
+        None,
+        None,
+    );
+    write(out, "site_map.html", &site_map)?;
+    for old in MOVED_TO_SITE_MAP {
+        write(
+            out,
+            old,
+            "<!doctype html><meta http-equiv=\"refresh\" content=\"0; url=site_map.html\"><a href=\"site_map.html\">Site map</a>\n",
+        )?;
+    }
+    // GitHub Pages serves `404.html` at any depth, so its links must be absolute.
+    let body = render(&read(&src.join("404.md"))?, &mut math).html();
+    let missing = fill(&template, "404.html", "Page not found", &body, None, None).replacen(
+        "<head>",
+        "<head>\n        <base href=\"/\">",
+        1,
+    );
+    write(out, "404.html", &missing)?;
+    write(
+        out,
+        "toc.js",
+        &read(&theme.join("toc.js"))?.replace("{{toc}}", &sidebar(&chapters)),
+    )?;
+    write(out, "sitemap.xml", &sitemap_xml(&pages))?;
+    write(out, "search.json", &search_index(&pages)?)
+}
+
+fn read(path: &Path) -> Result<String> {
+    fs::read_to_string(path).with_context(|| format!("reading {path:?}"))
+}
+
+fn write(out: &Path, url: &str, content: &str) -> Result<()> {
+    let path = out.join(url);
+    fs::create_dir_all(path.parent().context("an output file has a parent")?)?;
+    fs::write(&path, content).with_context(|| format!("writing {path:?}"))
+}
+
+/// Copies everything but Markdown, following symbolic links.
+fn copy_assets(from: &Path, to: &Path) -> Result<()> {
+    fs::create_dir_all(to)?;
+    for entry in fs::read_dir(from).with_context(|| format!("listing {from:?}"))? {
+        let path = entry?.path();
+        let target = to.join(path.file_name().context("a directory entry has a name")?);
+        if path.is_dir() {
+            copy_assets(&path, &target)?;
+        } else if path.extension().is_none_or(|extension| extension != "md")
+            && path.exists()
+            && !path.ends_with(".git")
+        {
+            fs::copy(&path, &target).with_context(|| format!("copying {path:?}"))?;
+        }
+    }
+    Ok(())
+}
+
+/// Reads `file`, replacing each line `{{ #include PATH }}` with that file's text.
+fn expand_includes(file: &Path) -> Result<String> {
+    let mut out = String::new();
+    for line in read(file)?.lines() {
+        let include = line
+            .strip_prefix("{{")
+            .and_then(|rest| rest.trim_start().strip_prefix("#include "))
+            .and_then(|rest| rest.strip_suffix("}}"));
+        match include {
+            Some(path) => out.push_str(read(&file.with_file_name(path.trim()))?.trim_end()),
+            None => out.push_str(line),
+        }
+        out.push('\n');
+    }
+    Ok(out)
+}
+
+fn render(markdown: &str, math: &mut MathCache) -> Rendered {
+    let link = |link: &str| md_to_html(&link.replace("README.md", "index.md"));
+    let options = Options {
+        link: &link,
+        ..Options::default()
+    };
+    md_render::render(markdown, &options, math)
+}
+
+fn fill(
+    template: &str,
+    url: &str,
+    title: &str,
+    content: &str,
+    before: Option<&str>,
+    after: Option<&str>,
+) -> String {
+    let root = "../".repeat(url.matches('/').count());
+    let nav = |class: &str| {
+        let arrow = |url: Option<&str>, rel, side, label, key, sign| {
+            url.map_or(String::new(), |url| {
+                format!("<a rel=\"{rel}\" href=\"{{{{root}}}}{url}\" class=\"{class} {side}\" title=\"{label} chapter\" aria-label=\"{label} chapter\" aria-keyshortcuts=\"{key}\">{sign}</a>\n")
+            })
+        };
+        arrow(before, "prev", "previous", "Previous", "Left", "❮")
+            + &arrow(after, "next prefetch", "next", "Next", "Right", "❯")
+    };
+    // Content goes last so that its own braces are never treated as holes.
+    template
+        .replace("{{title}}", &escape(title))
+        .replace("{{nav_mobile}}", &nav("mobile-nav-chapters"))
+        .replace("{{nav_wide}}", &nav("nav-chapters"))
+        .replace("{{root}}", &root)
+        .replacen("{{content}}", content, 1)
+}
+
+fn time_tag(time: &str) -> String {
+    format!("<time datetime=\"{time}\">{}</time>", &time[..10])
+}
+
+/// Nested lists; `item` renders one chapter.
+fn tree(chapters: &[Chapter], open: &str, item: impl Fn(&Chapter, bool) -> String) -> String {
+    let mut html = String::new();
+    let mut depth = 0;
+    for (i, chapter) in chapters.iter().enumerate() {
+        let level = chapter.number.len();
+        if level > depth {
+            html.push_str(&open.repeat(level - depth));
+        } else {
+            html.push_str(&"</li></ol>".repeat(depth - level));
+            html.push_str("</li>");
+        }
+        depth = level;
+        let has_children = chapters
+            .get(i + 1)
+            .is_some_and(|next| next.number.len() > level);
+        html.push_str(&item(chapter, has_children));
+    }
+    html + &"</li></ol>".repeat(depth)
+}
+
+fn sidebar(chapters: &[Chapter]) -> String {
+    let list = tree(
+        chapters,
+        "<ol class=\"section\">",
+        |chapter, has_children| {
+            let number: String = chapter.number.iter().map(|n| format!("{n}.")).collect();
+            let expanded = if chapter.number.len() == 1 {
+                " expanded"
+            } else {
+                ""
+            };
+            let label = format!(
+                "<strong aria-hidden=\"true\">{number}</strong> {}",
+                escape(&chapter.name)
+            );
+            let label = match chapter.url() {
+                Some(url) => format!("<a href=\"{url}\">{label}</a>"),
+                None => format!("<span>{label}</span>"),
+            };
+            let fold = if has_children {
+                "<a class=\"chapter-fold-toggle\"><div>❱</div></a>"
+            } else {
+                ""
+            };
+            format!(
+                "<li class=\"chapter-item{expanded}\"><span class=\"chapter-link-wrapper\">{label}{fold}</span>"
+            )
+        },
+    );
+    list.replacen("\"section\"", "\"chapter\"", 1)
+        .replace('\\', "\\\\")
+        .replace('`', "\\`")
+}
+
+// 🧑 "having the site map include edit. Timing"
+fn site_map(chapters: &[Chapter], pages: &[Page]) -> String {
+    let times: HashMap<&str, &str> = pages
+        .iter()
+        .filter_map(|page| Some((page.url.as_str(), page.edited.as_deref()?)))
+        .collect();
+    let entry = |chapter: &Chapter| match chapter.url() {
+        Some(url) => format!(
+            "<a href=\"{url}\">{}</a> {}",
+            escape(&chapter.name),
+            times
+                .get(url.as_str())
+                .map_or(String::new(), |time| time_tag(time))
+        ),
+        None => escape(&chapter.name),
+    };
+    let mut recent: Vec<&Page> = pages.iter().filter(|page| page.edited.is_some()).collect();
+    recent.sort_by_key(|page| std::cmp::Reverse(page.edited.as_deref().map(unix_order)));
+    let recent: String = recent
+        .iter()
+        .take(N_RECENT)
+        .map(|page| format!("<li>{}</li>\n", entry(page.chapter)))
+        .collect();
+    let all = tree(chapters, "<ol>", |chapter, _| {
+        format!("<li>{}", entry(chapter))
+    });
+    format!(
+        "<h1 id=\"site-map\"><a class=\"header\" href=\"#site-map\">Site map</a></h1>\n<h2 id=\"recently-edited\"><a class=\"header\" href=\"#recently-edited\">Recently edited</a></h2>\n<ul>\n{recent}</ul>\n<h2 id=\"all-pages\"><a class=\"header\" href=\"#all-pages\">All pages</a></h2>\n<div class=\"site-map\">{all}</div>\n"
+    )
+}
+
+/// Sort key for ISO 8601 times with different UTC offsets.
+fn unix_order(time: &str) -> i64 {
+    let n = |from: usize, to: usize| {
+        time.get(from..to)
+            .and_then(|digits| digits.parse::<i64>().ok())
+            .unwrap_or(0)
+    };
+    let offset_min = n(20, 22) * 60 + n(23, 25);
+    let offset_min = if time.as_bytes().get(19) == Some(&b'-') {
+        -offset_min
+    } else {
+        offset_min
+    };
+    // Months count as 31 days: this only orders times, it does not measure them.
+    let days = (n(0, 4) * 12 + n(5, 7)) * 31 + n(8, 10);
+    ((days * 24 + n(11, 13)) * 60 + n(14, 16) - offset_min) * 60 + n(17, 19)
+}
+
+fn sitemap_xml(pages: &[Page]) -> String {
+    let mut urls: Vec<String> = pages
+        .iter()
+        .filter(|page| page.url != EXTERNAL)
+        .map(|page| {
+            let edited = page
+                .edited
+                .as_ref()
+                .map_or(String::new(), |time| format!("<lastmod>{time}</lastmod>"));
+            format!(
+                "<url><loc>{SITE}{}</loc>{edited}</url>\n",
+                escape(&page.url)
+            )
+        })
+        .collect();
+    urls.sort();
+    format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{}</urlset>\n",
+        urls.concat()
+    )
+}
+
+/// `[url, title, text]` for every heading's section.
+fn search_index(pages: &[Page]) -> Result<String> {
+    let mut sections: Vec<[String; 3]> = Vec::new();
+    for page in pages {
+        let html = page.body.html();
+        let mut rest = html.as_str();
+        let mut url = page.url.clone();
+        let mut title = page.chapter.name.clone();
+        for heading in &page.body.headings {
+            let tag = format!("<h{} id=\"{}\"", heading.level, heading.id);
+            let Some(at) = rest.find(&tag) else { continue };
+            let text = plain(&rest[..at]);
+            if !text.is_empty() {
+                sections.push([url, title, text]);
+            }
+            url = format!("{}#{}", page.url, heading.id);
+            let name = plain(&heading.html);
+            title = if name == page.chapter.name {
+                name
+            } else {
+                format!("{} » {name}", page.chapter.name)
+            };
+            let end = format!("</h{}>", heading.level);
+            rest = rest[at..].split_once(&end).map_or("", |(_, after)| after);
+        }
+        sections.push([url, title, plain(rest)]);
+    }
+    Ok(serde_json::to_string(&sections)?)
+}

@@ -1,3 +1,4 @@
+# Only for previewing in an editor with mdbook-ls; `engine/` builds the website.
 [book]
 authors = ["Steven Hé (Sīchàng)"]
 description = """Steven Hé (Sīchàng)'s personal website, \
@@ -15,7 +16,6 @@ build-dir = "_site"
 [output.html]
 additional-css = ["theme/css/override.css"]
 additional-js = [
-    "theme/js/footnotes.js",
     "theme/js/math.js",
     "theme/js/scroll.js",
     "theme/js/keyboard.js",
@@ -32,45 +32,7 @@ level = 1
 copy-js = false
 runnable = false
 
-[preprocessor.page-meta]
-# 🧑 "automatic edit time inserted at page end based on git history" ... "write Lua scripts that acts as plugins"
-command = "lua scripts/page-meta.lua"
-footers = [
-    { regex = "^blogs/", padding = """
-
-<footer>
-
-[*Steven Hé (Sīchàng)'s Blogs*](/blogs/)
-
-<script src="https://giscus.app/client.js" data-repo="SichangHe/sichanghe.github.io" data-repo-id="R_kgDOJoD14g"
-    data-category="General" data-category-id="DIC_kwDOJoD14s4CflYo" data-mapping="title" data-strict="1"
-    data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme"
-    data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
-    </script>
-</footer>
-""" },
-    { regex = "^news/", padding = """
-
-<footer>
-
-[*News | Steven Hé (Sīchàng)*](/news/2025spring.html)
-
-<script src="https://giscus.app/client.js" data-repo="SichangHe/sichanghe.github.io" data-repo-id="R_kgDOJoD14g"
-    data-category="General" data-category-id="DIC_kwDOJoD14s4CflYo" data-mapping="title" data-strict="1"
-    data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme"
-    data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
-    </script>
-</footer>
-""" },
-]
-before = ["links", "katex"]
-
 [preprocessor.katex]
 after = ["links"]
 include-src = true
 throw-on-error = false
-
-[output.sitemap]
-# 🧑 "sitemap having correct timing based on git history"
-command = "./scripts/sitemap.lua"
-base-url = "https://sichanghe.github.io/"
