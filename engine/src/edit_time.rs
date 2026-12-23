@@ -75,7 +75,7 @@ mod tests {
     use std::{fs, os::unix::fs::symlink};
 
     fn commit(repo: &Path, year: u16) -> Result<String> {
-        let time = format!("{year}-02-03T04:05:06+00:00");
+        let time = format!("{year}-02-03T04:05:06-07:00");
         git(repo, &["add", "."])?;
         let done = Command::new("git")
             .arg("-C")
