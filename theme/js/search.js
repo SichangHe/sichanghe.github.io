@@ -59,7 +59,7 @@
         try {
             sections ??= load();
             const found = (await sections).map(section => [score(section, terms), section])
-                .filter(([points]) => points).sort((a, b) => b[0] - a[0]);
+                .filter(([points]) => points).sort((a, b) => b[0] - a[0] || a[1].title.length - b[1].title.length);
             if (bar.value !== query) return;
             header.textContent = `${found.length} results for “${query}”`;
             list.replaceChildren(...found.slice(0, MAX_RESULTS).map(([, section]) => resultItem(section, terms)));
@@ -78,6 +78,14 @@
     toggle.addEventListener("click", () => show(wrapper.classList.contains("hidden")));
     bar.addEventListener("input", search);
     document.getElementById("mdbook-searchbar-outer").addEventListener("submit", event => event.preventDefault());
+    wrapper.addEventListener("keydown", event => {
+        const links = [...list.querySelectorAll("a")];
+        const step = {ArrowDown: 1, ArrowUp: -1}[event.key];
+        if (event.key === "Enter" && event.target === bar) links[0]?.click();
+        if (!step) return;
+        event.preventDefault();
+        (links[links.indexOf(document.activeElement) + step] ?? bar).focus();
+    });
     document.addEventListener("keydown", event => {
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         if (event.key === "Escape") return show(false);

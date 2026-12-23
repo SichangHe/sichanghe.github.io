@@ -182,7 +182,16 @@ fn expand_includes(file: &Path) -> Result<String> {
 }
 
 fn render(markdown: &str, math: &mut MathCache) -> Rendered {
-    let link = |link: &str| md_to_html(&link.replace("README.md", "index.md"));
+    let link = |link: &str| {
+        let html = md_to_html(link);
+        match html.rsplit_once('/').unwrap_or(("", &html)) {
+            (dir, name) if name.starts_with("README.html") => {
+                let slash = if dir.is_empty() { "" } else { "/" };
+                format!("{dir}{slash}index{}", &name["README".len()..])
+            }
+            _ => html,
+        }
+    };
     let options = Options {
         link: &link,
         ..Options::default()
@@ -274,6 +283,7 @@ fn sidebar(chapters: &[Chapter]) -> String {
     list.replacen("\"section\"", "\"chapter\"", 1)
         .replace('\\', "\\\\")
         .replace('`', "\\`")
+        .replace("${", "\\${")
 }
 
 // 🧑 "having the site map include edit. Timing"

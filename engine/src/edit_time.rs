@@ -68,3 +68,48 @@ fn git(dir: &Path, args: &[&str]) -> Result<String> {
     );
     Ok(String::from_utf8(output.stdout)?)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::{fs, os::unix::fs::symlink};
+
+    fn commit(repo: &Path, year: u16) -> Result<String> {
+        let time = format!("{year}-02-03T04:05:06+00:00");
+        git(repo, &["add", "."])?;
+        let done = Command::new("git")
+            .arg("-C")
+            .arg(repo)
+            .args(["-c", "user.name=T", "-c", "user.email=t@example.org"])
+            .args(["-c", "commit.gpgsign=false", "commit", "-qm", "x"])
+            .env("GIT_COMMITTER_DATE", &time)
+            .status()?;
+        ensure!(done.success(), "commit failed");
+        Ok(time)
+    }
+
+    #[test]
+    fn links_use_the_history_of_their_target() -> Result<()> {
+        let dir = std::env::temp_dir().join(format!("site_engine_test_{}", std::process::id()));
+        let (site, other) = (dir.join("site"), dir.join("other"));
+        for repo in [&site, &other] {
+            fs::create_dir_all(repo)?;
+            git(repo, &["init", "-q"])?;
+        }
+        fs::write(other.join("é.md"), "external")?;
+        let external = commit(&other, 2020)?;
+        fs::write(site.join("old.md"), "old")?;
+        symlink(other.join("é.md"), site.join("link.md"))?;
+        let old = commit(&site, 2021)?;
+        fs::write(site.join("new.md"), "new")?;
+        let new = commit(&site, 2022)?;
+        fs::write(site.join("draft.md"), "never committed")?;
+        let mut times = EditTimes::default();
+        let got =
+            ["link.md", "old.md", "new.md", "draft.md"].map(|name| times.get(&site.join(name)));
+        fs::remove_dir_all(&dir)?;
+        let got = got.into_iter().collect::<Result<Vec<_>>>()?;
+        assert_eq!(got, [Some(external), Some(old), Some(new), None]);
+        Ok(())
+    }
+}
