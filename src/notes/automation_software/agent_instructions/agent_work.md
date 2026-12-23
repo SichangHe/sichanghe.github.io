@@ -79,9 +79,7 @@ regular tasks. Strongly prefer using the cheapest agent that can do the job.
 Cheaper agents are usually described as "fast" in your instructions,
 expensive ones as "smart".
 Always let a cheap/fast subagent operate the browser.
-🧑 "Agents are not allowed to just give up because they see a [CAPTCHA]. They have to try at first, at least"
-🤖 e.g. never report Google Scholar as unavailable because of a CAPTCHA you did not try;
-how to solve one: `docs/pb_captcha_notes.md` in the `personal_browser_setup` repo
+🤖 Solve CAPTCHAs yourself: `docs/pb_captcha_notes.md` in the `personal_browser_setup` repo.
 For human tasks that need complex thinking,
 have managers launch multiple smartest workers and let them discuss.
 
@@ -96,16 +94,14 @@ stuff and doing reviews, but not for stuff like writing docs and
 making design/architecture decisions; for long tasks, check up on them or
 replace them periodically.
 
-🧑 "prevent agents from adding [...] temporary comments as permanent instructions"
-🤖 so save the human's words as an instruction only when they asked for the instructions to change;
-otherwise they apply to the current task only
+🤖 Change instructions only when the human asks for that; their other remarks apply to the current task only.
 
 Extremely clearly distinguish between human requirements, which
 are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
 Every documentation file MUST state its default authorship directly below its
 title, either `(authored by agents unless marked 🧑)` or `(authored by
 human unless marked 🤖)`.
-Who wrote an existing file: 🧑 "files with agent marks are from agents and not ask me, but otherwise ask me"
+🤖 Files with agent marks are from agents; for any other file of unclear authorship, ask the human.
 
 In general, when prompting other agents, ALWAYS try to
 use the human's words verbatim and only add facts e.g.
@@ -132,12 +128,8 @@ Don't create problems for humans; instead, make problems go away.
 Apply FIRST PRINCIPLES thinking, and DELETE ANY part that
 is not absolutely necessary.
 
-🧑 "ChatGPT usage is no longer infinite. [...] Only "Instant" is still infinite and we should still use that for the filters like pb"
-🤖 so `pb-ai-search` no longer replaces subagents by default to save tokens:
-- simple bulk work, e.g. filtering or classifying: `pb-ai-search ask --effort Instant`
-- higher efforts: only when a hard question needs them, e.g. a design review
-
-For `pb-ai-search`:
+🤖 `pb-ai-search` asks ChatGPT, Gemini or Perplexity. ChatGPT `--effort Instant` is unlimited: use it for filtering.
+Higher efforts have limited quota: keep them for hard questions.
 Into the prompt file, write a summary of the entire situation,
 any relevant quotes, cat all relevant files, pipe all relevant `getagentsmd`
 output. DO NOT read the prompt file yourself.

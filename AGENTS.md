@@ -13,7 +13,7 @@ Put the opposite emoji on the heading or paragraph containing each exception;
 it applies only to that adjacent content. `AGENTS.md` files are human-authored
 unless the human explicitly says otherwise.
 
-Who wrote an existing file: 🧑 "files with agent marks are from agents and not ask me, but otherwise ask me"
+🤖 Files with agent marks are from agents; for any other file of unclear authorship, ask the human.
 
 🤖 Exception: agent instruction files under `src/notes/automation_software/`
 need no authorship line; they are human-authored by default.
