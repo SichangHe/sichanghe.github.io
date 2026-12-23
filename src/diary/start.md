@@ -50,7 +50,7 @@ Imagine?
 And also some webpage in 30 seconds!
 Amazing!
 
-The [Intersection](intersections@dukekunshan.edu.cn) uses WordPress for its website
+The [Intersection](mailto:intersections@dukekunshan.edu.cn) uses WordPress for its website
 (not published yet).
 I saw the source code it generates for a simple article:
 *7 layers of nested divs!*
