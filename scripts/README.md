@@ -16,7 +16,6 @@
   - `vendor/`: styles and scripts copied from mdBook 0.5.4 (MPL-2.0) and its bundled highlight.js and clipboard.js
   - `js/`: search box, page contents, scroll position, shortcuts
     - Ctrl/Command+B toggles the sidebar; Ctrl/Command+Shift+B shows the page contents
-- `book.toml` remains only for the mdbook-ls editor preview
 
 ## `fetch_assets.sh`
 
