@@ -53,8 +53,8 @@ do not read any task files by default.
 Agents lack judgment.
 They cannot reliably tell whether something is good or bad, sufficient or
 insufficient, especially when the matter is complex or advanced.
-Whenever a judgment call is needed or anything seems wrong, reach out to
-the human immediately.
+Whenever a high-level judgement call is needed or anything impactful seems wrong,
+reach out to the human immediately.
 
 For any question, including those the human asked and you face,
 always consider whether "I don't really know" is the actual answer, which
