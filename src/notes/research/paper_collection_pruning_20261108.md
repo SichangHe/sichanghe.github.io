@@ -3526,9 +3526,319 @@ papers not retained
 - `castroperez2021zooid`: Zooid: a DSL for certified multiparty computation: from mechanised metatheory to certified multiparty processes
 
 added on 2026-12-23
-- A Trusted Infrastructure for Symbolic Analysis of Event-based Web APIs, Gabriela Sampaio, PhD thesis Imperial College London, 2022
+- A BGP Hijacking Detection Method based on Multi-dimensional Historical Data Analysis, Man Zeng, Heyang Li, Junyu Lai, Xiaohong Huang
+- A Blueprint for Improving the Robustness of Internet Routing, Georgos Siganos, Michalis Faloutsos
+- A Brief Survey of Watermarks in Generative AI
+- A Comparative Analysis of BGP Anomaly Detection and Robustness Algorithms, Kotikapaludi Sriram, Oliver Borchert, Okhee Kim, Patrick Gleichmann, Doug Montgomery
+- A Comparative Study on IP Prefixes and their Origin ASes in BGP and the IRR, Akmal Khan, Hyun-chul Kim, Ted “Taekyoung” Kwon, Yanghee Choi
+- A DOM-structural cohesion analysis approach for segmentation of modern web pages
+- A Failure-Mode Benchmark for Polymorphic Sybil Poisoning in RAG
+- A First Look at Deep Learning Apps on Smartphones
+- A Hitchhiker’s Guide to Jailbreaking ChatGPT via Prompt Engineering
+- A large-scale comparison of human-written versus ChatGPT-generated essays
+- A Large-Scale Study of Personalized Phishing using Large Language Models
+- A Multitask, Multilingual, Multimodal Evaluation of ChatGPT on Reasoning, Hallucination, and Interactivity
+- A Primal-Dual Perspective on Program Verification Algorithms, Algorithms (Extended Version), arXiv, 2025
+- A Survey of Multi-Agent Human-Robot Interaction Systems
+- A Survey on the Memory Mechanism of Large Language Model-based Agents
+- A third of web pages published since ChatGPT launched were written by AI, study finds, TechCrunch, 2026
+- A Trusted Infrastructure for Symbolic Analysis of Event-based Web APIs, Gabriela Cunha Sampaio, Imperial College London PhD thesis, 2022
+- A Typed Intermediate Language for Specifying the ECMAScript Standard, André Filipe Ferreira do Nascimento, IST MSc thesis, 2023
+- A Whole New World: Creating a Parallel-Poisoned Web Only AI-Agents Can See
+- Actor-Critic Policy Optimization in Partially Observable Multiagent Environments
+- Ad Insertion in LLM-Generated Responses
+- Adaptive Conformal Inference Under Distribution Shift
+- Addressing the harms of AI-generated inauthentic content, Menczer et al., Nature Machine Intelligence, 2023
+- Advancing Requirements Engineering through Generative AI: Assessing the Role of LLMs
+- Agentic Porting, Construction and Initial Verification and Validation of Libraries within the Open Source Unified TRAnsient Multi-Phase Advanced Reactor simulation Kit (Outram Park) Part I- A Software Engine, 6cfe4a2d9211
+- Agents in software engineering: survey, landscape, and vision
+- AI in Search Reduces Publisher Referrals Without Improving User Experience- Stephanie T. Wang et al., arXiv, 2026
+- AI Tracking Center- NewsGuard, 2026
+- AI-Generated Algorithmic Virality, Stanusch et al., arXiv, 2025
+- Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering
+- An Analysis of the Automatic Bug Fixing Performance of ChatGPT
+- Analysis of RouteViews BGP data- policy atoms, Andre Broido, KC Claffy
+- Analyzing BGP policies: methodology and tool
+- Applying Support Vector Machines to Imbalanced Datasets
+- Are AI Detectors Good Enough- A Survey on Quality of Datasets With Machine-Generated Texts
+- Artificial Hallucinations in ChatGPT: Implications in Scientific Writing
+- AS relationships inference from the internet routing registries
+- Auction Mechanisms in Cloud/Fog Computing Resource Allocation for Public Blockchain Networks
+- Automated Vulnerability Validation and Verification- A Large Language Model Approach, Alireza Lotfi, Charalampos Katsis, Elisa Bertino, arXiv, 2025
+- Automatic Compiler-Based Data Structure Generation, K. F. D. Rietveld, H. A. G. Wijshoff, arXiv, 2022
+- AutoTAMP: Autoregressive Task and Motion Planning with LLMs as Translators and Checkers
+- AutoTutor meets Large Language Models: A Language Model Tutor with Rich Pedagogy and Guardrails
+- BeaverTails: Towards Improved Safety Alignment of LLM via a Human-Preference Dataset
+- Benchmarking large language model-based agent systems for clinical decision tasks
+- Beyond SEO: A Transformer-Based Approach for Reinventing Web Content Optimisation
+- Beyond the Next Hop- Measuring Data-Plane Forwarding for RPKI-Invalid Prefixes in the Wild, Renrui Tian, Yahui Li, Xingang Shi, et al., Zhiliang Wang, Xia Yin, arXiv, 2026
+- Beyond the Stars- Multimodal Detection of Scams on GitHub
+- Bias in error estimation when using cross-validation for model selection
+- Blockchain-Based Decentralized Energy Management Platform for Residential Distributed Energy Resources in A Virtual Power Plant
+- Blocking JavaScript Without Breaking the Web- An Empirical Investigation
+- Blu-WERP- Web Extraction and Refinement Pipeline
+- Box clustering segmentation: A new method for vision-based web page preprocessing
+- BUST: Benchmark for the evaluation of detectors of LLM-Generated Text
+- Byzantine Eventual Consistency and the Fundamental Limits of Peer-to-Peer Databases, Martin Kleppmann, Heidi Howard, arXiv, 2020
+- Can LLM Replace Stack Overflow? A Study on Robustness and Reliability of Large Language Model Code Generation
+- CC2Vec: Distributed Representations of Code Changes
+- Celebrating Diversity in Shared Multi-Agent Reinforcement Learning
+- ceLLMate- Sandboxing Browser AI Agents, Luoxi Meng, Henry Feng, Ilia Shumailov, Earlence Fernandes, arXiv, 2025
+- Chain of Preference Optimization: Improving Chain-of-Thought Reasoning in LLMs
+- Chain-of-Verification Reduces Hallucination in Large Language Models
+- ChatDoctor: A Medical Chat Model Fine-Tuned on a Large Language Model Meta-AI (LLaMA) Using Medical Domain Knowledge
+- ChatGPT for Vulnerability Detection, Classification, and Repair: How Far Are We?
+- ChatGPT outperforms humans in emotional awareness evaluations
+- ChatGPT Prompt Patterns for Improving Code Quality, Refactoring, Requirements Elicitation, and Software Design
+- ChatGPT: five priorities for research
+- CiteShade - Citation Laundering in Multi-Source Retrieval-Augmented Generation and Its Counterfactual Defense
+- Class-Conditional Conformal Prediction With Many Classes
+- Cocktail: A Comprehensive Information Retrieval Benchmark with LLM-Generated Documents Integration
+- Combining Fine-Tuning and LLM-Based Agents for Intuitive Smart Contract Auditing with Justifications
+- Composable Building Blocks for Resilient Asynchronous Code
+- Conformal Prediction Under Covariate Shift
+- Conformal Time series Forecasting
+- ContextBudget: Budget-Aware Context Management for Long-Horizon Search Agents
+- Countering Feedback Delays in Multi Agent Learning
+- Crabtree: Rust API Test Synthesis Guided by Coverage and Type
+- CrediBench: Web-Scale Network Data for Credibility Prediction
+- Cross-Validation for Correlated Data
+- CRUST-Bench: A Comprehensive Benchmark for C-to-safe-Rust Transpilation
+- CryptOpt: Verified Compilation with Randomized Program Search for Cryptographic Primitives
+- Cutting Through the Noise to Infer Autonomous System Topology, Kirtus G. Leyba, Joshua J. Daymude, Jean-Gabriel Young, et al., Stephanie Forrest, INFOCOM, 2022
+- Decoding the Divide: Analyzing Disparities in Broadband Plans Offered by Major US ISPs
+- Deduplicating Training Data Makes Language Models Better
+- Delay Tolerant Algorithms for Asynchronous Distributed Online Learning
+- Delta State Replicated Data Types, Paulo Sérgio Almeida, Ali Shoker, Carlos Baquero, arXiv, 2016
+- Delving into- the quantification of AI-generated content on the internet, Spennemann, arXiv, 2025
+- Depth First Proof Number Search with Heuristic Edge Cost and Application to Chemical Synthesis Plann
+- Designing and Maintaining an Efficient WebAssembly Mechanisation, Xiaojia Rao, Imperial College London PhD thesis, 2025
+- Detecting AI-Generated Sentences in Human-AI Collaborative Hybrid Texts, Zeng et al., IJCAI, 2024
+- Deterministic and Probabilistic Binary Search in Graphs, Ehsan Emamjomeh-Zadeh, David Kempe, Vikrant Singhal
+- DICES Dataset: Diversity in Conversational AI Evaluation for Safety
+- Distributed Estimation Information Loss and Exponential Families
+- Domain Invariant Representation Learning with Domain Density Transformations
+- Don’t Stop Pretraining: Adapt Language Models to Domains and Tasks
+- Doubly Dangerous- Evading Phishing Reporting Systems by Leveraging Email Tracking Techniques
+- DuQuant: Distributing Outliers via Dual Transformation Makes Stronger Quantized LLMs
+- ECMA-SL - A Platform for Specifying and Running the ECMAScript Standard, Luís Miguel Alves Loureiro, IST MSc thesis, 2021
+- EduPlanner: LLM-Based Multiagent Systems for Customized and Intelligent Instructional Design
+- Efficient Adversarial Training in LLMs with Continuous Attacks
+- Efficient Offline Communication Policies for Factored Multiagent POMDPs
+- End-to-End Encrypted Group Messaging with Insider Security, Nik Unger, University of Waterloo PhD thesis, 2021
+- End-to-end formal methods integrated development with SysMLv2 using HAMR
+- Endorsements on Social Media
+- Enhancing LLM-Based Feedback: Insights from Intelligent Tutoring Systems and the Learning Sciences
+- Evaluating and Pricing Advertisements in AI-Generated Responses
+- Evaluating the Effectiveness and Robustness of Visual Similarity-based Phishing Detection Model
+- Evaluating the Moral Beliefs Encoded in LLMs
+- Evolving collaboration, dependencies, and use in the Rust Open Source Software ecosystem
+- Exactly-once Semantics for Recoverable Data Processing Applications, Zhiting Zhu, UT Austin PhD thesis, 2024
+- Examining the Accessibility of Generative AI Website Builder Tools for Blind and Low Vision Users: 21 Best Practices for Designers and Developers
+- Exploiting Domain-Specific Features to Enhance Domain Generalization
+- Exploring the Potential of ChatGPT in Automated Code Refinement: An Empirical Study
+- Exploring the potential of LLM to enhance teaching plans through teaching simulation
+- Exposure to (AI-Generated) Untrustworthy Websites in the 2024 U.S. Presidential Election
+- Fault Localization with Code Coverage Representation Learning
+- Fearless Asynchronous Communications with Timed Multiparty Session Protocols
+- Featherweight Firefox- Formalizing the Core of a Web Browser, Aaron Bohannon, Benjamin C. Pierce, WebApps, 2010
+- Fingerprinting-based Minimal Perfect Hashing Revisited
+- Formal Analysis of Metastable Failures in Software Systems, Peter Alvaro et al., arXiv, 2025
 - Formal methods
+- Foundation metrics for evaluating effectiveness of healthcare conversations powered by generative AI
+- Foundation Models and Fair Use
+- From Runnable to Verifiable- An Independent Reproducibility Study of LLM:Agent-Driven Vulnerability Validation Artifacts, Bo Chen, arXiv, 2026
+- Generative AI for Self-Adaptive Systems: State of the Art and Research Roadmap
+- Generative Verifiers: Reward Modeling as Next-Token Prediction
+- Gillian- Foundations, Implementation, and Applications of Compositional Symbolic Execution, Sacha-Élie Ayoun, PhD thesis Imperial College London, 2025
+- GLM: General Language Model Pretraining with Autoregressive Blank Infilling
+- Gobra: Modular Specification and Verification of Go Programs
+- Going over Fine Web with a Fine-Tooth Comb
+- Google Search Central- What web creators should know about our March 2024 core update and new spam policies
+- GPT-NeoX-20B: An Open-Source Autoregressive Language Model
+- GPT-who: An Information Density-based Machine-Generated Text Detector
+- HalluLens: LLM Hallucination Benchmark
 - Harmony_MobiSys23_publish
+- Hiding in Plain Site: Detecting JavaScript Obfuscation through Concealed Browser API Usage
+- Higher-Order Asynchronous Effects
+- HOUDINI Lifelong Learning as Program Synthesis
+- How Does AI-Generated Content Perform in Search and Answer Engines- Graphite
+- How to Bridge the Gap Between Modalities: Survey on Multimodal Large Language Model
+- How to extract BGP peering information from the internet routing registry
+- HTTP Request Synchronization Defeats Discrepancy Attacks, Cem Topcuoglu, Kaan Onarlioglu, Steven Sprecher, Engin Kirda, arXiv, 2025
+- HTTP-3 will not Save you from Request Smuggling- A Methodology to Detect HTTP-3 Header (mis)Validations, Lorenzo Pisu, Federico Loi, Davide Maiorca, Giorgio Giacinto, NCA, 2024
+- I-Design: Personalized LLM Interior Designer
+- Identification of Web Spam through Clustering of Website Structures
+- Impact of AI Search Summaries on Website Traffic- Evidence from Google AI Overviews and Wikipedia
+- Implementation-Based Generation of the ECMAScript Standard, Patrícia Alexandra Ferreira Pereira, IST MSc thesis, 2024
+- Improving Exploration in Evolution Strategies for Deep Reinforcement Learning via a Population of No
+- Information based learning by agents in unbounded state spaces
+- Integrated Task Assignment and Path Planning for Capacitated Multi-Agent Pickup and Delivery
+- Interactional Dynamics During Residential Robbery- Victims’ Accounts and Reflections, Caroline Quinn, ProQuest, 2021
+- Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning
+- Investigating ChatGPT’s Potential to Assist in Requirements Elicitation Processes
+- IRRegularities in the Internet Routing Registry
+- ISR-LLM: Iterative Self-Refined Large Language Model for Long-Horizon Sequential Task Planning
+- Jailbroken: How Does LLM Safety Training Fail?
+- JSFlow- Tracking Information Flow in JavaScript and its APIs, Daniel Hedin, Arnar Birgisson, Luciano Bello, Andrei Sabelfeld
+- Judging LLM-as-a-judge with MT-Bench and Chatbot Arena
+- Keeping LLMs Aligned After Fine-tuning: The Crucial Role of Prompt Templates
+- Large Language Model based Multi-Agents: A Survey of Progress and Challenges
+- Large Language Model-Powered Smart Contract Vulnerability Detection: New Perspectives
+- Large Language Models are Few-shot Testers: Exploring LLM-based General Bug Reproduction
+- Latent Attention For If Then Program Synthesis
+- Learning and Evaluating a Differentially Private Pre-trained Language Model
+- Learning and programming challenges of rust
+- Learning Compositional Rules via Neural Program Synthesis
+- Learning Distilled Collaboration Graph for Multi-Agent Perception
+- Learning Invariant Graph Representations for Out-of-Distribution Generalization
+- Learning Koopman Invariant Subspaces for Dynamic Mode Decomposition
+- Learning Multi Agent Communication through Structured Attentive Reasoning
+- Learning Multiagent Communication with Backpropagation
+- Learning to Compose Domain-Specific Transformations for Data Augmentation
+- Learning under Model Misspecification Applications to Variational and Ensemble methods
+- Lessons from Building an Auto-Active Verifier in Lean, George Pîrlea, Vladimir Gladshtein, Qiyuan Zhao, Ilya Sergey, Dafny Workshop, 2026
+- Leveraging BGP dynamics to reverse-engineer routing policies, Sridhar Machiraju, Randy H. Katz, UC Berkeley technical report, 2006
+- Linear Stochastic Bandits Under Safety Constraints
+- Lisa: Lazy Safety Alignment for Large Language Models against Harmful Fine-tuning Attack
+- LLM Assisted Semantically Diverse Teammate Generation for Efficient Multi agent Coordinati
+- LLM-Adapters: An Adapter Family for Parameter-Efficient Fine-Tuning of Large Language Models
+- LLM-Based Multi-Agent Systems for Software Engineering: Literature Review, Vision, and the Road Ahead
+- LLM-ESR: Large Language Models Enhancement for Long-tailed Sequential Recommendation
+- LLMParser: An Exploratory Study on Using Large Language Models for Log Parsing
+- LLMs Gaming Verifiers: RLVR can Lead to Reward Hacking
+- LogGPT: Exploring ChatGPT for Log-Based Anomaly Detection
+- Login, Logout, Reset- Measuring Security and Privacy Issues in Real-World Web Logins, Kazi Farhat Lamisa, Mohammad Mannan, Amr Youssef, SecureComm, 2025
+- Lord of the Links- A Framework for Discovering Missing Links in the Internet Topology, Yihua He, Georgos Siganos, Michalis Faloutsos, Srikanth Krishnamurthy
+- M4GT-Bench- Evaluation Benchmark for Black-Box Machine-Generated Text Detection
+- Machine-generated Text Localization
+- MAGE: A Multi-Agent Engine for Automated RTL Code Generation
+- Make Your LLM Fully Utilize the Context
+- Making Deployments Safe at Meta- Health Checks for Continuous Change-Safety, Prakash KL, Anton Korenkov, Uttam Thakore, Christopher Hegre, arXiv, 2026
+- MapCoder: Multi-Agent Code Generation for Competitive Problem Solving
+- MAVEN: Multi-Agent Variational Exploration
+- Measuring AI "Slop" in Text
+- Measuring Improper Token Invalidation in Real-World Web Logins, Kazi Farhat Lamisa, Concordia University MASc thesis, 2024
+- Measuring the Privacy vs. Compatibility Trade-off in Preventing Third-Party Stateful Tracking
+- Measuring Web Session Security at Scale, Stefano Calzavara, Hugo Jonker, Benjamin Krumnow, Alvise Rabitti, Computers & Security, 2021
+- Measuring What the Crawler Sees- Discovery Curves
+- Memory Augmented Policy Optimization for Program Synthesis and Semantic Parsing
+- Met- Model Checking-Driven Explorative Testing of CRDT Designs and Implementations, Yuqi Zhang, Yu Huang, Hengfeng Wei, Xiaoxing Ma, JSEP, 2024
+- MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention
+- Multi Robot Collision Avoidance under Uncertainty with Probabilistic Safety Barrier Certificates
+- Multi-Label Approaches to Web Genre Identification
+- Multimodal Web Page Segmentation Using Self-organized Multi-objective Clustering
+- Nano-MCP- V8 Isolates as a Lightweight Alternative to Containers for AI Agent Tool Execution, Badr Eddine Goumih, Anouar Dalli, Khalid Elbaamrani, GAST, 2026
+- Neighborhood Watch for Internet Routing: Can We Improve the Robustness of Internet Routing Today?
+- NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails
+- Neural Bellman-Ford Networks: A General Graph Neural Network Framework for Link Prediction
+- NOKEScam- Understanding and Rectifying Non-Sense Keywords Spear Scam in Search Engines
+- Occam x27 s razor is insufficient to infer the preferences of irrational agents
+- On Model Parallelization and Scheduling Strategies for Distributed Machine Learning
+- On the computational complexity of JavaScript regex matching, in Rocq, Victor Deng, Aurèle Barrière, Clément Pit-Claudel, arXiv, 2026
+- On the Effect of Pretraining Corpora on In-context Learning by a Large-scale Language Model
+- On the End-to-End Security of Group Chats in Instant Messaging Protocols, Paul Rösler, Ruhr University Bochum master thesis, 2018
+- On the structure and application of BGP policy atoms
+- OpenAGI: When LLM Meets Domain Experts
+- OpenCodeInterpreter: Integrating Code Generation with Execution and Refinement
+- Optimal Learning from Verified Training Data
+- P4-SpecTec- Integrating a Language Mechanization Framework into the Real-World P4 Specification, Jaehyun Lee, Seokhun Jeong, Sehyuk Ahn, Haechan Kwon, Sukyoung Ryu, arXiv, 2026
+- Percival: Making In-Browser Perceptual Ad Blocking Practical With Deep Learning
+- Phenomenal Yet Puzzling: Testing Inductive Reasoning Capabilities of Language Models with Hypothesis Refinement
+- Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone
+- Place Capability Graphs: A General-Purpose Model of Rust’s Ownership and Borrowing Guarantees
+- Precise Condition Synthesis for Program Repair
+- Predicting sample size required for classification performance
+- Prevalence, Sharing Patterns, and Spreaders of Multimodal AI-Generated Content on X during the 2024 U.S. Presidential Election, Zhiyi Chen, Jinyi Ye, Emilio Ferrara, Luca Luceri, arXiv, 2025
+- Probabilistic Constrained Reinforcement Learning with Formal Interpretability
+- Prompt-Enhanced Software Vulnerability Detection Using ChatGPT
+- Protect the Gate - Not Only Once- Continuous Access Evaluation in Practice, Tobias Hilbig, Vitali Serzantov, Thomas Schreck, CSNet, 2023
+- Prototyping Opportunistic Learning in Resource Constrained Mobile Devices
+- Public internet routing registries (IRR) evolution, Akmal Khan, Hyunchul Kim, Ted "Taekyoung" Kwon, Yanghee Choi
+- PURL: Safe and Effective Sanitization of Link Decoration
+- RAG Collapse: LLM Responses Collapse When Retrieved Documents Are Self-Authored
+- RankRAG: Unifying Context Ranking with Retrieval-Augmented Generation in LLMs
+- Reasoning Runtime Behavior of a Program with LLM: How Far are We?
+- Reasoning with Language Model is Planning with World Model
+- Recommendation as Instruction Following: A Large Language Model Empowered Recommendation Approach
+- Regularizing Hidden States Enables Learning Generalizable Reward Model for LLMs
+- Reinforcement Learning from Reachability Specifications PAC Guarantees with Expected Condi
+- Relevant Is Not Warranted: Evidence-Force Calibration for Cited RAG
+- RepairAgent: An Autonomous, LLM-Based Agent for Program Repair
+- Reversing the Forget-Retain Objectives: An Efficient LLM Unlearning Framework from Logit Difference
+- Revisiting Out-of-distribution Robustness in NLP: Benchmark, Analysis, and LLMs Evaluations
+- Rods with Laser Beams- Understanding Browser Fingerprinting on Phishing Pages
+- rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking
+- Rubric Is All You Need: Improving LLM-Based Code Evaluation With Question-Specific Rubrics
+- Rule Based Rewards for Language Model Safety
+- SafeBench: A Benchmarking Platform for Safety Evaluation of Autonomous Vehicles
+- Safety-Gymnasium: A Unified Safe Reinforcement Learning Benchmark
+- Scalable Multi Agent Reinforcement Learning for Networked Systems with Average Reward
 - SDN in the stratosphere: loon's aerospace mesh network
+- SIREN - PAIR-Driven Preference Manipulation in Web-RAG Recommenders
+- SkillOpt-Lite: Better and Faster Agent Self-evolution via One Line of Vibe
+- Skipping Refinement Mitesh Jain and Panagiotis Manolios
+- SlowFocus: Enhancing Fine-grained Temporal Understanding in Video LLM
+- SMART-LLM: Smart Multi-Agent Robot Task Planning using Large Language Models
+- SnapKV: LLM Knows What You are Looking for Before Generation
+- SoK- PHILTER- Uncovering Security and Functional Gaps in AI-based Phishing Website Detection Li
+- SoK: Transparent Dishonesty: front-running attacks on Blockchain
+- Sound State Encodings in Translational Separation Logic Verifiers, Verifiers (Extended Version), unknown venue, 2026
+- SpecDetect: Simple, Fast, and Training-Free Detection of LLM-Generated Text via Spectral Analysis
+- SpecRover: Code Intent Extraction via LLMs
+- SSO-Monitor: Fully-Automatic Large-Scale Landscape, Security, and Privacy Analyses of Single Sign-On in the Wild
+- STaR: Bootstrapping Reasoning With Reasoning
+- Street Robbery, Khadija M. Monk, Justin A. Heinonen, John E. Eck, Center for Problem-Oriented Policing, 2010
+- Strong eventual consistency of the collaborative editing framework WOOT, Emin Karayel, Edgar Gonzàlez, Distributed Computing, 2022
 - Support-Vector Networks
+- Survey on Large Language Model-Enhanced Reinforcement Learning: Concept, Taxonomy, and Methods
+- SWT-Bench: Testing and Validating Real-World Bug-Fixes with Code Agents
+- Symbolic Execution for JavaScript, José Fragoso Santos, Petar Maksimović, Théotime Grohens, Julian Dolby, Philippa Gardner, PPDP, 2018
+- SyRust: automatic testing of Rust libraries with semantic-aware program synthesis
+- Systematic analysis of ChatGPT, Google search and Llama 2 for clinical decision support tasks
+- Syzygy: Dual Code-Test C to (safe) Rust Translation using LLMs and Dynamic Analysis
 - Targeted and Troublesome: Tracking and Advertising on Children’s Websites
+- Test case purification for improving fault localization
+- Text Categorization with Support Vector Machines: Learning with Many Relevant Features
+- The Benefits and Challenges of ChatGPT: An Overview
+- The Internet Dark Matter - on the Missing Links in the AS Connectivity Map
+- The Prusti Project: Formal Verification for Rust
+- The Rewrite Before The Proof: Agentic Translation of Rust to Verus
+- The Science of Scientific Writing, George D. Gopen, Judith A. Swan
+- The Security of Triple Encryption and a Framework for Code-Based Game-Playing Proofs
+- The Web SSO Standard OpenID Connect- In-Depth Formal Security Analysis and Security Guidelines, Daniel Fett, Ralf Küsters, Guido Schmitz, arXiv, 2017
+- Theseus: an Experiment in Operating System Structure and State Management
+- Third-party Service Dependencies and Centralization Around the World
+- Towards Realistic and Reproducible Web Crawl Measurements
+- Transcoders Find Interpretable LLM Feature Circuits
+- Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis
+- Trust in Generative AI among Students: An exploratory study
+- Trustworthy AI: A Computational Perspective
+- Uncovering Gaps Between RFC Updates and TCP-IP Implementations- LLM-Facilitated Differential Checks on Intermediate Representations, Yifan Wu, Xuewei Feng, Yuxiang Yang, Ke Xu, arXiv, 2025
+- Uncovering Safety Risks of Large Language Models through Concept Activation Vector
+- Understanding and Detecting Real-World Safety Issues in Rust
+- Universal Language Model Fine-tuning for Text Classification
+- Unsupervised Learning by Program Synthesis
+- Using Ghost Ownership to Verify Union-Find and Persistent Arrays in Rust
+- Utilising and Scaling the WebAssembly Semantics (Dagstuhl Seminar 25241), Amal Ahmed, Andreas Rossberg, Deian Stefan, Conrad Watt, Michelle Thalakottur, Dagstuhl Reports, 2025
+- UXJs: Tracking and Analyzing Web Usage Information With a Javascript Oriented Approach
+- VeriGen: A Large Language Model for Verilog Code Generation
+- VisionLLM v2: An End-to-End Generalist Multimodal Large Language Model for Hundreds of Vision-Language Tasks
+- VisionLLM: Large Language Model is also an Open-Ended Decoder for Vision-Centric Tasks
+- Vitron: A Unified Pixel-level Vision LLM for Understanding, Generating, Segmenting, Editing
+- WaVe- a verifiably secure WebAssembly sandboxing runtime, Evan Johnson et al., IEEE SP, 2023
+- Web Page Segmentation Revisited: Evaluation Framework and Dataset
+- Web page segmentation with structured prediction and its application in web page classification
+- WebSAM-Adapter: Adapting Segment Anything Model for Web Page Segmentation
+- What Factors Affect Targeting and Bids in Online Advertising, Zeng et al., IMC, 2022
+- What Makes Good In-Context Demonstrations for Code Intelligence Tasks with LLMs?
+- When ChatGPT Meets Smart Contract Vulnerability Detection: How Far Are We?
+- When Content is Goliath and Algorithm is David: The Style and Semantic Effects of Generative Search Engine
+- When LLMs meet cybersecurity: a systematic literature review
+- When Personalization Tricks Detectors: The Feature-Inversion Trap in Machine-Generated Text Detection
+- When Sally Met Trackers: Web Tracking From the Users' Perspective
+- Who Verifies the Verifiers?
+- WildGuard: Open One-Stop Moderation Tools for Safety Risks, Jailbreaks, and Refusals of LLMs
+- XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models
+- Zooming in on wide-area latencies to a global cloud provider
+- ”My AI is Lying to Me”: User-reported LLM hallucinations in AI mobile apps reviews
