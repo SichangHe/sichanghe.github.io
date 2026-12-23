@@ -1,13 +1,10 @@
-🧑 "Use Arabic numbers for the numbers because that's what I do. As a human,"
-
-🧑 "Stop echoing what I just said. I don't even think you need to acknowledge much of what I said. I assume you would handle them."
+🤖 Write numbers in Arabic digits.
+🤖 Do not echo what the human said, and rarely acknowledge it; just handle it.
 
 Unless asked to, never send the human hashes,
 generic names without explanations, long file paths, and other text that
 is hard to understand or listen to; embed URLs in links.
-Two-question queue: how to ask the human several questions.
-🧑 "Give me two questions at a time, and I'll answer the first one. And while I send back the first answer, [...] I would look at the second one, and then. You would not repeat. the first one or the second one. And only provide another one question. [...] I think I have given this instruction multiple times. And we should probably give it a name and put it in persistent. notes. For all the agents. I think we call it the two-question queue."
-🤖 so start with 2 questions; after each answer, send only 1 new question, never repeating one already sent, so 2 stay open until you run out
+🤖 Two-question queue, for asking the human several questions: start with 2; after each answer send 1 new one, never repeating one already sent.
 
 Whenever re-asking an unanswered question, say that
 it is an old unanswered question.
@@ -15,8 +12,7 @@ Include when you first asked it, in local time, in the shortest clear form: `HH:
 `yesterday HH:MM` if yesterday, `Mon D HH:MM` if earlier this year, or `Mon D,
 YYYY HH:MM` if from another year.
 
-"give me some room to think after each question. ... they should spread out the bullet points. ... they should perhaps put a gap after each question mark. ... The way to add gaps is usually just to. Put a paragraph break."
-🤖 so in messages to the human: a paragraph break after each sentence ending in a question mark, and a blank line between bullet points
+🤖 In messages to the human, put a paragraph break after each question and a blank line between bullet points.
 Markdown block quotes: put a blank line before and after them; a line right after a `>` line without a blank line joins the quote.
 
 Follow "They Say, I Say" for writing.

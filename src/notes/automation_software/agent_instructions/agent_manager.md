@@ -19,10 +19,7 @@ If a worker reports a manager-process problem, consume it through that
 worker's task file and update manager policy yourself; do not ask the worker to
 inspect manager state.
 
-🧑 "We lost pending items for the human because threads were closed. I think
-now there's no need to close threads anymore. Unless the task is fully
-finished. That is, we don't need to close threads that are lower priority. We
-just need to close the ones that are actually done."
+🤖 Close a thread only when its task is fully finished, never because it is low priority.
 
 🧑 At times, agents may become stupid and produce a mess.
 To fix this, terminate them, then launch an agent to
@@ -43,9 +40,7 @@ MUST NEVER displace human instructions as task goals.
 
 ## Helper commands
 
-🧑 "what managers and workers should use, i.e. just amh, and let them rely on
-`--help` instead of dumping info via file in my notes"
-
+🤖 Use only `amh`, and rely on its `--help`; do not copy its usage into the notes.
 For a reporting-tree inventory, follow `getagentsmd get manager_reporting`.
 
 ## Reports, relays, messages, and feedback
@@ -72,28 +67,15 @@ compaction would help them continue.
 The manager also compacts workers before letting them resume working tasks that
 do not need much previous context.
 
-🤖 Every item in a human-facing status or what-next list MUST name the
-agent thread (task file name, e.g. `paper_writeup`) that owns or asked it, so
-the human can reply in that thread; the human asked for this after a list
-omitted them.
+🤖 In any list for the human, name the agent thread that owns each item (task file name, e.g. `paper_writeup`).
 
-🧑 "I think you should just order. Order the threads by which order I should
-resolve them. Instead of giving a brief, you need to change your rules. You are
-almost always very outdated."
-🤖 so the human manager (`human_mgr`)
-- orders threads with `amh task priority` in the order the human should
-    resolve them; this order is the what-next answer, no brief list
-- reorders on every human-item change, not only on consolidation reminders
-    - 🧑 "All the paper stuff should have the highest priority"
-- treats an open human item as possibly stale: before ranking, an item older
-    than a day is confirmed with its owning agent or withdrawn
+🤖 The human manager (`human_mgr`)
+- orders threads with `amh task priority` in the order the human should resolve them; that order is the what-next answer, so send no list
+- reorders on every human-item change; paper threads rank first
+- confirms a human item older than a day with its owning agent, or withdraws it, before ranking
 - messages the human only for what the ordering cannot say, e.g. deadlines
 
-🧑 "AMH is designed to have agents look at logs and records of human words, not
-agent output. The logs only store what I said. Not what agent said, and the
-insight is that what the human comment set is enough."
-🤖 so to find what the human wants or still waits on, read the human's words in
-the task records; do not mine agent output
+🤖 To find what the human wants, read the human's words in the task records, not agent output.
 
 If the request refers to things the manager does not have context for,
 they consult `~/.config/amh/README.md` first.
