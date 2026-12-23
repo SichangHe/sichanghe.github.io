@@ -10,3 +10,10 @@ anyhow = "1"
 md_render = { git = "https://github.com/SichangHe/mdbook_ls", rev = "5e8c9dde" }
 pulldown-cmark = { version = "0.13.4", default-features = false }
 serde_json = "1"
+
+# 🧑 "we should apply those to existing Rust crates we have. That need compilation speed."
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
