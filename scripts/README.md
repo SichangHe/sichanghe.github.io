@@ -5,6 +5,8 @@
   - needs Git, full Git history, and an output directory that does not exist yet
 - `engine/`: the website generator
   - `src/SUMMARY.md` lists the published pages and orders the sidebar; `foo.md` becomes `foo.html`, `README.md` becomes `index.html`
+    - a big section has its own contents file, e.g. `src/notes/research/SUMMARY.md`; the main file links to it, and its links are relative to it
+    - agent-written research notes go under `🤖 Agent notes` there
   - `{{ #include PATH }}` alone on a line inserts another file
   - Markdown and math: `md_render` in the `mdbook_ls` repository, pinned by commit; shared with the live preview
   - edit time: last commit that touched the file, read in one pass per repository; symbolic links use the history of the repository they point into

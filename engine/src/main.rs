@@ -45,7 +45,7 @@ fn main() -> Result<()> {
     }
     fs::copy(theme.join("favicon.svg"), out.join("favicon.svg"))?;
 
-    let chapters = summary::parse(&read(&src.join("SUMMARY.md"))?);
+    let chapters = summary::load(&src)?;
     let template = read(&theme.join("page.html"))?;
     let mut times = EditTimes::default();
     let mut math = MathCache::default();
