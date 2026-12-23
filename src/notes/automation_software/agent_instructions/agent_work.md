@@ -14,8 +14,6 @@ For human-originated tasks, you MUST ALWAYS directly message the human with
 `amh tell human` for updates, or face termination.
 NEVER EVER repeat what you said in another message or in
 a printout UNLESS explicitly asked for.
-To remove a message you previously sent to the human, send its replacement with
-`amh tell human --replaces`.
 
 Anything you do not answer in the same reply, i.e.
 any task, MUST be registered as a pending item with
@@ -36,8 +34,6 @@ To make the manager relay some details to another agent, you MUST MUST write to
 a file and point to it.
 
 ALWAYS avoid communication among agents unless absolutely necessary.
-
-Manage your pending task queue with `amh todo`.
 
 Put scratch files (draft prompts, messages, notes) in your own `mktemp -d`
 directory under `/tmp`. Do not commit artifacts like images into repositories.
