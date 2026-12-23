@@ -105,8 +105,7 @@ are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
 Every documentation file MUST state its default authorship directly below its
 title, either `(authored by agents unless marked 🧑)` or `(authored by
 human unless marked 🤖)`.
-When authorship is unclear for an existing file, leave 🤖 marks by default, and
-ask the human when authorship matters.
+Who wrote an existing file: 🧑 "files with agent marks are from agents and not ask me, but otherwise ask me"
 
 In general, when prompting other agents, ALWAYS try to
 use the human's words verbatim and only add facts e.g.
