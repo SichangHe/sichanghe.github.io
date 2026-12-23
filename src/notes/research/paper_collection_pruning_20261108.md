@@ -3806,7 +3806,6 @@ added on 2026-12-23
 - The Rewrite Before The Proof: Agentic Translation of Rust to Verus
 - The Science of Scientific Writing, George D. Gopen, Judith A. Swan
 - The Security of Triple Encryption and a Framework for Code-Based Game-Playing Proofs
-- The Web SSO Standard OpenID Connect- In-Depth Formal Security Analysis and Security Guidelines, Daniel Fett, Ralf Küsters, Guido Schmitz, arXiv, 2017
 - Theseus: an Experiment in Operating System Structure and State Management
 - Third-party Service Dependencies and Centralization Around the World
 - Towards Realistic and Reproducible Web Crawl Measurements
