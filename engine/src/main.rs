@@ -383,32 +383,57 @@ fn sitemap_xml(pages: &[Page], robots: &str) -> String {
     )
 }
 
-/// `[url, title, text]` for every heading's section.
+/// `[url, title, text]` for every heading's section, also when it has no text of its own.
 fn search_index(pages: &[Page]) -> Result<String> {
-    let mut sections: Vec<[String; 3]> = Vec::new();
-    for page in pages {
-        let html = page.body.html();
-        let mut rest = html.as_str();
-        let mut url = page.url.clone();
-        let mut title = page.chapter.name.clone();
-        for heading in &page.body.headings {
-            let tag = format!("<h{} id=\"{}\"", heading.level, heading.id);
-            let Some(at) = rest.find(&tag) else { continue };
-            let text = plain(&rest[..at]);
-            if !text.is_empty() {
-                sections.push([url, title, text]);
-            }
-            url = format!("{}#{}", page.url, heading.id);
-            let name = plain(&heading.html);
-            title = if name == page.chapter.name {
-                name
-            } else {
-                format!("{} » {name}", page.chapter.name)
-            };
-            let end = format!("</h{}>", heading.level);
-            rest = rest[at..].split_once(&end).map_or("", |(_, after)| after);
-        }
-        sections.push([url, title, plain(rest)]);
-    }
+    let sections: Vec<[String; 3]> = pages
+        .iter()
+        .flat_map(|page| search_sections(&page.url, &page.chapter.name, &page.body))
+        .collect();
     Ok(serde_json::to_string(&sections)?)
+}
+
+fn search_sections(page_url: &str, page_name: &str, body: &Rendered) -> Vec<[String; 3]> {
+    let html = body.html();
+    let mut rest = html.as_str();
+    let mut sections = Vec::new();
+    let mut url = page_url.to_string();
+    let mut title = page_name.to_string();
+    for heading in &body.headings {
+        let tag = format!("<h{} id=\"{}\"", heading.level, heading.id);
+        let Some(at) = rest.find(&tag) else { continue };
+        let text = plain(&rest[..at]);
+        // Only the part above the first heading is worthless without text.
+        if !text.is_empty() || url != page_url {
+            sections.push([url, title, text]);
+        }
+        url = format!("{page_url}#{}", heading.id);
+        let name = plain(&heading.html);
+        title = if name == page_name {
+            name
+        } else {
+            format!("{page_name} » {name}")
+        };
+        let end = format!("</h{}>", heading.level);
+        rest = rest[at..].split_once(&end).map_or("", |(_, after)| after);
+    }
+    sections.push([url, title, plain(rest)]);
+    sections
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn headings_without_text_can_be_searched() {
+        let body = render("# A\n\n## B\n\ntext\n\n## C\n", &mut MathCache::default());
+        let got: Vec<String> = search_sections("a.html", "A", &body)
+            .iter()
+            .map(|section| section.join("|"))
+            .collect();
+        assert_eq!(
+            got,
+            ["a.html#a|A|", "a.html#b|A » B|text", "a.html#c|A » C|"]
+        );
+    }
 }
