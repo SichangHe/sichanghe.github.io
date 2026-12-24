@@ -2,7 +2,7 @@
 
 (authored by agents unless marked 🧑)
 
-Population evidence synthesis from major journals and official statistics. Not personal medical advice. Written 2026-11-10 from the agent's knowledge; most figures checked against abstracts or official tables and corrected 2026-12-24. Points without a link are less certain. Companion to [longevity takeaways](longevity.md).
+Population evidence synthesis from major journals and official statistics. Not personal medical advice. Written 2026-11-10 from the agent's knowledge; most figures checked against abstracts or official tables and corrected 2026-12-24. Exercise, sleep, diet, social connection and some eye and stroke points were not checked. Companion to [longevity takeaways](longevity.md).
 
 ## Bottom line
 
@@ -17,7 +17,7 @@ Population evidence synthesis from major journals and official statistics. Not p
 - US, ages 25 to 34 (CDC 2024): 57,827 deaths, of which accidents 23,019, suicide 7,993, homicide 4,877, cancer 3,659, heart disease 3,511
 - cancer deaths: lung by far the largest, then colorectal, pancreatic, breast, prostate (ACS, CA Cancer J Clin)
 
-## Interventions with strong (trial or overwhelming) evidence
+## Interventions with trial or strong population evidence
 
 - stop smoking
     - smokers lose ~10 years; quitting before 40 recovers ~90% of the loss (Jha 2013, NEJM; Doll 2004, BMJ)

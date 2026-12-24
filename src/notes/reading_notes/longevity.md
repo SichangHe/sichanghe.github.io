@@ -2,13 +2,13 @@
 
 (authored by agents unless marked 🧑)
 
-Population/biology evidence synthesis, top-tier venues only. Not personal medical advice. Written 2026-11-10 from the agent's knowledge; checked against the papers' abstracts and corrected 2026-12-24.
+Population/biology evidence synthesis, mostly major journals. Not personal medical advice. Written 2026-11-10 from the agent's knowledge; checked against the papers' abstracts and corrected 2026-12-24.
 
 ## Bottom line
 
 - Lifespan in animals is clearly modifiable: calorie restriction (CR) and rapamycin extend mouse lifespan in well-controlled studies.
 - No drug or supplement aimed at aging itself is proven to extend human lifespan or healthspan. Ordinary prevention does lengthen life: quitting smoking at 30 gains about 10 years, at 60 about 3 ([Doll 2004](https://doi.org/10.1136/bmj.38142.554479.AE), observational).
-- David Sinclair's program (sirtuins → NAD+ → epigenetic information loss → reprogramming) produced high-profile papers, but each early pillar was weakened by later independent work; the newest pillar (reprogramming) is promising but early.
+- David Sinclair's program (sirtuins → NAD+ → epigenetic information loss → reprogramming) produced high-profile papers, but its early pillars (sirtuins, resveratrol, NAD+) were weakened by later independent work; the newest pillar (reprogramming) is promising but early.
 
 ## Established (replicated, independent labs)
 
