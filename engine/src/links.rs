@@ -71,6 +71,17 @@ fn resolve(page: &str, path: &str) -> String {
     target.to_string_lossy().into_owned()
 }
 
+/// Writes everything but plain letters, digits, `/`, `-`, `_`, `.` and `~` as `%E4`.
+pub fn encode(url: &str) -> String {
+    url.bytes()
+        .map(|byte| match byte {
+            b'/' | b'-' | b'_' | b'.' | b'~' => char::from(byte).to_string(),
+            _ if byte.is_ascii_alphanumeric() => char::from(byte).to_string(),
+            _ => format!("%{byte:02X}"),
+        })
+        .collect()
+}
+
 /// Undoes `%E4`-style escapes; malformed ones stay as they are.
 fn decode(url: &str) -> String {
     let mut out = Vec::new();
