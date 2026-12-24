@@ -17,6 +17,7 @@
   - `footers/NAME.html`: appended to every page under `src/NAME/`
   - `vendor/`: styles and scripts copied from mdBook 0.5.4 (MPL-2.0) and its bundled highlight.js and clipboard.js
   - `js/`: search box, page contents, scroll position, shortcuts
+    - `tree_sitter.js`: recolors code with Arborium (Tree-sitter in WebAssembly, from jsDelivr); highlight.js stays as fallback
     - Ctrl/Command+B toggles the sidebar; Ctrl/Command+Shift+B shows the page contents
 
 ## `fetch_assets.sh`
