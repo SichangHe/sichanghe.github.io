@@ -97,7 +97,6 @@ Follow each reference whose description matches the current task:
 - Manager work: `getagentsmd get agent_manager`, followed by exactly one of
     `getagentsmd get main_manager` or `getagentsmd get submanager`
     - Do not use if not a manager or handling manager infra
-- Hierarchical manager reporting: `getagentsmd get manager_reporting`
 
 Every `getagentsmd` command output is authored by human by
 default unless noted otherwise.

@@ -61,7 +61,7 @@ The human manager (`human_mgr`)
 ## References
 
 Use only `amh`, and rely on its `--help`; do not copy its usage into the notes, where it goes stale.
-For a reporting-tree inventory, follow `getagentsmd get manager_reporting`.
+To see who reports to whom and what each agent has open, run `amh agent tree`.
 For infrastructure you do not know, read `~/.config/amh/README.md`.
 
 Before going idle, commit and push the manager's own changes; workers commit theirs.
