@@ -24,7 +24,7 @@ Population evidence synthesis from major journals and official statistics. Not p
 - lower blood pressure
     - intensive target (systolic <120) cut cardiovascular events and death vs <140 in high-risk adults without diabetes ([SPRINT 2015](https://pubmed.ncbi.nlm.nih.gov/26551272/), NEJM)
 - lower LDL/ApoB
-    - each 1 mmol/L LDL reduction cuts major vascular events ~20% (CTT, Lancet 2010); see [cholesterol note](cholesterol_cvd.md)
+    - each 1 mmol/L LDL reduction cuts major vascular events ~20% (CTT, Lancet 2010); see [cholesterol note](https://github.com/SichangHe/sichanghe.github.io/blob/main/src/notes/reading_notes/cholesterol_cvd.md)
 - control glucose and weight
     - GLP-1 drug semaglutide cut cardiovascular events 20% in people of 45 or older with heart or vessel disease, BMI of 27 or more and no diabetes ([SELECT 2023](https://pubmed.ncbi.nlm.nih.gov/37952131/), NEJM). It does not show a benefit for healthy people
 - cancer screening

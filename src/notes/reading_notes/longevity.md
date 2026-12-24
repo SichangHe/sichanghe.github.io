@@ -48,7 +48,7 @@ Population/biology evidence synthesis, mostly major journals. Not personal medic
 
 ## Actionable (inference, for a healthy adult)
 
-- The best-supported levers remain boring: exercise, not smoking, blood pressure/ApoB/glucose control, sleep, avoiding obesity (see [cholesterol note](cholesterol_cvd.md)).
+- The best-supported levers remain boring: exercise, not smoking, blood pressure/ApoB/glucose control, sleep, avoiding obesity (see [cholesterol note](https://github.com/SichangHe/sichanghe.github.io/blob/main/src/notes/reading_notes/cholesterol_cvd.md)).
 - Do not expect supplements (resveratrol, NMN, NR) to extend life; top-tier evidence does not support it.
 - Rapamycin, metformin (TAME trial), and senolytics are research-stage for longevity in humans. Two small rapamycin trials disappoint so far: one missed its main goal, visceral fat ([PEARL 2025](https://doi.org/10.18632/aging.206235)); in the other it did not add to the gains from exercise and had more side effects ([RAPA-EX-01 2026](https://doi.org/10.1002/jcsm.70274)).
 - Treat epigenetic-clock "age reversal" claims as biomarker changes, not outcome evidence.
