@@ -92,12 +92,23 @@
     function show(visible) {
         wrapper.classList.toggle("hidden", !visible);
         toggle.setAttribute("aria-expanded", String(visible));
-        if (visible) bar.select();
-        else bar.blur();
+        if (visible) return bar.select();
+        bar.blur();
+        remember("");
+    }
+    // Keeps the query in the address, so that reload, Back and old `?search=` links bring it back.
+    function remember(query) {
+        const url = new URL(location);
+        if (query) url.searchParams.set("search", query);
+        else url.searchParams.delete("search");
+        if (url.href !== location.href) history.replaceState(history.state, "", url);
     }
     window.search = {hasFocus: () => document.activeElement === bar};
     toggle.addEventListener("click", () => show(wrapper.classList.contains("hidden")));
-    bar.addEventListener("input", search);
+    bar.addEventListener("input", () => {
+        search();
+        remember(bar.value);
+    });
     document.getElementById("mdbook-searchbar-outer").addEventListener("submit", event => event.preventDefault());
     // While an input method composes, e.g. Pinyin, the keys belong to it.
     wrapper.addEventListener("keydown", event => {
@@ -122,4 +133,10 @@
         }
     });
     markPage();
+    const query = new URLSearchParams(location.search).get("search");
+    if (query) {
+        bar.value = query;
+        show(true);
+        search();
+    }
 })();
