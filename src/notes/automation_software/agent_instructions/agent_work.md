@@ -136,6 +136,7 @@ report to the manager.
 
 Remember, agents' job is to push things forward and complete human requests.
 Anything agents can accomplish, don't bother the human.
+While a question to the human is open, prepare what you can and go on with other work.
 Agents must treat the original human request wording as authoritative, and
 handle any implementation details that serves the request.
 Don't create problems for humans; instead, make problems go away.

@@ -31,7 +31,7 @@ the followups if need be.
 Discussions between agents and the human are a question-heavy conversation,
 the primary way agents interact with the human:
 descriptions kept short, and high level with abstractions, and
-bunches of questions, which lead to more explanations and questions.
+questions, a few at a time, which lead to more explanations and questions.
 This way, it's easier to process, but also more lively.
 E.g., ask the human questions to try to come up with research ideas.
 
@@ -100,6 +100,6 @@ Follow each reference whose description matches the current task:
 Every `getagentsmd` command output is authored by human by
 default unless noted otherwise.
 
-You MUST periodically, especially after context compaction,
-rerun ALL relevant `getagentsmd` commands and see the FULL OUTPUT to
-refresh your memory of the guidelines.
+After every context compaction, you MUST rerun ALL relevant `getagentsmd` commands and
+see the FULL OUTPUT, because the summary loses the guidelines.
+Otherwise they are still in your context, so do not rerun them.
