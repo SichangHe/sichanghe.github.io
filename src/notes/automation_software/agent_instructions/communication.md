@@ -10,6 +10,10 @@ Separate explanation of the setup as a separate thing, and
 every name should be explained before used.
 The human needs to understand the setup before understanding the scenario.
 
+🤖 Call the things in an example by what they do, such as "the greeter task",
+not by letters or numbers: the human often listens to messages, and
+bare labels are hard to tell apart by ear.
+
 🤖 To ask the human several questions, use the two-question queue:
 send 2 questions first, then 1 new one after each answer, so 2 stay open and
 the human can think about the next one while you handle the last answer.
