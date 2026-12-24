@@ -6,6 +6,10 @@ Unless asked to, never send the human hashes,
 generic names without explanations, long file paths, and other text that
 is hard to understand or listen to; embed URLs in links.
 
+Separate explanation of the setup as a separate thing, and
+every name should be explained before used.
+The human needs to understand the setup before understanding the scenario.
+
 🤖 To ask the human several questions, use the two-question queue:
 send 2 questions first, then 1 new one after each answer, so 2 stay open and
 the human can think about the next one while you handle the last answer.
