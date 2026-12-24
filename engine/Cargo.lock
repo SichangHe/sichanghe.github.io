@@ -170,7 +170,7 @@ dependencies = [
 [[package]]
 name = "md_render"
 version = "0.0.1"
-source = "git+https://github.com/SichangHe/mdbook_ls?rev=841440c#841440ce6fd927952e086227230ed241da1314cb"
+source = "git+https://github.com/SichangHe/mdbook_ls?rev=7dfb46b#7dfb46bc7e13bc04168d284812396bb6eac69caf"
 dependencies = [
  "ego-tree",
  "html5ever",

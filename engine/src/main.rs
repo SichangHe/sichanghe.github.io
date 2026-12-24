@@ -1,5 +1,6 @@
 //! Builds the website: `site_engine REPOSITORY OUTPUT`.
 mod edit_time;
+mod include;
 mod links;
 mod summary;
 mod text;
@@ -40,13 +41,8 @@ fn main() -> Result<()> {
     };
     let (src, theme) = (root.join("src"), root.join("theme"));
     ensure!(!out.exists(), "{out:?} already exists");
-    copy_assets(&src, out)?;
-    for dir in ["css", "js", "vendor"] {
-        copy_assets(&theme.join(dir), &out.join(dir))?;
-    }
-    fs::copy(theme.join("favicon.svg"), out.join("favicon.svg"))?;
-
     let chapters = summary::load(&src)?;
+    summary::check_unique(&chapters)?;
     let template = read(&theme.join("page.html"))?;
     let mut times = EditTimes::default();
     let mut math = MathCache::default();
@@ -59,19 +55,37 @@ fn main() -> Result<()> {
         );
     }
 
+    let mut problems = Vec::new();
     let mut pages = Vec::new();
     for chapter in &chapters {
         let Some(source) = &chapter.source else {
             continue;
         };
         let file = src.join(source);
+        let (markdown, edited) = if file.is_file() {
+            let markdown = include::expand(&read(&file)?, &file, &mut problems);
+            (markdown, times.get(&file)?)
+        } else {
+            problems.push(format!(
+                "SUMMARY.md lists {}, which does not exist",
+                source.display()
+            ));
+            (format!("# {}\n", chapter.name), None)
+        };
         pages.push(Page {
             chapter,
             url: page_url(source),
-            edited: times.get(&file)?,
-            body: render(&expand_includes(&file)?, &mut math),
+            edited,
+            body: render(&markdown, &mut math),
         });
     }
+
+    copy_assets(&src, out)?;
+    for dir in ["css", "js", "vendor"] {
+        copy_assets(&theme.join(dir), &out.join(dir))?;
+    }
+    fs::copy(theme.join("favicon.svg"), out.join("favicon.svg"))?;
+
     let mut written = Vec::new();
     for (i, page) in pages.iter().enumerate() {
         let section = page
@@ -103,11 +117,12 @@ fn main() -> Result<()> {
         written.push((page.url.clone(), html));
     }
 
+    let robots = read(&src.join("robots.txt"))?;
     let site_map = fill(
         &template,
         "site_map.html",
         "Site map",
-        &site_map(&chapters, &pages),
+        &site_map(&chapters, &pages, &robots),
         None,
         None,
     );
@@ -132,11 +147,7 @@ fn main() -> Result<()> {
         "toc.js",
         &read(&theme.join("toc.js"))?.replace("{{toc}}", &sidebar(&chapters)),
     )?;
-    write(
-        out,
-        "sitemap.xml",
-        &sitemap_xml(&pages, &read(&src.join("robots.txt"))?),
-    )?;
+    write(out, "sitemap.xml", &sitemap_xml(&pages, &robots))?;
     write(out, "search.json", &search_index(&pages)?)?;
 
     let exists = |url: &str| Path::new(url).starts_with(EXTERNAL_DIR) || out.join(url).is_file();
@@ -144,19 +155,26 @@ fn main() -> Result<()> {
         .into_iter()
         .map(|(url, link)| format!("{url} links to {link}"))
         .collect();
-    if !broken.is_empty() {
-        // GitHub shows a line of this form, with `%0A` for line breaks, on the page of the build.
-        println!(
-            "::warning title={} dead links::{}",
-            broken.len(),
-            broken.join("%0A")
-        );
-    }
+    warn("dead links", &broken);
+    warn("mistakes in the text", &problems);
     Ok(())
 }
 
+/// GitHub shows a line of this form, with `%0A` for line breaks, on the page of the build.
+fn warn(what: &str, lines: &[String]) {
+    if !lines.is_empty() {
+        println!(
+            "::warning title={} {what}::{}",
+            lines.len(),
+            lines.join("%0A")
+        );
+    }
+}
+
+/// Text of `path` without the invisible byte order mark some editors put first.
 fn read(path: &Path) -> Result<String> {
-    fs::read_to_string(path).with_context(|| format!("reading {path:?}"))
+    let text = fs::read_to_string(path).with_context(|| format!("reading {path:?}"))?;
+    Ok(text.trim_start_matches('\u{feff}').to_string())
 }
 
 fn write(out: &Path, url: &str, content: &str) -> Result<()> {
@@ -183,28 +201,15 @@ fn copy_assets(from: &Path, to: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Reads `file`, replacing each line `{{ #include PATH }}` with that file's text.
-fn expand_includes(file: &Path) -> Result<String> {
-    let mut out = String::new();
-    for line in read(file)?.lines() {
-        let include = line
-            .strip_prefix("{{")
-            .and_then(|rest| rest.trim_start().strip_prefix("#include "))
-            .and_then(|rest| rest.strip_suffix("}}"));
-        match include {
-            Some(path) => out.push_str(read(&file.with_file_name(path.trim()))?.trim_end()),
-            None => out.push_str(line),
-        }
-        out.push('\n');
-    }
-    Ok(out)
-}
-
 fn render(markdown: &str, math: &mut MathCache) -> Rendered {
     let link = |link: &str| {
         let html = md_to_html(link);
         match html.rsplit_once('/').unwrap_or(("", &html)) {
-            (dir, name) if name.starts_with("README.html") => {
+            (dir, name)
+                if name
+                    .get(.."README.html".len())
+                    .is_some_and(|start| start.eq_ignore_ascii_case("README.html")) =>
+            {
                 let slash = if dir.is_empty() { "" } else { "/" };
                 format!("{dir}{slash}index{}", &name["README".len()..])
             }
@@ -306,7 +311,7 @@ fn sidebar(chapters: &[Chapter]) -> String {
 }
 
 // 🧑 "having the site map include edit. Timing"
-fn site_map(chapters: &[Chapter], pages: &[Page]) -> String {
+fn site_map(chapters: &[Chapter], pages: &[Page], robots: &str) -> String {
     let times: HashMap<&str, &str> = pages
         .iter()
         .filter_map(|page| Some((page.url.as_str(), page.edited.as_deref()?)))
@@ -321,7 +326,10 @@ fn site_map(chapters: &[Chapter], pages: &[Page]) -> String {
         ),
         None => escape(&chapter.name),
     };
-    let mut recent: Vec<&Page> = pages.iter().filter(|page| page.edited.is_some()).collect();
+    let mut recent: Vec<&Page> = pages
+        .iter()
+        .filter(|page| page.edited.is_some() && !is_hidden(robots, &page.url))
+        .collect();
     recent.sort_by_key(|page| std::cmp::Reverse(page.edited.as_deref().map(unix_order)));
     let recent: String = recent
         .iter()
@@ -354,17 +362,19 @@ fn unix_order(time: &str) -> i64 {
     ((days * 24 + n(11, 13)) * 60 + n(14, 16) - offset_min) * 60 + n(17, 19)
 }
 
-/// Leaves out what `robots.txt` hides from search engines.
-fn sitemap_xml(pages: &[Page], robots: &str) -> String {
-    let hidden: Vec<&str> = robots
+/// Whether `robots.txt` keeps search engines away from a page, e.g. the diary.
+fn is_hidden(robots: &str, url: &str) -> bool {
+    robots
         .lines()
         .filter_map(|line| line.strip_prefix("Disallow: /"))
-        .map(str::trim)
-        .collect();
+        .any(|prefix| url.starts_with(prefix.trim()))
+}
+
+fn sitemap_xml(pages: &[Page], robots: &str) -> String {
     let mut urls: Vec<String> = pages
         .iter()
         .filter(|page| !Path::new(&page.url).starts_with(EXTERNAL_DIR))
-        .filter(|page| !hidden.iter().any(|prefix| page.url.starts_with(prefix)))
+        .filter(|page| !is_hidden(robots, &page.url))
         .map(|page| {
             let edited = page
                 .edited
@@ -372,7 +382,7 @@ fn sitemap_xml(pages: &[Page], robots: &str) -> String {
                 .map_or(String::new(), |time| format!("<lastmod>{time}</lastmod>"));
             format!(
                 "<url><loc>{SITE}{}</loc>{edited}</url>\n",
-                escape(&page.url)
+                links::encode(&page.url)
             )
         })
         .collect();
@@ -383,32 +393,57 @@ fn sitemap_xml(pages: &[Page], robots: &str) -> String {
     )
 }
 
-/// `[url, title, text]` for every heading's section.
+/// `[url, title, text]` for every heading's section, also when it has no text of its own.
 fn search_index(pages: &[Page]) -> Result<String> {
-    let mut sections: Vec<[String; 3]> = Vec::new();
-    for page in pages {
-        let html = page.body.html();
-        let mut rest = html.as_str();
-        let mut url = page.url.clone();
-        let mut title = page.chapter.name.clone();
-        for heading in &page.body.headings {
-            let tag = format!("<h{} id=\"{}\"", heading.level, heading.id);
-            let Some(at) = rest.find(&tag) else { continue };
-            let text = plain(&rest[..at]);
-            if !text.is_empty() {
-                sections.push([url, title, text]);
-            }
-            url = format!("{}#{}", page.url, heading.id);
-            let name = plain(&heading.html);
-            title = if name == page.chapter.name {
-                name
-            } else {
-                format!("{} » {name}", page.chapter.name)
-            };
-            let end = format!("</h{}>", heading.level);
-            rest = rest[at..].split_once(&end).map_or("", |(_, after)| after);
-        }
-        sections.push([url, title, plain(rest)]);
-    }
+    let sections: Vec<[String; 3]> = pages
+        .iter()
+        .flat_map(|page| search_sections(&page.url, &page.chapter.name, &page.body))
+        .collect();
     Ok(serde_json::to_string(&sections)?)
+}
+
+fn search_sections(page_url: &str, page_name: &str, body: &Rendered) -> Vec<[String; 3]> {
+    let html = body.html();
+    let mut rest = html.as_str();
+    let mut sections = Vec::new();
+    let mut url = page_url.to_string();
+    let mut title = page_name.to_string();
+    for heading in &body.headings {
+        let tag = format!("<h{} id=\"{}\"", heading.level, heading.id);
+        let Some(at) = rest.find(&tag) else { continue };
+        let text = plain(&rest[..at]);
+        // Only the part above the first heading is worthless without text.
+        if !text.is_empty() || url != page_url {
+            sections.push([url, title, text]);
+        }
+        url = format!("{page_url}#{}", heading.id);
+        let name = plain(&heading.html);
+        title = if name == page_name {
+            name
+        } else {
+            format!("{page_name} » {name}")
+        };
+        let end = format!("</h{}>", heading.level);
+        rest = rest[at..].split_once(&end).map_or("", |(_, after)| after);
+    }
+    sections.push([url, title, plain(rest)]);
+    sections
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn headings_without_text_can_be_searched() {
+        let body = render("# A\n\n## B\n\ntext\n\n## C\n", &mut MathCache::default());
+        let got: Vec<String> = search_sections("a.html", "A", &body)
+            .iter()
+            .map(|section| section.join("|"))
+            .collect();
+        assert_eq!(
+            got,
+            ["a.html#a|A|", "a.html#b|A » B|text", "a.html#c|A » C|"]
+        );
+    }
 }

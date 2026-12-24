@@ -7,7 +7,7 @@ publish = false
 
 [dependencies]
 anyhow = "1"
-md_render = { git = "https://github.com/SichangHe/mdbook_ls", rev = "841440c" }
+md_render = { git = "https://github.com/SichangHe/mdbook_ls", rev = "7dfb46b" }
 pulldown-cmark = { version = "0.13.4", default-features = false }
 serde_json = "1"
 
