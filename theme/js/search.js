@@ -8,28 +8,60 @@
     const toggle = document.getElementById("mdbook-search-toggle");
     const MAX_RESULTS = 50;
     const EXCERPT_CHARS = 160;
-    const splitTerms = query => query.toLowerCase().split(/\s+/).filter(Boolean);
+    const TITLE_POINTS = 10;
+    const PART_OF_WORD = 0.4;
+    // Lower case without accents and curly quotes. Keeps the length, so positions fit the original text.
+    const fold = text => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+        .replace(/[\u00c0-\u024f\u0370-\u03ff\u1e00-\u1fff]/g, letter => letter.normalize("NFD")[0]).toLowerCase();
+    const splitTerms = query => [...new Set(fold(query).split(/[\s"-]+/).filter(Boolean))];
     let sections;
     async function load() {
         const response = await fetch(`${path_to_root}search.json`);
         if (!response.ok) throw new Error(`search.json: ${response.status}`);
         return (await response.json()).map(([url, title, body]) =>
-            ({url, title, body, lowerTitle: title.toLowerCase(), lowerBody: body.toLowerCase()}));
+            ({url, title, body, foldedTitle: fold(title), foldedBody: fold(body)}));
     }
-    function score(section, terms) {
-        let total = 0;
-        for (const term of terms) {
-            const inTitle = section.lowerTitle.includes(term);
-            if (!inTitle && !section.lowerBody.includes(term)) return 0;
-            total += inTitle ? 10 : 1;
+    // 1 where `term` is a whole word of `text`, less where it is only part of one, 0 where it is absent.
+    function match(text, term) {
+        const isLetter = char => char !== undefined && /[\p{L}\p{N}]/u.test(char);
+        let at = text.indexOf(term);
+        if (at < 0) return 0;
+        for (; at >= 0; at = text.indexOf(term, at + 1)) {
+            if (!isLetter(text[at - 1]) && !isLetter(text[at + term.length])) return 1;
         }
-        return total;
+        return PART_OF_WORD;
+    }
+    // Sections with any of the terms, best first. Rare terms count more, and so do titles with few other words.
+    function rank(sections, terms) {
+        const found = sections.map(section => ({section, points: 0, nTerms: 0}));
+        for (const term of terms) {
+            const points = sections.map(({foldedTitle, foldedBody}) =>
+                TITLE_POINTS * match(foldedTitle, term) * (1 + term.length / foldedTitle.length) + match(foldedBody, term));
+            const weight = Math.log(1 + sections.length / points.filter(Boolean).length);
+            points.forEach((value, i) => {
+                found[i].points += value * weight;
+                found[i].nTerms += value > 0;
+            });
+        }
+        for (const result of found) result.points *= (result.nTerms / terms.length) ** 2;
+        return found.filter(({points}) => points).sort((a, b) => b.points - a.points).map(({section}) => section);
+    }
+    // Names of the chapters above a page, from the sidebar.
+    function chaptersAbove(href) {
+        const names = [];
+        const own = [...document.querySelectorAll("#mdbook-sidebar li a[href]")].find(link => link.href === href);
+        for (let item = own?.closest("li").parentElement.closest("li"); item; item = item.parentElement.closest("li")) {
+            const label = item.querySelector("a, span span").cloneNode(true);
+            label.querySelector("strong")?.remove();
+            names.unshift(label.textContent.trim());
+        }
+        return names;
     }
     function appendMarked(parent, text, terms) {
-        const lower = text.toLowerCase();
+        const folded = fold(text);
         let at = 0;
         while (at < text.length) {
-            const hits = terms.map(term => [lower.indexOf(term, at), term.length]).filter(([start]) => start >= 0);
+            const hits = terms.map(term => [folded.indexOf(term, at), term.length]).filter(([start]) => start >= 0);
             if (!hits.length) break;
             const [start, length] = hits.sort((a, b) => a[0] - b[0])[0];
             const mark = document.createElement("mark");
@@ -44,25 +76,27 @@
         const link = document.createElement("a");
         const [page, id = ""] = section.url.split("#");
         link.href = `${path_to_root}${page}?highlight=${encodeURIComponent(terms.join(" "))}${id && `#${id}`}`;
+        link.append(chaptersAbove(new URL(path_to_root + page, location).href).map(name => `${name} » `).join(""));
         appendMarked(link, section.title, terms);
         const excerpt = document.createElement("span");
         excerpt.className = "teaser";
-        const first = Math.max(0, Math.min(...terms.map(term => section.lowerBody.indexOf(term)).filter(i => i >= 0), section.body.length) - EXCERPT_CHARS / 4);
+        const first = Math.max(0, Math.min(...terms.map(term => section.foldedBody.indexOf(term)).filter(i => i >= 0), section.body.length) - EXCERPT_CHARS / 4);
         appendMarked(excerpt, section.body.slice(first === section.body.length ? 0 : first, first + EXCERPT_CHARS), terms);
         item.append(link, excerpt);
         return item;
     }
-    // Marks the words of a followed search result; Escape removes the marks.
+    // Marks the words of a followed search result; Escape or a click on one removes the marks.
     function markPage() {
-        const terms = splitTerms(new URLSearchParams(location.search).get("highlight") ?? "");
+        const terms = splitTerms(new URLSearchParams(location.search).get("highlight") ?? "")
+            .filter(term => !/^[a-z]$/.test(term));
         if (!terms.length) return;
         const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT, node =>
             node.parentElement.closest(".katex, script, style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
         for (const node of nodes) {
-            const lower = node.data.toLowerCase();
-            if (!terms.some(term => lower.includes(term))) continue;
+            const folded = fold(node.data);
+            if (!terms.some(term => folded.includes(term))) continue;
             const marked = document.createDocumentFragment();
             appendMarked(marked, node.data, terms);
             node.replaceWith(marked);
@@ -70,6 +104,7 @@
     }
     function unmarkPage() {
         for (const mark of document.querySelectorAll("main mark")) mark.replaceWith(mark.textContent);
+        remember("highlight", "");
     }
     async function search() {
         const query = bar.value;
@@ -79,11 +114,10 @@
         header.textContent = "Loading…";
         try {
             sections ??= load();
-            const found = (await sections).map(section => [score(section, terms), section])
-                .filter(([points]) => points).sort((a, b) => b[0] - a[0] || a[1].title.length - b[1].title.length);
+            const found = rank(await sections, terms);
             if (bar.value !== query) return;
-            header.textContent = `${found.length} results for “${query}”`;
-            list.replaceChildren(...found.slice(0, MAX_RESULTS).map(([, section]) => resultItem(section, terms)));
+            header.textContent = `${found.length} result${found.length === 1 ? "" : "s"} for “${query}”${found.length > MAX_RESULTS ? `, best ${MAX_RESULTS} shown` : ""}`;
+            list.replaceChildren(...found.slice(0, MAX_RESULTS).map(section => resultItem(section, terms)));
         } catch (error) {
             sections = undefined;
             header.textContent = `Search failed: ${error.message}`;
@@ -92,22 +126,26 @@
     function show(visible) {
         wrapper.classList.toggle("hidden", !visible);
         toggle.setAttribute("aria-expanded", String(visible));
-        if (visible) return bar.select();
+        if (visible) {
+            // The box sits at the top of the page.
+            window.scrollTo(0, 0);
+            return bar.select();
+        }
         bar.blur();
-        remember("");
+        remember("search", "");
     }
-    // Keeps the query in the address, so that reload, Back and old `?search=` links bring it back.
-    function remember(query) {
+    // Keeps a value in the address, so that reload, Back and old `?search=` links bring it back.
+    function remember(key, value) {
         const url = new URL(location);
-        if (query) url.searchParams.set("search", query);
-        else url.searchParams.delete("search");
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
         if (url.href !== location.href) history.replaceState(history.state, "", url);
     }
     window.search = {hasFocus: () => document.activeElement === bar};
     toggle.addEventListener("click", () => show(wrapper.classList.contains("hidden")));
     bar.addEventListener("input", () => {
         search();
-        remember(bar.value);
+        remember("search", bar.value);
     });
     document.getElementById("mdbook-searchbar-outer").addEventListener("submit", event => event.preventDefault());
     // While an input method composes, e.g. Pinyin, the keys belong to it.
@@ -131,6 +169,9 @@
             event.preventDefault();
             show(true);
         }
+    });
+    document.querySelector("main").addEventListener("click", event => {
+        if (event.target.closest("mark")) unmarkPage();
     });
     markPage();
     const query = new URLSearchParams(location.search).get("search");
