@@ -1,9 +1,9 @@
 # Steven Hé (Sīchàng)
 
 <div
-    style="display: flex; flex-direction: row; justify-items: space-between;"
+    style="display: flex; flex-flow: row wrap; justify-items: space-between;"
 >
-<div>
+<div style="flex: 1 1 20em; min-width: 0;">
 
 Hello there, Steven here:
 
