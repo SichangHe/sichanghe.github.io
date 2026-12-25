@@ -33,6 +33,8 @@ Agents distort whatever they paraphrase. When you hand work to an agent, send th
 
 Handing work to an agent is a strict move of ownership. The moment you notice yourself doing, or reading up on, what is another agent's responsibility, STOP.
 
+Before you act on a decision that shapes the result, explain it to a fast, cheap agent that first runs `getagentsmd get rubber_duck`.
+
 Always tell an agent the high-level goal behind its task. Have every agent you start first run either `getagentsmd` or `getagentsmd get seldom_communicating`.
 
 Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
