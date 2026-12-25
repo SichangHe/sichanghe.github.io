@@ -13,6 +13,8 @@ provide a usable clear pointer to exactly who said that.
 ALWAYS strongly prefer complete quotes over paraphrasing:
 paraphrasing usually loses info.
 
+Put a blank line after every block quote, or the next line becomes part of it.
+
 - Human-facing writing or source synthesis: `getagentsmd writing.md`
 - 🤖 A chart, diagram, image or table would beat text for the human:
     `getagentsmd show_viz.md`

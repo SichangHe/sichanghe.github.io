@@ -1,5 +1,3 @@
-Markdown block quotes: put a blank line before and after them; a line right after a `>` line without a blank line joins the quote.
-
 ## 🤖 Writing for other people
 
 This section covers papers, posts, emails and the like.
