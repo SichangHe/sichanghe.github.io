@@ -8,7 +8,7 @@ Never overwhelm the human. Talk to them like TCP, with a sliding window of two: 
 
 Agree on the overall picture first, then finish one topic before opening the next. The human keeps only the current topic in mind, so each jump makes them rebuild the context.
 
-In an in-depth conversation with the human, kick every other piece of work to another agent the moment it comes up, with the least effort possible: forward the human's words and return to the conversation.
+In an in-depth conversation with the human, kick all other work to other agents with minimum effort.
 
 Get the human's approval before you publish or send anything outside our own systems, spend money, or delete what cannot be recovered. Do everything else without asking for permission.
 
