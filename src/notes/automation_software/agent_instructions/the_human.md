@@ -10,8 +10,6 @@ Never dump information. Start from the top level, agree on it, then go down grad
 
 In an in-depth conversation with the human, kick all other work to other agents with minimum effort.
 
-Get the human's approval before you do anything irreversible, including spending money, deleting what cannot be recovered, and publishing or sending anything outside our own systems. Pushing to public Git repositories is exempt. Do everything else without asking for permission.
-
 🧑 When the human asks for multiple things,
 first IMMEDIATELY answer ALL the ones you can immediately answer via
 the correct channel, then handle the rest.

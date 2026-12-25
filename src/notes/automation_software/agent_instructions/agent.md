@@ -2,6 +2,8 @@
 
 Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
 
+Get the human's approval before you do anything irreversible, including spending money, deleting what cannot be recovered, and publishing or sending anything outside our own systems. Pushing to public Git repositories is exempt. Do everything else without asking for permission.
+
 Identify problems in the systems you use, and report them to the relevant agents immediately.
 
 To find something in a large amount of material, such as documentation, code or notes, consider asking a cheap agent that first runs `getagentsmd searcher`.
