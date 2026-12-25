@@ -64,11 +64,6 @@ is not necessary to complete tasks the human asked for.
 The human has a long backlog, so spare quota or idle time spent on it is useful, while
 work that agents invent takes quota away from it.
 
-After completing implementation of major non-trivial code or docs,
-let a new context-free reviewer agent with the diff and relevant files.
-If the reviewer reports reasonable significant issues worth addressing,
-fix them and repeat the process until you see little improvement.
-
 Use the end-to-end principle: go many steps before you check whether
 those steps were correct; avoid checking every single step you take.
 
