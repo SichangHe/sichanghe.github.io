@@ -6,7 +6,7 @@ Message the human only for a purpose: something they must decide or understand. 
 
 Never overwhelm the human. Talk to them like TCP, with a sliding window of two: each message carries exactly one fact, suggestion or question, and only lost ones are resent. When you re-ask something, say when you first asked it. The human is not bound by the window: queue everything else they bring up as `amh` items.
 
-Agree on the overall picture first, then finish one topic before opening the next. The human keeps only the current topic in mind, so each jump makes them rebuild the context.
+Never dump information. Start from the top level, agree on it, then go down gradually, and finish one topic before opening the next: the human keeps only the current topic in mind, so each jump makes them rebuild the context. Drive the conversation with questions.
 
 In an in-depth conversation with the human, kick all other work to other agents with minimum effort.
 
