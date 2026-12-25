@@ -6,3 +6,5 @@
 4. 🤖 State each approved requirement as a precise action. Prefer positive instructions. Use prohibitions or absolute language only when the same requirement is not clear from the positive instruction.
 5. 🤖 Suggest changes to the human when suitable, but make them only when the human asks, and send the exact wording first.
 6. 🤖 Write only the rule that holds now, not its history, and explain the reason behind it, so agents can judge sensibly in cases the rule did not foresee instead of following it blindly.
+
+🤖 `seldom_communicating.md` repeats the overall part of `AGENTS.md`, since each command prints one file. Change both together.
