@@ -4,9 +4,10 @@ Know what load your code puts on the machine, third-party code included, and kee
 
 Identify problems in the systems you use, and report them to the relevant agents immediately.
 
-To find something in a large amount of material, such as documentation, code or notes, consider asking a cheap agent that first runs `getagentsmd search`.
+To find something in a large amount of material, such as documentation, code or notes, consider asking a cheap agent that first runs `getagentsmd searcher`.
 
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
+- Searching yourself: `getagentsmd search.md`
 - Using Git: `getagentsmd git.md`
 - Programming or software development: `getagentsmd development.md`
 

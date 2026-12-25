@@ -17,7 +17,6 @@ paraphrasing usually loses info.
 
 Put a blank line after every block quote, or the next line becomes part of it.
 
-- Searching the web for the human: `getagentsmd web_search`
 - Criticizing or shortening a text: `getagentsmd prose_revision.md`
 - 🤖 A chart, diagram, image or table would beat text for the human:
     `getagentsmd show_viz.md`
