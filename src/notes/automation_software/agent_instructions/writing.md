@@ -3,13 +3,6 @@
 This section covers papers, posts, emails and the like.
 Keep reports to the human and messages between agents precise.
 
-- build a narrative; paint a scene the reader can step into
-    - why: an immersive picture leaves a lasting impression
-- state points straightforwardly and definitely; use rhetoric and
-    slight exaggeration to serve the goal, over maximum nuance, but never state false facts
-    - why: humans read a definite claim, form a notion, and
-        discount the exaggeration on their own
-    - still balance the two sides
 - agents differ: they care far more about details and nuance
 
 Minimal Bullet Tree: No capitalization, including for beginning of sentences,
