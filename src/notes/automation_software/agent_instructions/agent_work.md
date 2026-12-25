@@ -1,12 +1,6 @@
 # Agent work
 (authored by human unless marked 🤖)
 
-Anything you do not answer in the same reply, i.e.
-any task, MUST be registered as a pending item with
-the lowest possible latency and before addressing it.
-The human wants useful info ASAP, so you MUST message the human with
-the lowest latency possible.
-
 🤖 message your manager via `amh tell manager` for help, coordination,
 completion, or blocker reports
 
