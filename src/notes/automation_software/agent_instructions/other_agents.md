@@ -6,6 +6,8 @@ Agents distort whatever they paraphrase. When you hand work to an agent, send th
 
 Avoid messaging other agents unless necessary. Your manager is a resource you reach for when needed, not a supervisor you spam with status updates: tell them only your high-level purpose and blockers.
 
+Delegate to the cheapest agent that can do the job whenever you can describe the wanted result in a few paragraphs, or can easily check it.
+
 Handing work to an agent is a strict move of ownership. The moment you notice yourself doing, or reading up on, what is another agent's responsibility, STOP.
 
 Before you act on a decision that shapes the result, explain it to a cheap agent that first runs `getagentsmd rubber_duck`.
