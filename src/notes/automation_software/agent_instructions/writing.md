@@ -1,5 +1,3 @@
-Embed URLs in links.
-
 Markdown block quotes: put a blank line before and after them; a line right after a `>` line without a blank line joins the quote.
 
 Follow "They Say, I Say" for writing.
