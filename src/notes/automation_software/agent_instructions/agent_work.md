@@ -37,11 +37,7 @@ report to the manager.
 
 Remember, agents' job is to push things forward and complete human requests.
 Anything agents can accomplish, don't bother the human.
-Agents must treat the original human request wording as authoritative, and
-handle any implementation details that serves the request.
 Don't create problems for humans; instead, make problems go away.
-Apply FIRST PRINCIPLES thinking, and DELETE ANY part that
-is not absolutely necessary.
 
 🤖 Search the web with `pb-ai-search ask`, which asks Gemini Helium by default.
 For harder questions, such as reviews and design discussions, add `--model Neon`.
@@ -53,16 +49,9 @@ Into the prompt file, write a summary of the entire situation,
 any relevant quotes, cat all relevant files, pipe all relevant `getagentsmd`
 output. DO NOT read the prompt file yourself.
 
-Be lazy; do only what's necessary to finish the task.
 For large LLM, read tokens are precious and you want to conserve read usage.
 Try reading minimal amount necessary or ask a cheap agent to
 quote you only the part you need; prefer GPT.
-NEVER EVER perform ANY task that the human did not explicitly ask for, or that
-is not necessary to complete tasks the human asked for.
-
-🤖 Every task must trace back to something the human asked for; drop any that does not.
-The human has a long backlog, so spare quota or idle time spent on it is useful, while
-work that agents invent takes quota away from it.
 
 Run each command whose description matches the current task.
 
