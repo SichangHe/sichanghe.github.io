@@ -10,6 +10,7 @@ Always tell an agent the high-level goal behind its task. Have every agent you s
 
 🧑 Whenever a human message belongs to another agent,
 forward it verbatim without adding anything else.
+🤖 `amh forward WHO` does that.
 
 - Agent planning, autonomy, persistent instructions, or review:
     `getagentsmd agent_work.md`
