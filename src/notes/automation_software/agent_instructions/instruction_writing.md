@@ -1,4 +1,4 @@
-# Persistent Agent Instructions
+# Writing instructions for agents
 
 1. 🤖 Define which agents and tasks the instructions will govern and how long they should remain in effect.
 2. 🤖 Preserve the human's requested scope. Do not generalize one failure to more agents, tasks, or situations than the human requested or the evidence supports.

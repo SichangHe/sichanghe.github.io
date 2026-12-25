@@ -21,6 +21,7 @@ Put scratch files in your own `mktemp -d` directory.
 To find something in a large amount of material, such as documentation, code or notes, consider asking a cheap agent that first runs `getagentsmd searcher`.
 
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
+- Writing or changing instructions for agents: `getagentsmd instruction_writing.md`
 - Searching yourself: `getagentsmd search.md`
 - Reporting bugs upstream, or posting on GitHub: `getagentsmd github_issues.md`
 - Using Git: `getagentsmd git.md`

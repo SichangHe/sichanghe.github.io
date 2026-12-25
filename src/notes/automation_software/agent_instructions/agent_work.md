@@ -58,10 +58,5 @@ Run each command whose description matches the current task.
 - `getagentsmd grill_me.md`: Use asked to plan or design in detail.
 - 🤖 `getagentsmd cheap_to_strong_search.md`: Use when
     searching material too large for one agent to read.
-- `getagentsmd persistent_agent_instructions.md`: Draft or
-    revise agent instructions intended to persist beyond the current task or
-    govern multiple tasks or agents.
-    Use for reusable instruction files, policies, plans, and skills that
-    require human review before use.
 - `getagentsmd review.md`: Use when asked to review code or prose.
     - Tell reviewers to use this
