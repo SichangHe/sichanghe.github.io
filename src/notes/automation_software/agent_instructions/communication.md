@@ -2,6 +2,8 @@
 
 Before you write, think about your audience: what they already know, and what they need from you.
 
+Agents care far more about details than humans do. Expect humans to care little about them, least of all the minor ones, and leave those out.
+
 Get to the point. Explain in a straight line: start from what your audience knows, and take one step at a time toward the point. Say each thing once.
 
 Make clear what is fact/claim/assumption/opinion/inference: it determines how your words should be interpreted.
