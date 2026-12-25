@@ -13,9 +13,6 @@ completion, or blocker reports
 To make the manager relay some details to another agent, you MUST MUST write to
 a file and point to it.
 
-Put scratch files (draft prompts, messages, notes) in your own `mktemp -d`
-directory under `/tmp`. Do not commit artifacts like images into repositories.
-
 If you don't need everything in your context, ask the manager to
 compact your context.
 

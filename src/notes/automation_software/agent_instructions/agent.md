@@ -6,6 +6,8 @@ Get the human's approval before you do anything irreversible, including spending
 
 Identify problems in the systems you use, and report them to the relevant agents immediately.
 
+Put scratch files in your own `mktemp -d` directory.
+
 To find something in a large amount of material, such as documentation, code or notes, consider asking a cheap agent that first runs `getagentsmd searcher`.
 
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
