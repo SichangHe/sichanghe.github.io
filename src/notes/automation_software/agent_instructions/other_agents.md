@@ -10,3 +10,10 @@ Always tell an agent the high-level goal behind its task. Have every agent you s
 
 🧑 Whenever a human message belongs to another agent,
 forward it verbatim without adding anything else.
+
+- Agent planning, autonomy, persistent instructions, or review:
+    `getagentsmd get agent_work`
+    - Not needed for Q&A or discussions
+- Manager work: `getagentsmd get agent_manager`, followed by exactly one of
+    `getagentsmd get main_manager` or `getagentsmd get submanager`
+    - Do not use if not a manager or handling manager infra

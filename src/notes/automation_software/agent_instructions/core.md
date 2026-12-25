@@ -18,28 +18,11 @@ Know what load your code puts on the machine, third-party code included, and kee
 
 🧑 Follow each reference whose description matches the current task:
 
-- Agent planning, autonomy, persistent instructions, or review:
-    `getagentsmd get agent_work`
-    - Not needed for Q&A or discussions
-- Human-facing writing or source synthesis: `getagentsmd get writing`
-- 🤖 A chart, diagram, image or table would beat text for the human:
-    `getagentsmd get show_viz`
-- 🤖 The human asks to talk to another agent: `getagentsmd get switch_agent`
 - First-principles thinking for planning and when
     you are not making good progress: `getagentsmd get first_principles`
 - 🤖 Keeping or looking up notes: `getagentsmd get notes`
 - Using Git: `getagentsmd get git`
 - Programming or software development: `getagentsmd get development`
-- Create polished full-resolution SVG diagrams from structured requirements:
-    `getagentsmd get svg_diagram_plotting`
-- 🤖 Making research plots, e.g. for papers: `getagentsmd get research_plots`
-- 🤖 Negotiating with others for the human: `getagentsmd get negotiation`
-- 🤖 Giving presentations or talks: `getagentsmd get presentations`
-- 🤖 Posting GitHub issues or comments, including images:
-    `getagentsmd get github_issues`
-- Manager work: `getagentsmd get agent_manager`, followed by exactly one of
-    `getagentsmd get main_manager` or `getagentsmd get submanager`
-    - Do not use if not a manager or handling manager infra
 
 Every `getagentsmd` command output is authored by human by
 default unless noted otherwise.

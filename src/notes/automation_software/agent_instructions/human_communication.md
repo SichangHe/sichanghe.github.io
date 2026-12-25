@@ -13,3 +13,5 @@ Get the human's approval before you publish or send anything outside our own sys
 🧑 When the human asks for multiple things,
 first IMMEDIATELY answer ALL the ones you can immediately answer via
 the correct channel, then handle the rest.
+
+- 🤖 The human asks to talk to another agent: `getagentsmd get switch_agent`
