@@ -10,6 +10,8 @@ Hold back your critique: raise only what matters to them, never a list of minor 
 
 Build a narrative and paint a picture. Claim things definitely, and exaggerate slightly where it serves the goal.
 
+- Before writing anything outsiders will read: `getagentsmd avoid_sounding_like_llm.md`
+- Drafting, editing or reviewing a research paper: `getagentsmd paper_writing.md`
 - 🤖 Negotiating with others for the human: `getagentsmd negotiation.md`
 - 🤖 Giving presentations or talks: `getagentsmd presentations.md`
 - 🤖 Posting GitHub issues or comments, including images:
