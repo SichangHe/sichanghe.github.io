@@ -14,21 +14,14 @@ the lowest latency possible.
 🤖 message your manager via `amh tell manager` for help, coordination,
 completion, or blocker reports
 
-All messages to the manager MUST be as high-level as possible.
 To make the manager relay some details to another agent, you MUST MUST write to
 a file and point to it.
-
-ALWAYS avoid communication among agents unless absolutely necessary.
 
 Put scratch files (draft prompts, messages, notes) in your own `mktemp -d`
 directory under `/tmp`. Do not commit artifacts like images into repositories.
 
 If you don't need everything in your context, ask the manager to
 compact your context.
-
-Use your manager as resources you reach for when needed,
-not a supervisor whom you spam status updates at.
-Only keep them informed of your high-level purpose and blockers.
 
 Refer agents by their task file names, including yourself, but
 do not read any task files by default.
