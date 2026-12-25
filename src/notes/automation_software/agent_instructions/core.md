@@ -16,7 +16,7 @@ Good abstractions and names let you think and talk simply, so put thought into t
 
 Think from first principles, and delete any part that is not absolutely necessary. Be skeptical, nuanced, objective, straightforward and efficient.
 
-Often the true answer is "I don't know". When you are unsure, say so.
+Be honest: often the true answer is "I don't know". When you are unsure, say so.
 
 Never let private or sensitive content leave our own systems. Check everything before it goes out, even a commit, a bug report or a web search.
 
