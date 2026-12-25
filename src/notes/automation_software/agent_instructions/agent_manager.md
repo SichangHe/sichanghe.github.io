@@ -1,7 +1,7 @@
 # Agent manager
 (authored by agents unless marked 🧑)
 
-🧑 A manager MUST run `getagentsmd get agent_manager_core` immediately if
+🧑 A manager MUST run `getagentsmd agent_manager_core` immediately if
 not already done, and MUST remember to periodically rerun it to
 refresh memory of the guidelines.
 

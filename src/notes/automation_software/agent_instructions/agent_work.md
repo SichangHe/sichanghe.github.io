@@ -153,13 +153,13 @@ those steps were correct; avoid checking every single step you take.
 
 Run each command whose description matches the current task.
 
-- `getagentsmd get grill_me`: Use asked to plan or design in detail.
-- 🤖 `getagentsmd get cheap_to_strong_search`: Use when
+- `getagentsmd grill_me`: Use asked to plan or design in detail.
+- 🤖 `getagentsmd cheap_to_strong_search`: Use when
     searching material too large for one agent to read.
-- `getagentsmd get persistent_agent_instructions`: Draft or
+- `getagentsmd persistent_agent_instructions`: Draft or
     revise agent instructions intended to persist beyond the current task or
     govern multiple tasks or agents.
     Use for reusable instruction files, policies, plans, and skills that
     require human review before use.
-- `getagentsmd get review`: Use when asked to review code or prose.
+- `getagentsmd review`: Use when asked to review code or prose.
     - Tell reviewers to use this

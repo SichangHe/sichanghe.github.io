@@ -4,16 +4,16 @@ Agents distort whatever they paraphrase. When you hand work to an agent, send th
 
 Handing work to an agent is a strict move of ownership. The moment you notice yourself doing, or reading up on, what is another agent's responsibility, STOP.
 
-Before you act on a decision that shapes the result, explain it to a cheap agent that first runs `getagentsmd get rubber_duck`.
+Before you act on a decision that shapes the result, explain it to a cheap agent that first runs `getagentsmd rubber_duck`.
 
-Always tell an agent the high-level goal behind its task. Have every agent you start first run the `getagentsmd` command made for its job. If there is none, `getagentsmd`, or `getagentsmd get seldom_communicating`.
+Always tell an agent the high-level goal behind its task. Have every agent you start first run the `getagentsmd` command made for its job. If there is none, `getagentsmd`, or `getagentsmd seldom_communicating`.
 
 🧑 Whenever a human message belongs to another agent,
 forward it verbatim without adding anything else.
 
 - Agent planning, autonomy, persistent instructions, or review:
-    `getagentsmd get agent_work`
+    `getagentsmd agent_work`
     - Not needed for Q&A or discussions
-- Manager work: `getagentsmd get agent_manager`, followed by exactly one of
-    `getagentsmd get main_manager` or `getagentsmd get submanager`
+- Manager work: `getagentsmd agent_manager`, followed by exactly one of
+    `getagentsmd main_manager` or `getagentsmd submanager`
     - Do not use if not a manager or handling manager infra

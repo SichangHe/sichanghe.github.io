@@ -11,7 +11,7 @@ Preserve project casing and spelling in examples.
 Put the output where the repo already keeps architecture or glossary notes;
 otherwise create `docs/ubiquitous-language.md`.
 
-Use Minimal Bullet Tree (`getagentsmd get writing`).
+Use Minimal Bullet Tree (`getagentsmd writing`).
 
 - `term`: meaning
     - use for...

@@ -19,10 +19,10 @@ Know what load your code puts on the machine, third-party code included, and kee
 🧑 Follow each reference whose description matches the current task:
 
 - First-principles thinking for planning and when
-    you are not making good progress: `getagentsmd get first_principles`
-- 🤖 Keeping or looking up notes: `getagentsmd get notes`
-- Using Git: `getagentsmd get git`
-- Programming or software development: `getagentsmd get development`
+    you are not making good progress: `getagentsmd first_principles`
+- 🤖 Keeping or looking up notes: `getagentsmd notes`
+- Using Git: `getagentsmd git`
+- Programming or software development: `getagentsmd development`
 
 Every `getagentsmd` command output is authored by human by
 default unless noted otherwise.

@@ -1,7 +1,7 @@
-$ getagentsmd get core
+$ getagentsmd core
 
-$ getagentsmd get communication
+$ getagentsmd communication
 
-$ getagentsmd get other_agents
+$ getagentsmd other_agents
 
-$ getagentsmd get human_communication
+$ getagentsmd human_communication

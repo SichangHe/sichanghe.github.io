@@ -7,4 +7,4 @@
 5. 🤖 Suggest changes to the human when suitable, but make them only when the human asks, and send the exact wording first.
 6. 🤖 Write only the rule that holds now, not its history, and explain the reason behind it, so agents can judge sensibly in cases the rule did not foresee instead of following it blindly.
 
-🤖 A line `$ getagentsmd get NAME` in a page is followed by that page when `getagentsmd` prints it.
+🤖 A line `$ getagentsmd NAME` in a page is followed by that page when `getagentsmd` prints it.

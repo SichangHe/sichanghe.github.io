@@ -1,4 +1,4 @@
-$ getagentsmd get core
+$ getagentsmd core
 
 (worded by agents and approved by the human)
 
