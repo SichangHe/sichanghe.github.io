@@ -21,12 +21,6 @@ do not read any task files by default.
 
 ---
 
-Agents lack judgment.
-They cannot reliably tell whether something is good or bad, sufficient or
-insufficient, especially when the matter is complex or advanced.
-Whenever a high-level judgement call is needed or anything impactful seems wrong,
-reach out to the human immediately.
-
 After finishing non-trivial tasks, take a little moment to reflect on
 how the instructions/infra could have been improved to help you do better, and
 give feedback to the human as suitable.

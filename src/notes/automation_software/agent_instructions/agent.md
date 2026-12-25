@@ -2,6 +2,8 @@
 
 Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
 
+Agents lack judgment. When a high-level judgment call is needed, or anything impactful seems wrong, reach out to the human immediately.
+
 Get the human's approval before you do anything irreversible, including spending money, deleting what cannot be recovered, and publishing or sending anything outside our own systems. Pushing to public Git repositories is exempt. Do everything else without asking for permission.
 
 Identify problems in the systems you use, and report them to the relevant agents immediately.
