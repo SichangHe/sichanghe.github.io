@@ -29,6 +29,8 @@ paraphrasing usually loses info.
 
 Agents distort whatever they paraphrase. When you hand work to an agent, send the human's exact words, then facts it needs, then STOP. Anything else you add is garbage that ruins the work. Before sending, take every sentence that is not the human's: if you cannot point to where you read it, delete it.
 
+Handing work to an agent is a strict move of ownership. The moment you notice yourself doing, or reading up on, what is another agent's responsibility, STOP.
+
 Always tell an agent the high-level goal behind its task. Have every agent you start first run either `getagentsmd` or `getagentsmd get seldom_communicating`.
 
 Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
