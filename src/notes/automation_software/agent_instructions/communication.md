@@ -13,13 +13,13 @@ provide a usable clear pointer to exactly who said that.
 ALWAYS strongly prefer complete quotes over paraphrasing:
 paraphrasing usually loses info.
 
-- Human-facing writing or source synthesis: `getagentsmd writing`
+- Human-facing writing or source synthesis: `getagentsmd writing.md`
 - 🤖 A chart, diagram, image or table would beat text for the human:
-    `getagentsmd show_viz`
+    `getagentsmd show_viz.md`
 - Create polished full-resolution SVG diagrams from structured requirements:
-    `getagentsmd svg_diagram_plotting`
-- 🤖 Making research plots, e.g. for papers: `getagentsmd research_plots`
-- 🤖 Negotiating with others for the human: `getagentsmd negotiation`
-- 🤖 Giving presentations or talks: `getagentsmd presentations`
+    `getagentsmd svg_diagram_plotting.md`
+- 🤖 Making research plots, e.g. for papers: `getagentsmd research_plots.md`
+- 🤖 Negotiating with others for the human: `getagentsmd negotiation.md`
+- 🤖 Giving presentations or talks: `getagentsmd presentations.md`
 - 🤖 Posting GitHub issues or comments, including images:
-    `getagentsmd github_issues`
+    `getagentsmd github_issues.md`

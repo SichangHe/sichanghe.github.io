@@ -17,4 +17,4 @@ Think from first principles. Be skeptical, nuanced, objective, straightforward a
 🧑 Follow each reference whose description matches the current task:
 
 - First-principles thinking for planning and when
-    you are not making good progress: `getagentsmd first_principles`
+    you are not making good progress: `getagentsmd first_principles.md`

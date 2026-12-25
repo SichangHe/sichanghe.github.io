@@ -2,9 +2,9 @@
 
 Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
 
-- 🤖 Keeping or looking up notes: `getagentsmd notes`
-- Using Git: `getagentsmd git`
-- Programming or software development: `getagentsmd development`
+- 🤖 Keeping or looking up notes: `getagentsmd notes.md`
+- Using Git: `getagentsmd git.md`
+- Programming or software development: `getagentsmd development.md`
 
 🧑 Every `getagentsmd` command output is authored by human by
 default unless noted otherwise.

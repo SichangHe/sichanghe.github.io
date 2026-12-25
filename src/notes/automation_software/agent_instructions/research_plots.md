@@ -31,4 +31,4 @@ tooling
 - start from the human's matplotlib config: https://github.com/SichangHe/perceptual_grayscale_scientific_plotting_colors
     - `Plot.create().save(name)`; PDF + PNG; grayscale-safe `PALETTE_6`
     - its 16x9 default is wider than paper plots; resize
-- show finished plots to the human per `getagentsmd show_viz`
+- show finished plots to the human per `getagentsmd show_viz.md`

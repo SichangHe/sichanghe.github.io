@@ -1,3 +1,0 @@
-$ getagentsmd core
-
-$ getagentsmd agent

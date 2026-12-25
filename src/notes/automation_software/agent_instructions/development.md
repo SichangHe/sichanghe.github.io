@@ -70,7 +70,7 @@ Explain what code does, why, control flow, assumptions, non-obvious info.
 Separate doc from code; keep them in separate small Markdown files (try to
 be <200 lines).
 Never include line numbers or numbering bc they change;
-use searchable tags/phrases; use Minimal Bullet Tree (`getagentsmd writing`). Construct hierarchy of
+use searchable tags/phrases; use Minimal Bullet Tree (`getagentsmd writing.md`). Construct hierarchy of
 index docs s.t.
 one could walk a minimal tree of docs to find any info about the codebase.
 Move shared sections to higher level.
@@ -142,22 +142,22 @@ never do things a certain way just for e.g. the sake of nice code.
 
 Python only for one-off throwaway scripts.
 Anything long-running or a persistent service: Rust by default,
-following `getagentsmd software_system_design_values`.
+following `getagentsmd software_system_design_values.md`.
 
 Run each command whose description matches the current task.
 
-- `getagentsmd assume_ls`: Use when documenting shared assumptions in
+- `getagentsmd assume_ls.md`: Use when documenting shared assumptions in
     ASSUM.md, referencing assumptions from code comments, or
     running assumls/assume-ls checks.
-- `getagentsmd python_coding`: Use when writing, reviewing, or
+- `getagentsmd python_coding.md`: Use when writing, reviewing, or
     editing Python code.
-- `getagentsmd rust_coding`: Use when writing, reviewing, or
+- `getagentsmd rust_coding.md`: Use when writing, reviewing, or
     editing Rust code.
-- `getagentsmd software_system_design_values`: Principal values for
+- `getagentsmd software_system_design_values.md`: Principal values for
     systems design and reviewing systems, overkill for ad hoc scripts.
-- `getagentsmd sql_coding`: Use when writing, reviewing, or editing SQL.
-- `getagentsmd tmux_repl`: Use when
+- `getagentsmd sql_coding.md`: Use when writing, reviewing, or editing SQL.
+- `getagentsmd tmux_repl.md`: Use when
     a task needs persistent interaction with e.g.
     a long-running REPL, shell, or interactive process.
-- `getagentsmd ubiquitous_language`: Use when
+- `getagentsmd ubiquitous_language.md`: Use when
     collecting common domain terms, terminologies, names.

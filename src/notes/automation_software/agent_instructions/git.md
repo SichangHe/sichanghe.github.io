@@ -19,7 +19,7 @@ If you have a name/ task file, add to commit signature.
 
 Run each command whose description matches the current task.
 
-- `getagentsmd fragile_git_ops`: Use for safe Git interactive rebase,
+- `getagentsmd fragile_git_ops.md`: Use for safe Git interactive rebase,
     conflict resolution, commit-message editing, history rewrite, and
     other Git operations that may open an editor or
     require preserving both sides of a change.

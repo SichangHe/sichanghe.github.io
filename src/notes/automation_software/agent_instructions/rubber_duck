@@ -1,0 +1,7 @@
+$ getagentsmd core.md
+
+$ getagentsmd agent.md
+
+$ getagentsmd communication.md
+
+$ getagentsmd rubber_duck.md

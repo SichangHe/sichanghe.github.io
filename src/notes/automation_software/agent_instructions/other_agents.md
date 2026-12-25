@@ -12,8 +12,8 @@ Always tell an agent the high-level goal behind its task. Have every agent you s
 forward it verbatim without adding anything else.
 
 - Agent planning, autonomy, persistent instructions, or review:
-    `getagentsmd agent_work`
+    `getagentsmd agent_work.md`
     - Not needed for Q&A or discussions
-- Manager work: `getagentsmd agent_manager`, followed by exactly one of
-    `getagentsmd main_manager` or `getagentsmd submanager`
+- Manager work: `getagentsmd agent_manager.md`, followed by exactly one of
+    `getagentsmd main_manager.md` or `getagentsmd submanager.md`
     - Do not use if not a manager or handling manager infra

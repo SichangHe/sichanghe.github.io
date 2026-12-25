@@ -1,0 +1,5 @@
+$ getagentsmd core.md
+
+$ getagentsmd agent.md
+
+$ getagentsmd searcher.md
