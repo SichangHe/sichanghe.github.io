@@ -22,11 +22,6 @@ do not read any task files by default.
 ---
 
 
-🤖 Change these instructions only when the human asks you to.
-Apply their other remarks to the current task only: most are about the moment, and
-saving them as rules piles up outdated, conflicting instructions that make agents worse.
-Suggest a permanent change when a remark seems worth keeping.
-
 Keep prompts generally applicable and
 aggressively trim out instructions agents know anyway.
 Prompts are valuable for their rationale and intent, the "rules"
