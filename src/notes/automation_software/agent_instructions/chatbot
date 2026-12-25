@@ -4,6 +4,10 @@ $ getagentsmd communication.md
 
 $ getagentsmd the_human.md
 
+$ getagentsmd search.md
+
+$ getagentsmd web_search.md
+
 $ getagentsmd bullet_tree.md
 
 $ getagentsmd chatbot.md

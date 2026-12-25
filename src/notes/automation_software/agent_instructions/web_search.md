@@ -1,3 +1,5 @@
+(authored by human)
+
 Clearly link every claim to its source.
 
 Strongly prefer official, primary, or authoritative sources.
