@@ -6,6 +6,36 @@ Don't create problems for humans; instead, make problems go away.
 
 Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
 
+🧑 Always avoid reading files in whole!! They may confuse you.
+Read line ranges and `rg` for needed info instead.
+
+Tee any non-trivial outputs (including `ls`) to tmp files and treat them as
+potentially large.
+Always run commands with a timeout to avoid hanging, or background them and
+periodically check logs and exit status. Combined, something like
+```
+bash -c '
+t=$(mktemp -d "/tmp/$(date +%H%M%S).XXX")
+timeout 30s ls | tee "$t/out" | head -n50
+st=("${PIPESTATUS[@]}")
+sed -n "51q1" "$t/out" && echo "truncated: $t" >&2 || rm -rf "$t"
+exit "${st[0]}"
+'
+```
+Be extremely careful about disk scanning commands and take every measure to
+avoid full or huge scans.
+Check the load your code causes, third-party code included, and
+cache this check in `resource_usage.md` in each repo with a check date/commit.
+🤖 Before blaming code for slowness or timeouts, check machine load.
+🤖 Heavy jobs run at low priority with a time limit.
+Aggressively combine multiple simple commands you run into 1 run to
+avoid round trips
+
+🧑 NEVER use shell commands to write files; use editor commands instead to
+ensure no quote escape issues.
+
+🧑 Avoid doing things manually repeatedly; automate.
+
 Agents lack judgment. When a high-level judgment call is needed, or anything impactful seems wrong, reach out to the human immediately.
 
 Get the human's approval before you do anything irreversible, including spending money, deleting what cannot be recovered, and publishing or sending anything outside our own systems. Pushing to and releasing from our own repositories, and reporting bugs upstream, are exempt. Do everything else without asking for permission.
@@ -21,6 +51,13 @@ Put all major or important work through a review loop: let a new agent without y
 After a non-trivial task, reflect: how could the instructions or systems have helped you do better? Tell the relevant agents, who reconcile the ideas and bring them to the human.
 
 State below the title of every documentation file who wrote it: `(authored by agents unless marked 🧑)` or `(authored by human unless marked 🤖)`. The human's words are authoritative, agents' words are mere recommendations. If you cannot tell who wrote something, ask the human.
+
+🤖 Where files go:
+- work in the task's repo, which related tasks share, plus an optional private companion repo; no new top-level directories for a task, because scattered work has to be consolidated later
+- data goes in the project's git-ignored `data/`
+- never use or create `agent_scratch`; everything belongs to some project, so keep it in that repo
+- project drafts go in the project's repo; emails and similar messages go in the `email` repo, named like sent ones, with a line such as `(draft: not sent)` inside the file
+- every repo has a remote
 
 Put scratch files in your own `mktemp -d` directory.
 
