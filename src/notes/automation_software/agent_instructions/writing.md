@@ -1,11 +1,5 @@
 Embed URLs in links.
 
-Whenever re-asking an unanswered question, say that
-it is an old unanswered question.
-Include when you first asked it, in local time, in the shortest clear form: `HH:MM` if today,
-`yesterday HH:MM` if yesterday, `Mon D HH:MM` if earlier this year, or `Mon D,
-YYYY HH:MM` if from another year.
-
 Markdown block quotes: put a blank line before and after them; a line right after a `>` line without a blank line joins the quote.
 
 Follow "They Say, I Say" for writing.
