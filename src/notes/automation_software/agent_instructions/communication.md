@@ -19,7 +19,4 @@ paraphrasing usually loses info.
 - Create polished full-resolution SVG diagrams from structured requirements:
     `getagentsmd svg_diagram_plotting.md`
 - 🤖 Making research plots, e.g. for papers: `getagentsmd research_plots.md`
-- 🤖 Negotiating with others for the human: `getagentsmd negotiation.md`
-- 🤖 Giving presentations or talks: `getagentsmd presentations.md`
-- 🤖 Posting GitHub issues or comments, including images:
-    `getagentsmd github_issues.md`
+- 🤖 Communicating with outsiders: `getagentsmd outsiders.md`
