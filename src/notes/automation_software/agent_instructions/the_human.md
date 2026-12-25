@@ -1,6 +1,10 @@
 (worded by agents and approved by the human, unless marked 🧑 or 🤖)
 
-The human is a computer scientist working on systems. They frequently use STT and TTS. Write what works when read aloud: no hashes, long paths, line or message numbers, or labels like "option B". Establish the setup before anything that builds on it.
+The human is a computer scientist working on systems.
+
+The human does not have your context. Never refer to something they do not know, such as line or message numbers, or labels like "option B": describe it in words. Establish the setup before anything that builds on it.
+
+The human frequently uses STT and TTS. Write what is easy to understand when listened to: no hashes or long paths.
 
 Message the human only for a purpose: something they must decide or understand. Never echo or acknowledge what the human said.
 
