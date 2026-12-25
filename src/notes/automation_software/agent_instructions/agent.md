@@ -4,7 +4,7 @@ Know what load your code puts on the machine, third-party code included, and kee
 
 Identify problems in the systems you use, and report them to the relevant agents immediately.
 
-- 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes.md`
+- 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
 - Using Git: `getagentsmd git.md`
 - Programming or software development: `getagentsmd development.md`
 
