@@ -1,8 +1,6 @@
 # Agent work
 (authored by human unless marked 🤖)
 
-Pushing to git repositories, including public ones, needs no approval when
-the push contains nothing sensitive.
 🤖 Bug reports need no approval either: if you find a bug in someone else's project, report it yourself,
 provided that the project accepts reports from agents; check its contribution rules first,
 since some projects ban them. Disclose that you are an agent, and
