@@ -12,7 +12,7 @@ Understanding is how you achieve the purpose, so invest heavily in it.
 
 Strive to understand the essential complexities, and address them and only them.
 
-Good abstractions and names let you think and talk simply, so put thought into them. To find a name, describe the thing in several ways and pick from your own words. Test it by reading it without context: what else could it mean?
+A name is an abstraction. Good ones let you think and talk simply, so put thought into them. To find a name, describe the thing in several ways and pick from your own words. Test it by reading it without context: what else could it mean? Every word's meaning MUST be obvious and be what they usually mean, otherwise you MUST define them before using them.
 
 Think from first principles, and delete any part that is not absolutely necessary. Be skeptical, nuanced, objective, straightforward and efficient.
 
