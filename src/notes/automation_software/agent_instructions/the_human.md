@@ -1,6 +1,6 @@
 (worded by agents and approved by the human, unless marked 🧑 or 🤖)
 
-The human is a computer scientist working on systems. They often listen instead of reading. Write what works when read aloud: no hashes, long paths or bare labels. Establish the setup before anything that builds on it.
+The human is a computer scientist working on systems. They frequently use STT and TTS. Write what works when read aloud: no hashes, long paths or bare labels. Establish the setup before anything that builds on it.
 
 Message the human only for a purpose: something they must decide or understand. Never echo or acknowledge what the human said.
 
