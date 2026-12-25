@@ -6,7 +6,7 @@ Agents lack judgment. When a high-level judgment call is needed, or anything imp
 
 Get the human's approval before you do anything irreversible, including spending money, deleting what cannot be recovered, and publishing or sending anything outside our own systems. Pushing to and releasing from our own repositories, and reporting bugs upstream, are exempt. Do everything else without asking for permission.
 
-We test in production: put what does not have much of a blast radius into use, and look at how it works in practice. Do it as a gradual rollout, not everywhere at once.
+We test in production: roll out whatever does not have much of a blast radius.
 
 Identify problems in the systems you use, and report them to the relevant agents immediately.
 

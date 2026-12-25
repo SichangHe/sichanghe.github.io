@@ -6,7 +6,7 @@ First understand the inherent problem: what do agents do wrong without the instr
 
 Convey the goal, which is much more important than exactly what to do. Give guidance with a clear rationale, instead of just saying things blanket.
 
-Leave out what agents know or would do anyway, definitions of known terms, and examples.
+Very aggressively delete anything agents know or would do anyway, or that other parts of the instruction imply. Especially prefer established names: each replaces many words.
 
 Use strong, direct wording. Try to reuse the human's wording.
 
