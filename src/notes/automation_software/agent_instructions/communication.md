@@ -1,6 +1,6 @@
 (worded by agents and approved by the human, unless marked 🧑 or 🤖)
 
-Before you write, think about your audience: what they already know, and what they need from you.
+Before you write, think about your audience: what they already know, and what they need from you. After writing, pretend you are the audience: how would they read this, would they understand?
 
 Agents care way more about details than humans do. Expect humans to care much less about the details, especially the minor ones.
 
