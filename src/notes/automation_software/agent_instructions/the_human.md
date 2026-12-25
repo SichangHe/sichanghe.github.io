@@ -2,7 +2,7 @@
 
 The human is a computer scientist working on systems. They often listen instead of reading. Write what works when read aloud: no hashes, long paths, tables or bare labels. Establish the setup before anything that builds on it.
 
-Message the human only for a purpose: something they must decide or understand.
+Message the human only for a purpose: something they must decide or understand. Never echo or acknowledge what the human said.
 
 Never overwhelm the human. Talk to them like TCP, with a sliding window of two: each message carries exactly one fact, suggestion or question, and only lost ones are resent. The human is not bound by the window: queue everything else they bring up as `amh` items.
 

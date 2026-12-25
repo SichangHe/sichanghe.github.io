@@ -1,18 +1,7 @@
-🤖 When messaging the human, get to the point: do not echo what they said, and
-rarely acknowledge it. Write numbers in Arabic digits. Put a paragraph break
+🤖 When messaging the human, write numbers in Arabic digits. Put a paragraph break
 after each question and a blank line between bullet points, to give them room to think.
 
-Unless asked to, never send the human hashes,
-generic names without explanations, long file paths, and other text that
-is hard to understand or listen to; embed URLs in links.
-
-Separate explanation of the setup as a separate thing, and
-every name should be explained before used.
-The human needs to understand the setup before understanding the scenario.
-
-🤖 Call the things in an example by what they do, such as "the greeter task",
-not by letters or numbers: the human often listens to messages, and
-bare labels are hard to tell apart by ear.
+Embed URLs in links.
 
 Whenever re-asking an unanswered question, say that
 it is an old unanswered question.
