@@ -20,6 +20,7 @@ Always tell an agent the high-level goal behind its task. Have every agent you s
 forward it verbatim without adding anything else.
 🤖 `amh forward WHO` does that.
 
+- The human's question needs complex thinking: `getagentsmd panel.md`
 - Agent planning, autonomy, persistent instructions, or review:
     `getagentsmd agent_work.md`
     - Not needed for Q&A or discussions

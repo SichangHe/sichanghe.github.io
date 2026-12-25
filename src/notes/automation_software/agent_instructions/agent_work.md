@@ -21,8 +21,6 @@ do not read any task files by default.
 
 ---
 
-For human tasks that need complex thinking,
-have managers launch multiple smartest workers and let them discuss.
 
 🤖 Change these instructions only when the human asks you to.
 Apply their other remarks to the current task only: most are about the moment, and
