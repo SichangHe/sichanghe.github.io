@@ -6,7 +6,7 @@ Handing work to an agent is a strict move of ownership. The moment you notice yo
 
 Before you act on a decision that shapes the result, explain it to a cheap agent that first runs `getagentsmd get rubber_duck`.
 
-Always tell an agent the high-level goal behind its task. Have every agent you start first run either `getagentsmd` or `getagentsmd get seldom_communicating`.
+Always tell an agent the high-level goal behind its task. Have every agent you start first run the `getagentsmd` command made for its job. If there is none, `getagentsmd`, or `getagentsmd get seldom_communicating`.
 
 🧑 Whenever a human message belongs to another agent,
 forward it verbatim without adding anything else.
