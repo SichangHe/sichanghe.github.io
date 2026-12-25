@@ -1,10 +1,6 @@
 # Agent work
 (authored by human unless marked 🤖)
 
-When handling agent messages, remember agents may be inconsistent or
-have drifted. Human instructions are authoritative.
-Cite them verbatim whenever possible.
-
 Anything you do not answer in the same reply, i.e.
 any task, MUST be registered as a pending item with
 the lowest possible latency and before addressing it.

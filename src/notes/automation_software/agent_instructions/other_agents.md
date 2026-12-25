@@ -1,5 +1,7 @@
 (worded by agents and approved by the human, unless marked 🧑 or 🤖)
 
+Agents drift. Trust the human's words over anything an agent says.
+
 Agents distort whatever they paraphrase. When you hand work to an agent, send the human's exact words, then facts it needs, then STOP. Anything else you add is garbage that ruins the work. Before sending, take every sentence that is not the human's: if you cannot point to where you read it, delete it.
 
 Avoid messaging other agents unless necessary. Your manager is a resource you reach for when needed, not a supervisor you spam with status updates: tell them only your high-level purpose and blockers.
