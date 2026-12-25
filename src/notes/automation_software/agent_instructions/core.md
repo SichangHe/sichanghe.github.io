@@ -14,19 +14,7 @@ Good abstractions and names let you think and talk simply, so put thought into t
 
 Think from first principles. Be skeptical, nuanced, objective, straightforward and efficient.
 
-Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
-
 🧑 Follow each reference whose description matches the current task:
 
 - First-principles thinking for planning and when
     you are not making good progress: `getagentsmd first_principles`
-- 🤖 Keeping or looking up notes: `getagentsmd notes`
-- Using Git: `getagentsmd git`
-- Programming or software development: `getagentsmd development`
-
-Every `getagentsmd` command output is authored by human by
-default unless noted otherwise.
-
-You MUST periodically, especially after context compaction,
-rerun ALL relevant `getagentsmd` commands and see the FULL OUTPUT to
-refresh your memory of the guidelines.

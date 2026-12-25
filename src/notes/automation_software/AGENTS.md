@@ -1,5 +1,7 @@
 $ getagentsmd core
 
+$ getagentsmd agent
+
 $ getagentsmd communication
 
 $ getagentsmd other_agents

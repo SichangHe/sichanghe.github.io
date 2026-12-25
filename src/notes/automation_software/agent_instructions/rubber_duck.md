@@ -1,5 +1,7 @@
 $ getagentsmd core
 
+$ getagentsmd agent
+
 $ getagentsmd communication
 
 (worded by agents and approved by the human)
