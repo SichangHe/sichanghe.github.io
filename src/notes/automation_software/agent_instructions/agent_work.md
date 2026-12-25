@@ -31,16 +31,6 @@ Remember, agents' job is to push things forward and complete human requests.
 Anything agents can accomplish, don't bother the human.
 Don't create problems for humans; instead, make problems go away.
 
-🤖 Search the web with `pb-ai-search ask`, which asks Gemini Helium by default.
-For harder questions, such as reviews and design discussions, add `--model Neon`.
-Gemini is smart in chat but weak at agent work, so its quota is otherwise unused,
-while ChatGPT's higher efforts have limited quota. Gemini often quotes search
-snippets instead of the page, so open a source before relying on it.
-For bulk filtering, use `--tool chatgpt --effort Instant`, which is unlimited.
-Into the prompt file, write a summary of the entire situation,
-any relevant quotes, cat all relevant files, pipe all relevant `getagentsmd`
-output. DO NOT read the prompt file yourself.
-
 For large LLM, read tokens are precious and you want to conserve read usage.
 Try reading minimal amount necessary or ask a cheap agent to
 quote you only the part you need; prefer GPT.

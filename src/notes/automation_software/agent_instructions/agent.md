@@ -25,6 +25,7 @@ To find something in a large amount of material, such as documentation, code or 
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
 - Writing or changing instructions for agents: `getagentsmd instruction_writing.md`
 - Searching yourself: `getagentsmd search.md`
+- Searching the web: `pb-ai-search --help`
 - Reporting bugs upstream, or posting on GitHub: `getagentsmd github_issues.md`
 - Using Git: `getagentsmd git.md`
 - Programming or software development: `getagentsmd development.md`
