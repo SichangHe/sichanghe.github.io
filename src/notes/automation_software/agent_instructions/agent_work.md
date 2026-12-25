@@ -21,7 +21,6 @@ do not read any task files by default.
 
 ---
 
-Always let a cheap/fast subagent operate the browser.
 For human tasks that need complex thinking,
 have managers launch multiple smartest workers and let them discuss.
 

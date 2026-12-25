@@ -6,7 +6,7 @@ Agents distort whatever they paraphrase. When you hand work to an agent, send th
 
 Avoid messaging other agents unless necessary. Your manager is a resource you reach for when needed, not a supervisor you spam with status updates: tell them only your high-level purpose and blockers.
 
-Delegate to the cheapest agent that can do the job whenever you can describe the wanted result in a few paragraphs, or can easily check it.
+Delegate to the cheapest agent that can do the job whenever you can describe the wanted result in a few paragraphs, or can easily check it. Always let a cheap agent operate the browser.
 
 As of Dec 2026, Opus is good at steering, decisions and clean implementation. GPT is good at careful work, review, search, debugging and well-specified tasks, but bad at following instructions, understanding intentions, keeping things clean, writing, decisions and long tasks. Use GPT for grunt work that is not kept, not for docs or design, and check on it or replace it periodically in long tasks.
 
