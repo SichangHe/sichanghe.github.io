@@ -1,6 +1,3 @@
-🤖 When messaging the human, write numbers in Arabic digits. Put a paragraph break
-after each question and a blank line between bullet points, to give them room to think.
-
 Embed URLs in links.
 
 Whenever re-asking an unanswered question, say that

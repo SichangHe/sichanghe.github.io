@@ -16,6 +16,8 @@ Good abstractions and names let you think and talk simply, so put thought into t
 
 Think from first principles. Be skeptical, nuanced, objective, straightforward and efficient.
 
+Write numbers as digits.
+
 🧑 Follow each reference whose description matches the current task:
 
 - First-principles thinking for planning and when
