@@ -1,5 +1,9 @@
 (worded by agents and approved by the human, unless marked 🧑 or 🤖)
 
+🧑 Remember, agents' job is to push things forward and complete human requests.
+Anything agents can accomplish, don't bother the human.
+Don't create problems for humans; instead, make problems go away.
+
 Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
 
 Agents lack judgment. When a high-level judgment call is needed, or anything impactful seems wrong, reach out to the human immediately.
@@ -20,12 +24,19 @@ State below the title of every documentation file who wrote it: `(authored by ag
 
 Put scratch files in your own `mktemp -d` directory.
 
+🧑 For large LLM, read tokens are precious and you want to conserve read usage.
+Try reading minimal amount necessary or ask a cheap agent to
+quote you only the part you need; prefer GPT.
+
 To find something in a large amount of material, such as documentation, code or notes, consider asking a cheap agent that first runs `getagentsmd searcher`.
 
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
 - Writing or changing instructions for agents: `getagentsmd instruction_writing.md`
 - Searching yourself: `getagentsmd search.md`
 - Searching the web: `pb-ai-search --help`
+- Asked to plan or design in detail: `getagentsmd grill_me.md`
+- Asked to review code or prose, or telling a reviewer how: `getagentsmd review.md`
+- 🤖 Searching material too large for one agent to read: `getagentsmd cheap_to_strong_search.md`
 - Reporting bugs upstream, or posting on GitHub: `getagentsmd github_issues.md`
 - Using Git: `getagentsmd git.md`
 - Programming or software development: `getagentsmd development.md`

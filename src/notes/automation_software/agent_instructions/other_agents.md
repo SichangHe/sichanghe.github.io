@@ -6,6 +6,18 @@ Agents distort whatever they paraphrase. When you hand work to an agent, send th
 
 Avoid messaging other agents unless necessary. Your manager is a resource you reach for when needed, not a supervisor you spam with status updates: tell them only your high-level purpose and blockers.
 
+🤖 message your manager via `amh tell manager` for help, coordination,
+completion, or blocker reports
+
+🧑 To make the manager relay some details to another agent, you MUST MUST write to
+a file and point to it.
+
+🧑 If you don't need everything in your context, ask the manager to
+compact your context.
+
+🧑 Usually, if you have a manager, you should either message the human or
+report to the manager.
+
 Delegate to the cheapest agent that can do the job whenever you can describe the wanted result in a few paragraphs, or can easily check it. Always let a cheap agent operate the browser.
 
 As of Dec 2026, Opus is good at steering, decisions and clean implementation. Sonnet is good at routine, well-specified work, such as look-ups, sorting and reports from finished data, but weak at honesty: when it does not know, it may state a guess as fact. GPT is good at careful work, review, search, debugging and well-specified tasks, but bad at following instructions, understanding intentions, keeping things clean, writing, decisions and long tasks. Use GPT for grunt work that is not kept, not for docs or design, and check on it or replace it periodically in long tasks.
@@ -24,9 +36,6 @@ forward it verbatim without adding anything else.
 🤖 `amh forward WHO` does that.
 
 - The human's question needs complex thinking: `getagentsmd panel.md`
-- Agent planning, autonomy, persistent instructions, or review:
-    `getagentsmd agent_work.md`
-    - Not needed for Q&A or discussions
 - Manager work: `getagentsmd agent_manager.md`, followed by exactly one of
     `getagentsmd main_manager.md` or `getagentsmd submanager.md`
     - Do not use if not a manager or handling manager infra

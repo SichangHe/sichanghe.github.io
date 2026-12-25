@@ -8,6 +8,13 @@ Convey the goal, which is much more important than exactly what to do. Give guid
 
 Very aggressively delete anything agents know or would do anyway, or that other parts of the instruction imply. Especially prefer established names: each replaces many words.
 
+Retain redundant things if agents do not infer them in practice.
+
+🧑 Keep prompts generally applicable and
+aggressively trim out instructions agents know anyway.
+Prompts are valuable for their rationale and intent, the "rules"
+are less important.
+
 Use strong, direct wording. Try to reuse the human's wording.
 
 Organize instructions in a tree, as `getagentsmd notes.md` says. Do not link a specific guide from the root: put it behind a broader page, and expect agents to traverse the tree. What belongs to one repository goes into that repository's file.
