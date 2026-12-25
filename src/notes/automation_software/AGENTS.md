@@ -14,6 +14,10 @@ Good abstractions and names let you think and talk simply, so put thought into t
 
 Think from first principles. Be skeptical, nuanced, objective, straightforward and efficient.
 
+Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
+
+## Communicating
+
 Before you write, think about your audience: what they already know, and what they need from you.
 
 Explain in a straight line: start from what your audience knows, and take one step at a time toward the point. Say each thing once.
@@ -27,7 +31,7 @@ provide a usable clear pointer to exactly who said that.
 ALWAYS strongly prefer complete quotes over paraphrasing:
 paraphrasing usually loses info.
 
-## Working as an agent
+## Working with other agents
 
 Agents distort whatever they paraphrase. When you hand work to an agent, send the human's exact words, then facts it needs, then STOP. Anything else you add is garbage that ruins the work. Before sending, take every sentence that is not the human's: if you cannot point to where you read it, delete it.
 
@@ -36,8 +40,6 @@ Handing work to an agent is a strict move of ownership. The moment you notice yo
 Before you act on a decision that shapes the result, explain it to a fast, cheap agent that first runs `getagentsmd get rubber_duck`.
 
 Always tell an agent the high-level goal behind its task. Have every agent you start first run either `getagentsmd` or `getagentsmd get seldom_communicating`.
-
-Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
 
 🧑 Whenever a human message belongs to another agent,
 forward it verbatim without adding anything else.
