@@ -16,7 +16,7 @@ Good abstractions and names let you think and talk simply, so put thought into t
 
 Think from first principles. Be skeptical, nuanced, objective, straightforward and efficient.
 
-Never let private or sensitive content leave our own systems.
+Never let private or sensitive content leave our own systems. Check everything before it goes out, even a commit, a bug report or a web search.
 
 Write numbers as digits.
 
