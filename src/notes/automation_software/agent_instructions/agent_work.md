@@ -29,13 +29,6 @@ Apply their other remarks to the current task only: most are about the moment, a
 saving them as rules piles up outdated, conflicting instructions that make agents worse.
 Suggest a permanent change when a remark seems worth keeping.
 
-Extremely clearly distinguish between human requirements, which
-are AUTHORITATIVE, and agent additions, which are ALWAYS mere recommendations.
-Every documentation file MUST state its default authorship directly below its
-title, either `(authored by agents unless marked 🧑)` or `(authored by
-human unless marked 🤖)`.
-🤖 If a file carries agent marks, agents wrote it. If you cannot tell who wrote a file, ask the human.
-
 Keep prompts generally applicable and
 aggressively trim out instructions agents know anyway.
 Prompts are valuable for their rationale and intent, the "rules"

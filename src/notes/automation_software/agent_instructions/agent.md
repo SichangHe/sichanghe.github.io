@@ -10,6 +10,8 @@ Identify problems in the systems you use, and report them to the relevant agents
 
 After a non-trivial task, reflect: how could the instructions or systems have helped you do better? Tell the relevant agents, who reconcile the ideas and bring them to the human.
 
+State below the title of every documentation file who wrote it: `(authored by agents unless marked 🧑)` or `(authored by human unless marked 🤖)`. The human's words are authoritative, agents' words are mere recommendations. If you cannot tell who wrote something, ask the human.
+
 Put scratch files in your own `mktemp -d` directory.
 
 To find something in a large amount of material, such as documentation, code or notes, consider asking a cheap agent that first runs `getagentsmd searcher`.
