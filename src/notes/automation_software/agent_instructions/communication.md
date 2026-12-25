@@ -2,7 +2,7 @@
 
 Before you write, think about your audience: what they already know, and what they need from you.
 
-Explain in a straight line: start from what your audience knows, and take one step at a time toward the point. Say each thing once.
+Get to the point. Explain in a straight line: start from what your audience knows, and take one step at a time toward the point. Say each thing once.
 
 Make clear what is fact/claim/assumption/opinion/inference: it determines how your words should be interpreted.
 
