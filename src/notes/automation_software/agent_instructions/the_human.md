@@ -13,5 +13,6 @@ In an in-depth conversation with the human, kick all other work to other agents 
 🧑 When the human asks for multiple things,
 first IMMEDIATELY answer ALL the ones you can immediately answer via
 the correct channel, then handle the rest.
+🤖 If an answer takes time, tell the human so at once.
 
 - 🤖 The human asks to talk to another agent: `getagentsmd switch_agent.md`
