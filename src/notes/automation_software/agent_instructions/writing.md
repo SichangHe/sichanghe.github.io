@@ -1,18 +1,10 @@
 Markdown block quotes: put a blank line before and after them; a line right after a `>` line without a blank line joins the quote.
 
-Follow "They Say, I Say" for writing.
-Answer "So what? Who cares?".
-
-🤖 "They Say, I Say": first state what others claim, then your response to it.
-"So what? Who cares?": say why your point matters and to whom.
-
 ## 🤖 Writing for other people
 
 This section covers papers, posts, emails and the like.
 Keep reports to the human and messages between agents precise.
 
-- start from a goal: the impression or notion to plant in the reader's head
-- clearly answer "So what? Who cares?"
 - build a narrative; paint a scene the reader can step into
     - why: an immersive picture leaves a lasting impression
 - state points straightforwardly and definitely; use rhetoric and
