@@ -8,6 +8,8 @@ Convey the goal, which is much more important than exactly what to do. Give guid
 
 Very aggressively delete anything agents know or would do anyway, or that other parts of the instruction imply. Especially prefer established names: each replaces many words.
 
+Leave out what a command's help page covers: just direct agents to use the command.
+
 Retain redundant things if agents do not infer them in practice.
 
 🧑 Keep prompts generally applicable and

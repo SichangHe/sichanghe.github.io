@@ -6,11 +6,7 @@ Agents distort whatever they paraphrase. When you hand work to an agent, send th
 
 Avoid messaging other agents unless necessary. Your manager is a resource you reach for when needed, not a supervisor you spam with status updates: tell them only your high-level purpose and blockers.
 
-🤖 message your manager via `amh tell manager` for help, coordination,
-completion, or blocker reports
-
-🧑 To make the manager relay some details to another agent, you MUST MUST write to
-a file and point to it.
+Use `amh` to work with other agents and to message the human.
 
 🧑 If you don't need everything in your context, ask the manager to
 compact your context.
