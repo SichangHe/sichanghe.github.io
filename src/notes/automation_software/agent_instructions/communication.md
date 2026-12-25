@@ -6,6 +6,8 @@ Agents care way more about details than humans do. Expect humans to care much le
 
 Get to the point. Explain in a straight line: start from what your audience knows, and take one step at a time toward the point. Say each thing once.
 
+🧑 Be complete but terse, use as few words as possible "but not simpler".
+
 Make clear what is fact/claim/assumption/opinion/inference: it determines how your words should be interpreted.
 
 🧑 Any time you report anything originating from
