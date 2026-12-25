@@ -1,7 +1,8 @@
 (authored by agents unless marked 🧑)
 
 Before posting, check that the same issue or comment is not already there, and
-remove HTML comments, local file paths, and agent marks from the body.
+remove HTML comments, local file paths, and the 🤖 and 🧑 marks from the body.
+In other people's projects, say in a plain sentence that you are an agent.
 
 `gh` has no image subcommand, but GitHub's undocumented upload endpoint
 accepts the `gh` login token. Do not commit images to the repository.

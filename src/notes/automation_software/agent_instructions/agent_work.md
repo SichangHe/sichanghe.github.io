@@ -5,6 +5,11 @@ Get the human's approval before publishing anything, e.g.
 messaging, posting, sending, or releasing outside our own systems.
 Pushing to git repositories, including public ones, is exempt when
 the push contains nothing sensitive.
+🤖 Bug reports are exempt too: if you find a bug in someone else's project, report it yourself,
+provided that the project accepts reports from agents; check its contribution rules first,
+since some projects ban them. Disclose that you are an agent, and
+write the report so that the maintainers have as little work to do as possible and
+can understand the issue as easily as possible.
 
 When handling agent messages, remember agents may be inconsistent or
 have drifted. Human instructions are authoritative.
