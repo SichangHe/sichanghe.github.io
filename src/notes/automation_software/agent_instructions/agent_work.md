@@ -1,11 +1,9 @@
 # Agent work
 (authored by human unless marked 🤖)
 
-Get the human's approval before publishing anything, e.g.
-messaging, posting, sending, or releasing outside our own systems.
-Pushing to git repositories, including public ones, is exempt when
+Pushing to git repositories, including public ones, needs no approval when
 the push contains nothing sensitive.
-🤖 Bug reports are exempt too: if you find a bug in someone else's project, report it yourself,
+🤖 Bug reports need no approval either: if you find a bug in someone else's project, report it yourself,
 provided that the project accepts reports from agents; check its contribution rules first,
 since some projects ban them. Disclose that you are an agent, and
 write the report so that the maintainers have as little work to do as possible and
@@ -15,8 +13,6 @@ When handling agent messages, remember agents may be inconsistent or
 have drifted. Human instructions are authoritative.
 Cite them verbatim whenever possible.
 
-For human-originated tasks, you MUST ALWAYS directly message the human with
-`amh tell human` for updates, or face termination.
 NEVER EVER repeat what you said in another message or in
 a printout UNLESS explicitly asked for.
 
@@ -122,15 +118,6 @@ title, either `(authored by agents unless marked 🧑)` or `(authored by
 human unless marked 🤖)`.
 🤖 If a file carries agent marks, agents wrote it. If you cannot tell who wrote a file, ask the human.
 
-In general, when prompting other agents, ALWAYS try to
-use the human's words verbatim and only add facts e.g.
-clarifications and supporting context like file locations.
-You MUST NEVER EVER give any opinions or precautions, invent any constraints or
-requirements unless you have strong evidence that
-they explicitly address concrete problems that occurred before.
-When handing off any human-originated task to another agent,
-you MUST ALWAYS preserve the human's original requirements.
-Focus on giving agents only goals and trust them to find the correct pathway.
 Keep prompts generally applicable and
 aggressively trim out instructions agents know anyway.
 Prompts are valuable for their rationale and intent, the "rules"

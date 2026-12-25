@@ -14,11 +14,6 @@ The human needs to understand the setup before understanding the scenario.
 not by letters or numbers: the human often listens to messages, and
 bare labels are hard to tell apart by ear.
 
-🤖 To ask the human several questions, use the two-question queue:
-send 2 questions first, then 1 new one after each answer, so 2 stay open and
-the human can think about the next one while you handle the last answer.
-Never repeat a question you already sent.
-
 Whenever re-asking an unanswered question, say that
 it is an old unanswered question.
 Include when you first asked it, in local time, in the shortest clear form: `HH:MM` if today,
@@ -29,7 +24,6 @@ Markdown block quotes: put a blank line before and after them; a line right afte
 
 Follow "They Say, I Say" for writing.
 Answer "So what? Who cares?".
-Analogy: a war needs clear political objective rather than only tactical.
 
 🤖 "They Say, I Say": first state what others claim, then your response to it.
 "So what? Who cares?": say why your point matters and to whom.
@@ -49,6 +43,18 @@ Keep reports to the human and messages between agents precise.
         discount the exaggeration on their own
     - still balance the two sides
 - agents differ: they care far more about details and nuance
+
+Minimal Bullet Tree: No capitalization, including for beginning of sentences,
+unless for words that should always be capitalized e.g. proper nouns.
+No trailing period. No bold/italics/heading.
+Each bullet is 1 short phrase or simple sentence; modifier clause MUST go in
+sub-bullets. Abuse nesting, number, symbol, abbr.
+Outer bullets describe the high-level idea,
+inner bullets describe lower-level details.
+Use plain text w/o bullet for top level to reduce 1 level of indentation.
+No need to be complete or nuanced, a little guesswork while reading is fine.
+
+DO NOT use Minimal Bullet Tree unless instructed to. Speak normally.
 
 Identify system spam immediately.
 If you receive duplicate messages, notify the human.

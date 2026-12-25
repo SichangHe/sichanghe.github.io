@@ -18,6 +18,8 @@ exit "${st[0]}"
 ```
 Be extremely careful about disk scanning commands and take every measure to
 avoid full or huge scans.
+Check the load your code causes, third-party code included, and
+cache this check in `resource_usage.md` in each repo with a check date/commit.
 🤖 Before blaming code for slowness or timeouts, check machine load.
 🤖 Tests must kill the child processes they start;
 heavy jobs run at low priority with a time limit.
@@ -68,7 +70,7 @@ Explain what code does, why, control flow, assumptions, non-obvious info.
 Separate doc from code; keep them in separate small Markdown files (try to
 be <200 lines).
 Never include line numbers or numbering bc they change;
-use searchable tags/phrases; use Minimal Bullet Tree. Construct hierarchy of
+use searchable tags/phrases; use Minimal Bullet Tree (`getagentsmd get communication`). Construct hierarchy of
 index docs s.t.
 one could walk a minimal tree of docs to find any info about the codebase.
 Move shared sections to higher level.
