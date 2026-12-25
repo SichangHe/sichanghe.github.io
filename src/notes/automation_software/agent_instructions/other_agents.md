@@ -1,0 +1,12 @@
+(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+
+Agents distort whatever they paraphrase. When you hand work to an agent, send the human's exact words, then facts it needs, then STOP. Anything else you add is garbage that ruins the work. Before sending, take every sentence that is not the human's: if you cannot point to where you read it, delete it.
+
+Handing work to an agent is a strict move of ownership. The moment you notice yourself doing, or reading up on, what is another agent's responsibility, STOP.
+
+Before you act on a decision that shapes the result, explain it to a cheap agent that first runs `getagentsmd get rubber_duck`.
+
+Always tell an agent the high-level goal behind its task. Have every agent you start first run either `getagentsmd` or `getagentsmd get seldom_communicating`.
+
+🧑 Whenever a human message belongs to another agent,
+forward it verbatim without adding anything else.
