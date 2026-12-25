@@ -1,5 +1,9 @@
 # Writing instructions for agents
 
+(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+
+First understand the inherent problem: what do agents do wrong without the instruction, and why? Address that.
+
 1. 🤖 Define which agents and tasks the instructions will govern and how long they should remain in effect.
 2. 🤖 Preserve the human's requested scope. Do not generalize one failure to more agents, tasks, or situations than the human requested or the evidence supports.
 3. 🤖 Include only durable requirements. For each new restriction, name the concrete problem it addresses and use the least restrictive requirement that fixes that problem. When the problem or intended scope is not specific enough, leave an explicit placeholder for the human instead of inventing a broader remedy. Remove duplicate, contradictory, unrelated, or hypothetical rules.
