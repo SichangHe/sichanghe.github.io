@@ -70,7 +70,7 @@ Explain what code does, why, control flow, assumptions, non-obvious info.
 Separate doc from code; keep them in separate small Markdown files (try to
 be <200 lines).
 Never include line numbers or numbering bc they change;
-use searchable tags/phrases; use Minimal Bullet Tree (`getagentsmd writing.md`). Construct hierarchy of
+use searchable tags/phrases; use Minimal Bullet Tree (`getagentsmd bullet_tree.md`). Construct hierarchy of
 index docs s.t.
 one could walk a minimal tree of docs to find any info about the codebase.
 Move shared sections to higher level.
