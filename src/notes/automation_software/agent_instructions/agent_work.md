@@ -1,12 +1,6 @@
 # Agent work
 (authored by human unless marked 🤖)
 
-🤖 Bug reports need no approval either: if you find a bug in someone else's project, report it yourself,
-provided that the project accepts reports from agents; check its contribution rules first,
-since some projects ban them. Disclose that you are an agent, and
-write the report so that the maintainers have as little work to do as possible and
-can understand the issue as easily as possible.
-
 When handling agent messages, remember agents may be inconsistent or
 have drifted. Human instructions are authoritative.
 Cite them verbatim whenever possible.

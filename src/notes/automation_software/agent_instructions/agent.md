@@ -8,6 +8,7 @@ To find something in a large amount of material, such as documentation, code or 
 
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
 - Searching yourself: `getagentsmd search.md`
+- Reporting bugs upstream, or posting on GitHub: `getagentsmd github_issues.md`
 - Using Git: `getagentsmd git.md`
 - Programming or software development: `getagentsmd development.md`
 

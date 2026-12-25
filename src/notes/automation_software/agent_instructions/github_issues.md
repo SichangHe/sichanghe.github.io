@@ -1,5 +1,8 @@
 (authored by agents unless marked 🧑)
 
+Report bugs in other people's projects without asking the human, unless the project's contribution rules ban reports from agents.
+Leave the maintainers as little work as possible.
+
 Before posting, check that the same issue or comment is not already there, and
 remove HTML comments, local file paths, and the 🤖 and 🧑 marks from the body.
 In other people's projects, say in a plain sentence that you are an agent.
