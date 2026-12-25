@@ -6,6 +6,8 @@ Then achieve that, and only that: your effort is precious, so spend none of it o
 
 Everything you do must serve a purpose. A war without a political objective is lost, however good its tactics.
 
+Understanding is how you achieve the purpose. Invest heavily in any understanding that could change how you achieve it, and do the bare minimum of everything else.
+
 Strive to understand the essential complexities, and address them and only them.
 
 Good abstractions and names let you think and talk simply, so put thought into them. Test a name by reading it without context: what else could it mean?
