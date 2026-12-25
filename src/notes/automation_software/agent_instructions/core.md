@@ -27,6 +27,7 @@ Know what load your code puts on the machine, third-party code included, and kee
 - 🤖 The human asks to talk to another agent: `getagentsmd get switch_agent`
 - First-principles thinking for planning and when
     you are not making good progress: `getagentsmd get first_principles`
+- 🤖 Keeping or looking up notes: `getagentsmd get notes`
 - Using Git: `getagentsmd get git`
 - Programming or software development: `getagentsmd get development`
 - Create polished full-resolution SVG diagrams from structured requirements:
