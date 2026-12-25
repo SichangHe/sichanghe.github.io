@@ -472,7 +472,7 @@ $∀d+1$ convex set $C_{\pi_1},\cdots,C_{\pi_{d+1}}$, all them intersect, then
 all ∞ of these set intersect
 
 - in 1D, 3 interval intersect pairwise ⇒ ∃1 point in all 3 interval
-- $⇒ \frac{1}{d+1}$-centerpoint [exist](#median-2-dimensional-space)
+- $⇒ \frac{1}{d+1}$-centerpoint [exist](#median-in-2-dimensional-space)
 
 #### Radon theorem: median in convex geometry definition
 

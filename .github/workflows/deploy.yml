@@ -1,4 +1,4 @@
-name: Build and deploy mdBook site
+name: Build and deploy the site
 on:
   push:
     branches: ["main"]
@@ -7,29 +7,23 @@ on:
 
 jobs:
   build:
-    name: Build with mdBook
+    name: Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: true
           fetch-depth: 0
-      - uses: cargo-bins/cargo-binstall@main
-      - name: Install mdBook and Lua
-        run: |
-          cargo binstall -y mdbook --version 0.5.4
-          sudo apt-get update
-          sudo apt-get install -y lua5.4 lua-dkjson
-      - name: Install mdBook-KaTeX
-        run: cargo install --git https://github.com/SichangHe/mdbook-katex --rev f623f031d705ec96e5f747b8c3a910ef1a32734b --locked
       - name: Install minify-html
         run: |
           curl -L https://github.com/wilsonzlin/minify-html/releases/download/v0.18.1/minhtml-0.18.1-x86_64-unknown-linux-gnu -o minhtml
           chmod +x minhtml
       - name: Download binary assets
         run: scripts/fetch_assets.sh
+      - name: Test the generator
+        run: cargo test --release --locked --manifest-path engine/Cargo.toml
       - name: Build
-        run: mdbook build
+        run: cargo run --release --locked --manifest-path engine/Cargo.toml -- . _site/html
       - name: Copy AGENTS.md
         run: |
           AGENTS_DIR=/notes/automation_software/
