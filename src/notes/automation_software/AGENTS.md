@@ -73,6 +73,7 @@ the correct channel, then handle the rest.
 - 🤖 The human asks to talk to another agent: `getagentsmd get switch_agent`
 - First-principles thinking for planning and when
     you are not making good progress: `getagentsmd get first_principles`
+- Using Git: `getagentsmd get git`
 - Programming or software development: `getagentsmd get development`
 - Create polished full-resolution SVG diagrams from structured requirements:
     `getagentsmd get svg_diagram_plotting`

@@ -35,6 +35,7 @@ Know what load your code puts on the machine, third-party code included, and kee
 
 Follow each reference whose description matches the current task:
 
+- Using Git: `getagentsmd get git`
 - Programming or software development: `getagentsmd get development`
 - Synthesizing findings from sources: `getagentsmd get focused_source_synthesis`
 - Making research plots, e.g. for papers: `getagentsmd get research_plots`

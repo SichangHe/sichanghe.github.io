@@ -112,23 +112,6 @@ only reports failures
 - project drafts go in the project's repo; emails and similar messages go in the `email` repo, named like sent ones, with a line such as `(draft: not sent)` inside the file
 - every repo has a remote
 
-If asked to git commit, use sane&minimal&atomic conventional message.
-ALWAYS commit ALL your changes and ONLY yours.
-Commit directly to the default branch; do not create a branch unless asked.
-ALWAYS push new commits so they are backed up. Pull rebase if push fails.
-Try `--no-recurse-submodules` or rm submodule dir if rebase fail.
-To "merge" feature branch, make a new branch w/ appended number,
-rebase main onto new branch, rebase new branch onto main; keep and
-push all feature branch.
-NEVER EVER commit ANY absolute path or secret, use env file or
-ignored notes files as needed.
-NEVER EVER commit any artifacts, generated files, or large files;
-use `.gitignore` to ignore them.
-🤖 Large or binary files needed by the repo (images, test files) go to
-a GitHub release of a public repo; the repo downloads them by link with
-a script documented in the repo, e.g. `scripts/fetch_assets.sh` in the notes repo.
-If you have a name/ task file, add to commit signature.
-
 Never ever use mutex unless you absolutely have to;
 always use actor model like Erlang GenServer does:
 isolated actors each owns data exclusively, with sequential data access through
@@ -166,10 +149,6 @@ Run each command whose description matches the current task.
 - `getagentsmd get assume_ls`: Use when documenting shared assumptions in
     ASSUM.md, referencing assumptions from code comments, or
     running assumls/assume-ls checks.
-- `getagentsmd get fragile_git_ops`: Use for safe Git interactive rebase,
-    conflict resolution, commit-message editing, history rewrite, and
-    other Git operations that may open an editor or
-    require preserving both sides of a change.
 - `getagentsmd get python_coding`: Use when writing, reviewing, or
     editing Python code.
 - `getagentsmd get rust_coding`: Use when writing, reviewing, or
