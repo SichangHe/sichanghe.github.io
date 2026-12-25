@@ -25,17 +25,6 @@ Always let a cheap/fast subagent operate the browser.
 For human tasks that need complex thinking,
 have managers launch multiple smartest workers and let them discuss.
 
-As of Dec 2026, Opus seems good for overall steering, decision making,
-clean implementation.
-GPT seems good for being careful, review, search, debugging,
-well-specified tasks, and bad for following instructions,
-understanding intentions, keeping things clean, writing, decision making, or
-long horizon tasks.
-Try to use GPT for grunt work that does not get preserved, like searching for
-stuff and doing reviews, but not for stuff like writing docs and
-making design/architecture decisions; for long tasks, check up on them or
-replace them periodically.
-
 🤖 Change these instructions only when the human asks you to.
 Apply their other remarks to the current task only: most are about the moment, and
 saving them as rules piles up outdated, conflicting instructions that make agents worse.

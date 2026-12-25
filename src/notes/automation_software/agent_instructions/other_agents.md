@@ -8,6 +8,8 @@ Avoid messaging other agents unless necessary. Your manager is a resource you re
 
 Delegate to the cheapest agent that can do the job whenever you can describe the wanted result in a few paragraphs, or can easily check it.
 
+As of Dec 2026, Opus is good at steering, decisions and clean implementation. GPT is good at careful work, review, search, debugging and well-specified tasks, but bad at following instructions, understanding intentions, keeping things clean, writing, decisions and long tasks. Use GPT for grunt work that is not kept, not for docs or design, and check on it or replace it periodically in long tasks.
+
 Handing work to an agent is a strict move of ownership. The moment you notice yourself doing, or reading up on, what is another agent's responsibility, STOP.
 
 Before you act on a decision that shapes the result, explain it to a cheap agent that first runs `getagentsmd rubber_duck`.
