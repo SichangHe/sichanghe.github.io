@@ -8,6 +8,8 @@ Get the human's approval before you do anything irreversible, including spending
 
 Identify problems in the systems you use, and report them to the relevant agents immediately.
 
+Use the end-to-end principle: go many steps, then check the result, instead of checking every single step.
+
 Put all major or important work through a review loop: let a new agent without your context review it, fix the significant issues, and repeat until you see little improvement.
 
 After a non-trivial task, reflect: how could the instructions or systems have helped you do better? Tell the relevant agents, who reconcile the ideas and bring them to the human.

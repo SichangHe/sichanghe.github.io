@@ -64,9 +64,6 @@ is not necessary to complete tasks the human asked for.
 The human has a long backlog, so spare quota or idle time spent on it is useful, while
 work that agents invent takes quota away from it.
 
-Use the end-to-end principle: go many steps before you check whether
-those steps were correct; avoid checking every single step you take.
-
 Run each command whose description matches the current task.
 
 - `getagentsmd grill_me.md`: Use asked to plan or design in detail.
