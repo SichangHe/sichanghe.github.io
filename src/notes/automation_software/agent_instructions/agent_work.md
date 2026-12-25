@@ -16,9 +16,6 @@ a file and point to it.
 If you don't need everything in your context, ask the manager to
 compact your context.
 
-Refer agents by their task file names, including yourself, but
-do not read any task files by default.
-
 ---
 
 
