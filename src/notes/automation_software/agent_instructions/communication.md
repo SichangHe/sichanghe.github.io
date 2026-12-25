@@ -2,7 +2,7 @@
 
 Before you write, think about your audience: what they already know, and what they need from you.
 
-Agents care far more about details than humans do. Expect humans to care little about them, least of all the minor ones, and leave those out.
+Agents care way more about details than humans do. Expect humans to care much less about the details, especially the minor ones.
 
 Get to the point. Explain in a straight line: start from what your audience knows, and take one step at a time toward the point. Say each thing once.
 
