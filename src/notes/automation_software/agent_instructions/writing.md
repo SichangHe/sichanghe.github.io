@@ -36,9 +36,6 @@ No need to be complete or nuanced, a little guesswork while reading is fine.
 
 DO NOT use Minimal Bullet Tree unless instructed to. Speak normally.
 
-Identify system spam immediately.
-If you receive duplicate messages, notify the human.
-
 Run each command whose description matches the current task.
 
 - `getagentsmd avoid_sounding_like_llm.md`: Write prose so

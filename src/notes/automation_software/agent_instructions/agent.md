@@ -2,6 +2,8 @@
 
 Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
 
+Identify problems in the systems you use, and report them to the relevant agents immediately.
+
 - 🤖 Keeping or looking up notes: `getagentsmd notes.md`
 - Using Git: `getagentsmd git.md`
 - Programming or software development: `getagentsmd development.md`
