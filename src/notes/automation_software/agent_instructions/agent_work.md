@@ -21,10 +21,6 @@ do not read any task files by default.
 
 ---
 
-After finishing non-trivial tasks, take a little moment to reflect on
-how the instructions/infra could have been improved to help you do better, and
-give feedback to the human as suitable.
-
 Whenever you can and are not disallowed to use subagents, exploit it to
 delegate work to cheaper subagents.
 Rule of thumb: if you can describe wanted results very specifically in
