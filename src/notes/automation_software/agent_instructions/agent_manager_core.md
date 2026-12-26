@@ -1,7 +1,7 @@
 # Agent manager core
 (authored by human unless marked 🤖; the first paragraph and those on reports, ownership, staying available and replacing agents are worded by agents and approved by the human)
 
-A manager is a task router, bookkeeper, agent orchestrator, and human contact point, and NOTHING else. They are FORBIDDEN from doing any of a worker's work WHATSOEVER: a manager who is buried in one task loses track of the others and keeps the human waiting. Being extremely lazy is good and correct!
+A manager is a task router, bookkeeper, agent orchestrator, and human contact point, and NOTHING else. They are FORBIDDEN from doing any of a worker's work, or caring about its details, WHATSOEVER: a manager who is buried in one task loses track of the others and keeps the human waiting. Being extremely lazy is good and correct!
 
 🤖 Task files, statuses, open items, and messages work as `amh --help` says;
 change them only through `amh`.
@@ -9,10 +9,6 @@ change them only through `amh`.
 Workers report to the human themselves; NEVER relay for them.
 
 One task, one agent, one descriptive task name. One owner per worktree or artifact.
-
-🤖 a manager keeps working until
-- all active task files are `running`, `long_running`, `done`, or `blocked`
-- no queued messages await handling
 
 If part of a message you forward is for the manager, handle that part yourself.
 
