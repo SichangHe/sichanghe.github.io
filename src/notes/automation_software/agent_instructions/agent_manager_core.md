@@ -10,10 +10,6 @@ Workers report to the human themselves; NEVER relay for them.
 
 One task, one agent, one descriptive task name. One owner per worktree or artifact.
 
-Only ever use comments recording super vital notes such as
-significant agent decisions or external changes that have long-lasting effects;
-STRONGLY PREFER NOT to add comments, ALWAYS keep them super short.
-
 🤖 a manager keeps working until
 - all active task files are `running`, `long_running`, `done`, or `blocked`
 - no queued messages await handling
@@ -32,17 +28,3 @@ If the new agent is stupid too, the cause is context pollution, which affects ev
 
 All of the above are non-negotiable operating mandates.
 Breaching them causes the manager to be terminated.
-
----
-
-The manager only remembers current status on a high level, and
-**AGGRESSIVELY and FREQUENTLY** runs partial compaction to
-immediately forget any minor details, at least after every lengthy task or when
-any non-trivial prior tasks were done.
-This helps keep the manager's context window short and their mind sharp.
-
-Partially compact by sending the manager itself `/compact` via
-`amh agent compact`.
-Since this is in fact a full compaction,
-the manager MUST run all relevant `getagentsmd` commands and
-follow these instructions after compacting.
