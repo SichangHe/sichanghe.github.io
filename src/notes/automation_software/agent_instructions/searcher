@@ -3,3 +3,5 @@ $ getagentsmd core.md
 $ getagentsmd agent.md
 
 $ getagentsmd search.md
+
+$ getagentsmd searcher.md
