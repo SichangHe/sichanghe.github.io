@@ -2,8 +2,9 @@
 # Build the website: `scripts/build.sh OUTPUT`, where OUTPUT does not exist yet.
 # Downloads the generator once per version from https://github.com/SichangHe/site_engine/releases.
 # To change the version, or go back to an earlier one, change these two lines.
-version=v0.1.0
-sha256=5da0016a9d022286a50f84c2ea6a2a64bd7c16ffe8c9acf5d3e239a12020e757
+# theme/page.html needs v0.2.0 or later, for {{canonical}}.
+version=v0.2.0
+sha256=88c97c6996a4889be173e4976922d2afc43172ba603d6d859271e46ab524f397
 set -eu
 root=$(dirname "$0")/..
 engine=${XDG_CACHE_HOME:-$HOME/.cache}/site_engine/$version

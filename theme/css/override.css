@@ -58,7 +58,8 @@ sup {
     text-decoration: underline;
 }
 
-.page-edit-time {
+.page-edit-time,
+.site-map-link {
     font-size: 0.85em;
     color: var(--fg);
 }
