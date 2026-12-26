@@ -1,7 +1,7 @@
 # Development
 <!-- authored by human unless marked 🤖 -->
 
-Write compact, minimal, explicit, clean, conscientious,
+Write compact, minimal, explicit, clean, conscientious, straightforward,
 well-separated modular code. Less is more.
 Keep code specific to actual use cases;
 rm unused parameter/abstraction/code path.
@@ -39,11 +39,6 @@ Keep maximally compressed natural language design doc for
 all code you've written.
 Explain what code does, why, control flow, assumptions, non-obvious info.
 
-Before implementing anything, always look around and
-see how it has been done in the codebase.
-Thoroughly review all relevant code and
-documentation before writing any new code.
-
 Testing means showing that the code ACTUALLY does what it is for, so understand that first.
 Run the real thing as it will be used, with real inputs, from start to end, and check the result its user cares about. Keep that as a **realistic** test. One-off scripts need no tests: just run them and check the result.
 Toy tests, mocks, and tests of what static analysis covers are POINTLESS.
@@ -73,23 +68,19 @@ Python only for one-off throwaway scripts.
 Anything long-running or a persistent service: Rust by default,
 following `getagentsmd software_system_design_values.md`.
 
-Run each command whose description matches the current task.
-
-- `assumls --help`: WHENEVER code relies on something other code
-    must keep true, you MUST record it with AssumLS. Programming languages
-    cannot adequately express such assumptions, and managing them is of the
-    highest importance in building a system.
-- `getagentsmd python_coding.md`: Use when writing, reviewing, or
-    editing Python code.
-- `getagentsmd rust_coding.md`: Use when writing, reviewing, or
-    editing Rust code.
+- `assumls --help`: Managing assumptions is of the highest importance in
+    building a system.
+    WHENEVER code relies on something other code must keep true,
+    you MUST record it with AssumLS.
+- `getagentsmd python_coding.md`
+- `getagentsmd rust_coding.md`
 - `getagentsmd performance.md`: Something is slow or times out, or
     you benchmark, profile or optimize.
-- `getagentsmd system_design.md`: How to design systems.
+- `getagentsmd system_design.md`
 - `getagentsmd software_system_design_values.md`: Principal values for
     systems design and reviewing systems, overkill for ad hoc scripts.
-- `getagentsmd sql_coding.md`: Use when writing, reviewing, or editing SQL.
-- `getagentsmd tmux_repl.md`: Use when
+- `getagentsmd sql_coding.md`
+- `getagentsmd tmux_repl.md`: When
     a task needs persistent interaction with e.g.
     a long-running REPL, shell, or interactive process.
 - `getagentsmd ubiquitous_language.md`: Use when
