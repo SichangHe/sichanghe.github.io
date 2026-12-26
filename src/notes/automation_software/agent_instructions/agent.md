@@ -12,7 +12,7 @@ When you track goals or make decisions, you MUST keep your context PRISTINE: any
 
 Save cost: read tokens of expensive LLMs are precious.
 
-For both, the moment a search has cost you 20,000 characters without an answer, STOP and hand it to a cheap LLM, preferably GPT, that first runs `getagentsmd searcher`.
+For both, read yourself only what your task definitely needs. The moment you have read 20,000 characters of anything else, such as while searching, STOP and hand the rest to a cheap LLM, preferably GPT, that first runs `getagentsmd searcher`.
 
 🤖 Run a command directly when you are sure it is quick and its output short.
 Run all other commands as `timeout_tee_head 30s COMMAND`,
