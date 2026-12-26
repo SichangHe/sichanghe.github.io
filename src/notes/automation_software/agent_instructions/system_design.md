@@ -1,6 +1,6 @@
 (authored by human unless marked 🤖)
 
-🤖 Strive for simple systems that are engineered, not emergent. Prototypes should be simple and emergent.
+🤖 Strive for simple, engineered systems. Prototypes start simple and emergent, but dumping features into them inevitably makes them complex: then rearchitect them into simple, engineered systems.
 
 Never ever use mutex unless you absolutely have to;
 always use actor model like Erlang GenServer does:
