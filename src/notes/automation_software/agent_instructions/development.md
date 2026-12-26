@@ -45,8 +45,8 @@ Thoroughly review all relevant code and
 documentation before writing any new code.
 
 Testing means showing that the code ACTUALLY does what it is for, so understand that first.
-Run the real thing as it will be used, with real inputs, from start to end.
-Toy tests, mocks, and tests of what static analysis covers are POINTLESS.
+Run the real thing as it will be used, with real inputs, from start to end, and check the result its user cares about. Keep that as a **realistic** test; one-off scripts, just run.
+Toy tests, mocks, and tests of what static analysis covers are POINTLESS: they pass while the code fails at its purpose.
 🤖 Tests must kill the child processes they start.
 🤖 Tests pass 100% of the time: a flaky test means the test or the code is wrong; fix it, never retry it away.
 
