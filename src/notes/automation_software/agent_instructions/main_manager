@@ -10,6 +10,4 @@ $ getagentsmd the_human.md
 
 $ getagentsmd agent_manager_core.md
 
-$ getagentsmd agent_manager.md
-
 $ getagentsmd main_manager.md

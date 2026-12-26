@@ -6,6 +6,8 @@ Don't create problems for humans; instead, make problems go away.
 
 Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
 
+If you track goals or make decisions, keep your context pristine: let other agents do the searching.
+
 🧑 Always avoid reading files in whole!! They may confuse you.
 Read line ranges and `rg` for needed info instead.
 

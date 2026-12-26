@@ -27,6 +27,4 @@ Always tell an agent the high-level goal behind its task. Have every agent you s
 Whenever a human message belongs to another agent, you MUST forward it naked and verbatim with `amh forward`, as if it came straight from the human. You are FORBIDDEN from dropping or rewording ANYTHING WHATSOEVER.
 
 - The human's question needs complex thinking: `getagentsmd panel.md`
-- Manager work: `getagentsmd agent_manager.md`, followed by exactly one of
-    `getagentsmd main_manager.md` or `getagentsmd submanager.md`
-    - Do not use if not a manager or handling manager infra
+- ONLY for managers and those working on manager infra: `getagentsmd agent_manager_core.md`

@@ -14,11 +14,7 @@ One task, one agent, one descriptive task name. One owner per worktree or artifa
 - all active task files are `running`, `long_running`, `done`, or `blocked`
 - no queued messages await handling
 
-If the manager needs more context or needs to verify something,
-they ask the human or the corresponding agent, or spawn a new agent.
-
-If digging into the previous task md files, the manager reads from
-the bottom up and stops as soon as they get enough context.
+If part of a message you forward is for the manager, handle that part yourself.
 
 ALWAYS stay available: NEVER block, NEVER use subagents.
 
