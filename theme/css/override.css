@@ -63,3 +63,8 @@ sup {
     font-size: 0.85em;
     color: var(--fg);
 }
+
+/* Browsers make text in buttons smaller than in labels; the menu bar has both. */
+.icon-button {
+    font-size: inherit;
+}

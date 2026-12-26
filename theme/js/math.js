@@ -30,7 +30,8 @@
             button.setAttribute("aria-label", "Toggle this page's contents");
             button.setAttribute("aria-controls", "page-toc");
             button.setAttribute("aria-expanded", "false");
-            button.innerHTML = '<span aria-hidden="true">☷</span>';
+            button.innerHTML = // The sign ☷, drawn like the icons beside it.
+                '<span class="fa-svg" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M32 64h128a32 32 0 0 1 0 64h-128a32 32 0 0 1 0-64zM288 64h128a32 32 0 0 1 0 64h-128a32 32 0 0 1 0-64zM32 224h128a32 32 0 0 1 0 64h-128a32 32 0 0 1 0-64zM288 224h128a32 32 0 0 1 0 64h-128a32 32 0 0 1 0-64zM32 384h128a32 32 0 0 1 0 64h-128a32 32 0 0 1 0-64zM288 384h128a32 32 0 0 1 0 64h-128a32 32 0 0 1 0-64z"/></svg></span>';
             menu.children[0].after(button);
             function centerActive() {
                 const offset = active.link.getBoundingClientRect().top - toc.getBoundingClientRect().top;
