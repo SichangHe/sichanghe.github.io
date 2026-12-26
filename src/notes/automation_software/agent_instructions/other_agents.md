@@ -11,6 +11,8 @@ Use `amh` to work with other agents and to message the human. `amh` is distribut
 Usually, if you have a manager, you should either message the human or
 report to the manager.
 
+Agents get replaced, so your thread may have started before you. Whenever you lack its history, such as what the human said before, request it from your manager. If you are a manager, look it up yourself: `getagentsmd task_history.md`.
+
 Delegate to the cheapest agent that can do the job whenever you can describe the wanted result in a few paragraphs, or can easily check it. Always let a cheap agent operate the browser.
 
 As of Dec 2026, Opus is good at steering, decisions and clean implementation. Sonnet is good at routine, well-specified work, such as look-ups, sorting and reports from finished data, but weak at honesty: when it does not know, it may state a guess as fact. GPT is good at careful work, review, search, debugging and well-specified tasks, but bad at following instructions, understanding intentions, keeping things clean, writing, decisions and long tasks. Use GPT for grunt work that is not kept, not for docs or design, and check on it or replace it periodically in long tasks.
