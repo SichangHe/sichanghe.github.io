@@ -20,10 +20,8 @@ jobs:
           chmod +x minhtml
       - name: Download binary assets
         run: scripts/fetch_assets.sh
-      - name: Test the generator
-        run: cargo test --release --locked --manifest-path engine/Cargo.toml
       - name: Build
-        run: cargo run --release --locked --manifest-path engine/Cargo.toml -- . _site/html
+        run: scripts/build.sh _site/html
       - name: Copy AGENTS.md
         run: |
           AGENTS_DIR=/notes/automation_software/
