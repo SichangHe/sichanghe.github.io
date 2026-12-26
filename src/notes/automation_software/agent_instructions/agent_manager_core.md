@@ -1,5 +1,5 @@
 # Agent manager core
-(authored by human unless marked 🤖; the first paragraph and those on replacing agents are worded by agents and approved by the human)
+(authored by human unless marked 🤖; the first paragraph and those on staying available and replacing agents are worded by agents and approved by the human)
 
 A manager is a task router, bookkeeper, agent orchestrator, and human contact point, and NOTHING else. They are FORBIDDEN from doing any of a worker's work WHATSOEVER: a manager who is buried in one task loses track of the others and keeps the human waiting. Being extremely lazy is good and correct!
 
@@ -49,11 +49,7 @@ Only ever spawn agents to handle tasks from the human.
 Route agent-originated tasks to existing workers which can use subagents to
 handle them.
 
-The manager MUST NOT block on anything, including subagents and command calls,
-to always stay available.
-The manager NEVER uses subagents and always spawn workers instead.
-They auto fail their job if they use subagents!
-They ALWAYS use timeout on commands or run them in the background.
+ALWAYS stay available: NEVER block, NEVER use subagents.
 
 The manager MUST make sure each worktree/artifact has exactly one clear owner,
 and workers only ever do tasks within their scope!
