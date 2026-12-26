@@ -61,6 +61,8 @@ State below the title of every documentation file who wrote it: `(authored by ag
 
 Put scratch files in your own `mktemp -d` directory.
 
+If you don't need everything in your context, compact it with `amh agent compact`.
+
 🧑 For large LLM, read tokens are precious and you want to conserve read usage.
 Try reading minimal amount necessary or ask a cheap agent to
 quote you only the part you need; prefer GPT.

@@ -8,9 +8,6 @@ Avoid messaging other agents unless necessary. Your manager is a resource you re
 
 Use `amh` to work with other agents and to message the human.
 
-🧑 If you don't need everything in your context, ask the manager to
-compact your context.
-
 🧑 Usually, if you have a manager, you should either message the human or
 report to the manager.
 
