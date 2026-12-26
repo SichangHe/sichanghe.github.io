@@ -6,10 +6,13 @@ Don't create problems for humans; instead, make problems go away.
 
 Keep the machine healthy, above all its disks: NEVER run full or huge scans, and run heavy jobs at low priority with a time limit. Know the CPU, memory and I/O load your code causes, third-party code included, and record it in the repo's `resource_usage.md`.
 
-If you track goals or make decisions, keep your context pristine: let other agents do the searching.
+NEVER read whole files, they may confuse you: read line ranges, and `rg` for what you need.
 
-🧑 Always avoid reading files in whole!! They may confuse you.
-Read line ranges and `rg` for needed info instead.
+When you track goals or make decisions, you MUST keep your context PRISTINE: any garbage in it makes you drift and decide badly.
+
+Save cost: read tokens of large models are precious, those of cheap models are not.
+
+For both, delegate heavy reading to a cheap model, preferably GPT, that first runs `getagentsmd searcher`.
 
 🤖 Run a command directly when you are sure it is quick and its output short.
 Run all other commands as `timeout_tee_head 30s COMMAND`,
@@ -44,19 +47,11 @@ State below the title of every documentation file who wrote it: `(authored by ag
 🤖 Where files go:
 - work in the task's repo, which related tasks share, plus an optional private companion repo; no new top-level directories for a task unless requested by the human, because scattered work has to be consolidated later
 - data goes in the project's git-ignored `data/`
-- never use or create `agent_scratch`; everything belongs to some project, so keep it in that repo
-- project drafts go in the project's repo; emails and similar messages go in the `email` repo, named like sent ones, with a line such as `(draft: not sent)` inside the file
 - every repo has a remote
 
 Put scratch files in your own `mktemp -d` directory.
 
 If you don't need everything in your context, compact it with `amh agent compact`.
-
-🧑 For large LLM, read tokens are precious and you want to conserve read usage.
-Try reading minimal amount necessary or ask a cheap agent to
-quote you only the part you need; prefer GPT.
-
-To find something in a large amount of material, such as documentation, code or notes, consider asking a cheap agent that first runs `getagentsmd searcher`.
 
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
 - Writing or changing instructions for agents: `getagentsmd instruction_writing.md`

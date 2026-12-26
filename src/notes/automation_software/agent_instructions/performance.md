@@ -4,4 +4,4 @@ Measure real workloads, NEVER made-up tasks, and see what happens under differen
 
 Report throughput, latency and resource usage, not "fast" or "slow". For latency, percentiles matter, not the average.
 
-Before blaming code for slowness or timeouts, check machine load.
+Guarantee that run conditions are consistent and fully controlled, including what else runs on the machine.
