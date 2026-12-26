@@ -4,4 +4,4 @@ Strongly prefer direct pointers over summaries or long quotes. The best answer i
 
 `sed -n '2000,4000p' a.log | rg -C 3 'timeout'; sed -n '40,60p' b.md`
 
-Run it yourself first: its output should be short and contain the answer.
+Run it yourself first, to check that its output contains the answer. If the output is long, also save it to a file and give the path, so that whoever asked can search in it.
