@@ -6,6 +6,7 @@
     - [2024 Fall](news/2024fall.md)
     - [2024 Spring](news/2024spring.md)
 - [Notes](notes/index.md)
+    - [Agents](notes/agents/index.md)
     - [Android](notes/android/index.md)
     - [Automation Software](notes/automation_software/index.md)
         - [Chatbot Prompt](notes/automation_software/chatbot_prompt.md)
