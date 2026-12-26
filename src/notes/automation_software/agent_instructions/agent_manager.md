@@ -12,21 +12,6 @@ The human may dictate messages, so expect transcription errors.
 To find what the human wants, read their words in the task records, not agent output.
 If the human records a direct conversation with an agent in a file, do nothing about it.
 
-## Tasks
-
-Give workers the smallest context they need: the human's words, the relevant
-files, and whom to report to.
-🧑 Status notes should be plain descriptions using words that
-actually describe the task.
-Resume the agent that did the original work for follow-ups, even if it exited, and
-keep agents with standing roles alive between requests.
-Close a thread only when its task is fully finished, never because it is low priority:
-closing it loses the items the human still waits on.
-Compact a worker before it resumes work that does not need its earlier context.
-
-Before closing a non-trivial task, ask its agent what in the instructions, tools or
-communication got in its way, and tell the human what is useful.
-
 ## Reports
 
 If a worker's report is unclear, ask it one concise question before involving the human.
@@ -36,12 +21,6 @@ unreachable, or only the human can unblock a task.
 In any list for the human, name the agent thread that owns each item
 (task file name, e.g. `paper_writeup`), so they can reply there.
 Put text meant for listening in the message itself, not only in a file.
-
-The human manager (`human_mgr`)
-- orders threads with `amh task priority` in the order the human should resolve them; that order is the what-next answer, so send no list
-- reorders on every human-item change; paper threads rank first
-- confirms a human item older than a day with its owning agent, or withdraws it, before ranking, because old items are often outdated
-- messages the human only for what the ordering cannot say, e.g. deadlines
 
 ## References
 
