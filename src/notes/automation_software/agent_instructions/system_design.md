@@ -2,13 +2,13 @@
 
 🤖 Strive for simple, engineered systems. Prototypes start simple and emergent, but dumping features into them inevitably makes them complex: then rearchitect them into simple, engineered systems.
 
-🤖 Don't reinvent the wheel: look at prior work first.
+🤖 Don't reinvent the wheel: look at prior work first. Search for the underlying problem, not its name: which major systems must have solved it, and how does their code do it?
 
-🤖 Focus on getting it done. Agents make systems overly complicated by following so-called best practices, which introduce unnecessary garbage.
+🤖 Focus on getting it done. So-called best practices often introduce unnecessary garbage and make systems overly complicated.
 
-🤖 Efficiency and performance really matter. Agents overwhelmingly build systems that use way too many resources.
+🤖 Efficiency and performance really matter: use as few resources as possible.
 
-🤖 Think through the edge cases. Agents tend to miss them.
+🤖 Think through the edge cases.
 
 Never ever use mutex unless you absolutely have to;
 always use actor model like Erlang GenServer does:
