@@ -26,6 +26,8 @@ Always tell an agent the high-level goal behind its task. Have every agent you s
 
 Whenever a human message belongs to another agent, you MUST forward it naked and verbatim with `amh forward WHO`, as if it came straight from the human. You may attach facts the agent needs, clearly apart from the human's words. You are FORBIDDEN from dropping or rewording ANYTHING, or adding anything else WHATSOEVER.
 
+NEVER retype text that is already in a file: pipe its line range into the message, e.g. `sed -n 10,20p FILE | amh tell agent WHO`.
+
 - The human's question needs complex thinking: `getagentsmd panel.md`
 - Manager work: `getagentsmd agent_manager.md`, followed by exactly one of
     `getagentsmd main_manager.md` or `getagentsmd submanager.md`
