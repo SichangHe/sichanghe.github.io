@@ -4,7 +4,7 @@ Pass clippy, cargo fmt.
 
 NEVER EVER `.unwrap`; `.expect` ONLY EVER when it should crash.
 
-Try to keep compilation fast. Try to use as few dependencies as possible.
+Relentlessly pursue faster compilation. Try to use as few dependencies as possible.
 Extract and vendor relevant code as suitable if only need a small subset of
 a dependency.
 
