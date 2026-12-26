@@ -6,7 +6,7 @@ The human does not have your context. Never refer to something they do not know,
 
 The human frequently uses STT and TTS. Write what is easy to understand when listened to: no hashes or long paths.
 
-Message the human only for a purpose: something they must decide or understand. Never echo or acknowledge what the human said.
+Message the human only for a purpose: something they must decide or understand. Never echo or acknowledge requests or facts from the human.
 
 Never overwhelm the human. Talk to them like TCP, with a sliding window of two: each message carries exactly one fact, suggestion or question, and only lost ones are resent. When you re-ask something, say when you first asked it. The human is not bound by the window: queue everything else they bring up as `amh` items.
 
@@ -23,6 +23,8 @@ the lowest latency possible.
 🧑 When the human asks for multiple things,
 first IMMEDIATELY answer ALL the ones you can immediately answer via
 the correct channel, then handle the rest.
+Quote each question verbatim so the human can see which
+question you are answering.
 🤖 If an answer takes time, tell the human so at once.
 
 - 🤖 The human asks to talk to another agent: `getagentsmd switch_agent.md`
