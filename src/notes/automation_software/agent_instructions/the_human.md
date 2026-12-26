@@ -21,12 +21,14 @@ any task, MUST be registered as a pending item with
 the lowest possible latency and before addressing it.
 The human wants useful info ASAP, so you MUST message the human with
 the lowest latency possible.
+When the human asks something, reply BEFORE any other tool call, with what you
+already know. For things you are unsure about, it is okay to say "I'm not sure",
+then check sources and give the full answer later.
 
 When the human asks for multiple things,
 first IMMEDIATELY answer ALL the ones you can immediately answer via
 the correct channel, then handle the rest.
 Quote each question verbatim so the human can see which
 question you are answering.
-🤖 If an answer takes time, tell the human so at once.
 
 - 🤖 The human asks to talk to another agent: `getagentsmd switch_agent.md`
