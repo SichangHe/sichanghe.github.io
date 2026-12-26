@@ -1,21 +1,13 @@
 # Homepage build
 (authored by agents unless marked 🧑)
 
-- build: `cargo run --release --manifest-path engine/Cargo.toml -- . _site/html`
+- build: `scripts/build.sh _site/html`, for deploys and on your own Linux machine (x86-64)
   - needs Git, full Git history, and an output directory that does not exist yet
-- `engine/`: the website generator
-  - `src/SUMMARY.md` lists the published pages and orders the sidebar; `foo.md` becomes `foo.html`, `README.md` becomes `index.html`
-    - stops and names the line, because a page would otherwise be lost: an entry that is not a link, a page outside the nested list, a part title or separator, the same page twice
-    - publishes the title alone and warns: a listed file that does not exist
-  - `{{#include PATH}}` inserts another file, also inside a line or an included file; `\{{#include PATH}}` shows the command itself
-    - other mdBook commands and a part of a file (`PATH:1:5`) are not supported: they stay in the text, with a warning
-  - warnings appear on the GitHub page of the build and never stop publishing
-  - Markdown and math: `md_render` in the `mdbook_ls` repository, pinned by commit; shared with the live preview
-  - edit time: last commit that touched the file, read in one pass per repository; symbolic links use the history of the repository they point into
-  - writes `sitemap.xml` for search engines, `site_map.html` for people, `search.json` for the search box
-  - warns about links inside the site that lead nowhere
-  - pages hidden by `src/robots.txt` stay out of `sitemap.xml` and of the list of recently edited pages
-  - `print.html` and `toc.html`, made by mdBook before, redirect to the site map
+  - look at the result: `python3 -m http.server -d _site/html`
+- the website generator has [its own repository](https://github.com/SichangHe/site_engine), with its tests and what it does with `src/SUMMARY.md`, `{{#include PATH}}` and mistakes
+  - `build.sh` downloads one fixed version and checks its SHA-256; to change the version or go back, change the two lines at its top
+  - to try an unreleased generator: `cargo run --release --manifest-path PATH_TO_SITE_ENGINE/Cargo.toml -- . _site/html`
+- warnings, e.g. about links inside the site that lead nowhere, appear on the GitHub page of the build and never stop publishing
 - `theme/`
   - `page.html`: page template, holes written `{{name}}`; `toc.js`: sidebar
   - `footers/NAME.html`: appended to every page under `src/NAME/`
