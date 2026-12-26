@@ -1,0 +1,15 @@
+$ getagentsmd core.md
+
+$ getagentsmd agent.md
+
+$ getagentsmd communication.md
+
+$ getagentsmd other_agents.md
+
+$ getagentsmd the_human.md
+
+$ getagentsmd agent_manager_core.md
+
+$ getagentsmd agent_manager.md
+
+$ getagentsmd submanager.md
