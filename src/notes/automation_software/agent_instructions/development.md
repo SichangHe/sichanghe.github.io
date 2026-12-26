@@ -49,6 +49,7 @@ simply run the scripts themselves! Avoid fakes!
 Try to run the real thing whenever possible.
 Trivial mocks and tests covered by static analysis are meaningless!!
 🤖 Tests must kill the child processes they start.
+🤖 Tests pass 100% of the time: a flaky test means the test or the code is wrong; fix it, never retry it away.
 
 Always always clean up your code, compact all of it, fix lints,
 before showing the human.
@@ -59,25 +60,6 @@ directly from files or simple commands e.g. git diff.
 Never report when standard checks passed; it is assumed by default.
 Never repeatedly run and enumerate tests, write them into a single script which
 only reports failures
-
-Never ever use mutex unless you absolutely have to;
-always use actor model like Erlang GenServer does:
-isolated actors each owns data exclusively, with sequential data access through
-messaging the actor.
-Implement type erasure for async using channel message types instead of
-interfaces/traits.
-Never ever write nested loop with complex intertwined continue/break;
-always explicitly write out state machines with clear state transitions and
-actions.
-Whenever possible and simple enough, cleanly separate IO from logic,
-have a large core made of pure functions and connect them with
-small surrounding IO/mutation code, then exploit the pure core for
-reproducibility e.g. simulation tests.
-🤖 e.g. a deterministic core plus seeded simulation tests that talk only to
-the core (TigerBeetle-style); write Verus specs for the core's rules from
-how the program should behave, not from the code.
-🤖 Tests pass 100% of the time: a flaky test means the test or the code is wrong; fix it, never retry it away.
-Exploit types to encode constraints, state transitions, etc.
 
 Keep shared terms in `docs/ubiquitous-language.md` and refer to it for how to
 think and talk.
@@ -101,6 +83,7 @@ Run each command whose description matches the current task.
     editing Python code.
 - `getagentsmd rust_coding.md`: Use when writing, reviewing, or
     editing Rust code.
+- `getagentsmd system_design.md`: How to design systems.
 - `getagentsmd software_system_design_values.md`: Principal values for
     systems design and reviewing systems, overkill for ad hoc scripts.
 - `getagentsmd sql_coding.md`: Use when writing, reviewing, or editing SQL.
