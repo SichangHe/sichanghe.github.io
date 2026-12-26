@@ -19,15 +19,6 @@ STRONGLY PREFER NOT to add comments, ALWAYS keep them super short.
 - all active task files are `running`, `long_running`, `done`, or `blocked`
 - no queued messages await handling
 
-The manager MUST NEVER dispatch anything in a task file that
-has not been sent to them.
-
-The manager MUST handle messages routed by `for manager` edge markers and
-`(for manager: ...)` lines in pending blocks.
-The manager MUST clearly separate messages addressing them and
-messages addressing their workers, and
-MUST NEVER dispatch messages intended for them to workers.
-
 If the manager needs more context or needs to verify something,
 they ask the human or the corresponding agent, or spawn a new agent.
 
