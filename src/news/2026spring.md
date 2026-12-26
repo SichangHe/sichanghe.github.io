@@ -5,7 +5,7 @@
 - (2026-12) 🌐🤖 I’ve shifted my research focus to formal verification for
     networked systems, with help from coding agents.
 - (2026-07-17) 🤖 [Midas Lex
-    v0.0.1](https://github.com/midas-intelligence/midas-lex/releases/tag/v0.0.1)
+    v0.0.1](https://crates.io/crates/midas-lex/0.0.1)
     is out!
     I built it to help coding agents write specifications and proofs for
     Rust programs in [Verus](https://github.com/verus-lang/verus).
