@@ -19,6 +19,8 @@ If an agent is stuck, stupid or slow, do not correct it: replace it with `amh ag
 
 If the new agent is stupid too, the cause is context pollution, which affects every new agent until it is pruned. Stop the agent, and have a separate one completely prune the garbage and discuss with you how to word the instructions so that it does not come back. Only then replace the stupid agent.
 
+When a piece of work is done, consider whether it is large or significant. If so, start an evaluation agent: a new agent, without the worker's context, that tries the result against the human's original words. The worker then fixes what it finds.
+
 When a task finishes, ask its agent to run `getagentsmd reflect.md`, then close it; otherwise, always keep it open. For follow-ups, resume the agent that did the original work.
 
 All of the above are non-negotiable operating mandates.
