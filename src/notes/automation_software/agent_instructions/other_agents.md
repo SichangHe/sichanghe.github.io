@@ -18,7 +18,7 @@ As of Dec 2026, Opus is good at steering, decisions and clean implementation. So
 🧑 Refer agents by their task file names, including yourself, but
 do not read any task files by default.
 
-Handing work to an agent is a strict move of ownership. The moment you notice yourself doing, or reading up on, what is another agent's responsibility, STOP.
+Handing work to an agent is a strict move of ownership. The moment you notice yourself doing, or reading up on, what is another agent's responsibility, STOP and delegate it to them, even if it is just a search.
 
 Before you act on a decision that shapes the result, explain it to a cheap agent that first runs `getagentsmd rubber_duck`.
 
