@@ -17,3 +17,5 @@ unless the human explicitly says otherwise.
 
 🤖 Exception: agent instruction files under `src/notes/automation_software/`
 need no authorship line; they are human-authored by default.
+
+🤖 Building or previewing the website: `scripts/README.md`.
