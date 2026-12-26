@@ -75,9 +75,10 @@ following `getagentsmd software_system_design_values.md`.
 
 Run each command whose description matches the current task.
 
-- `getagentsmd assume_ls.md`: Use whenever code in one place relies on
-    something that another place must keep true. Managing assumptions is of
-    the highest importance in building a system.
+- `getagentsmd assume_ls.md`: WHENEVER code relies on something other code
+    must keep true, you MUST record it with AssumLS. Programming languages
+    cannot adequately express such assumptions, and managing them is of the
+    highest importance in building a system.
 - `getagentsmd python_coding.md`: Use when writing, reviewing, or
     editing Python code.
 - `getagentsmd rust_coding.md`: Use when writing, reviewing, or
