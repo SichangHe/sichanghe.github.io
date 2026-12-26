@@ -44,9 +44,9 @@ see how it has been done in the codebase.
 Thoroughly review all relevant code and
 documentation before writing any new code.
 
-Before you test, understand what the code is for: what must it do for whoever uses it? Testing means showing that it ACTUALLY does that.
-Run the real thing the way it will be used, with real inputs, from start to end, and check the result its user cares about. Keep that as a **realistic** test; for one-off scripts, simply running them is enough.
-Toy tests, mocks, and tests of what static analysis covers are pointless TDD habits: they pass while the code fails at its purpose.
+Testing means showing that the code ACTUALLY does what it is for, so understand that first.
+Run the real thing as it will be used, with real inputs, from start to end.
+Toy tests, mocks, and tests of what static analysis covers are POINTLESS.
 🤖 Tests must kill the child processes they start.
 🤖 Tests pass 100% of the time: a flaky test means the test or the code is wrong; fix it, never retry it away.
 
