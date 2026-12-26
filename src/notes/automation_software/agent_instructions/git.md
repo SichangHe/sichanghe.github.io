@@ -1,4 +1,4 @@
-(authored by human unless marked 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 If asked to git commit, use sane&minimal&atomic conventional message.
 ALWAYS commit ALL your changes and ONLY yours. Batch small changes.

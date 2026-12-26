@@ -1,4 +1,4 @@
-(authored by human unless marked 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 🤖 Strive for simple, engineered systems. Prototypes start simple and emergent, but dumping features into them inevitably makes them complex: then rearchitect them into simple, engineered systems.
 

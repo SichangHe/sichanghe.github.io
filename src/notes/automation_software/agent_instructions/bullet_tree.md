@@ -1,4 +1,4 @@
-(authored by human)
+<!-- authored by human -->
 
 Minimal Bullet Tree: No capitalization, including for beginning of sentences,
 unless for words that should always be capitalized e.g. proper nouns.

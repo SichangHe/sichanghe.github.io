@@ -1,4 +1,4 @@
-(authored by human)
+<!-- authored by human -->
 
 Clearly link every claim to its source.
 

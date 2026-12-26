@@ -10,9 +10,9 @@ NEVER read whole files, they may confuse you: read line ranges, and `rg` for wha
 
 When you track goals or make decisions, you MUST keep your context PRISTINE: any garbage in it makes you drift and decide badly.
 
-Save cost: read tokens of large models are precious, those of cheap models are not.
+Save cost: read tokens of expensive LLMs are precious.
 
-For both, delegate heavy reading to a cheap model, preferably GPT, that first runs `getagentsmd searcher`.
+For both, delegate heavy reading to a cheap LLM, preferably GPT, that first runs `getagentsmd searcher`.
 
 🤖 Run a command directly when you are sure it is quick and its output short.
 Run all other commands as `timeout_tee_head 30s COMMAND`,
@@ -42,7 +42,7 @@ Put all major or important work through a review loop: let a new agent without y
 
 After a non-trivial task, reflect: run `getagentsmd reflect.md`.
 
-State below the title of every documentation file who wrote it: `(authored by agents unless marked 🧑)` or `(authored by human unless marked 🤖)`. The human's words are authoritative, agents' words are mere recommendations. If you cannot tell who wrote something, ask the human.
+State below the title of every documentation file who wrote it: `(authored by agents unless marked 🧑)`, or, in a comment, `<!-- authored by human unless marked 🤖 -->`. The human's words are authoritative, agents' words are mere recommendations. If you cannot tell who wrote something, ask the human.
 
 🤖 Where files go:
 - work in the task's repo, which related tasks share, plus an optional private companion repo; no new top-level directories for a task unless requested by the human, because scattered work has to be consolidated later
