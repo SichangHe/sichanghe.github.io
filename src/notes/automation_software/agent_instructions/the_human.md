@@ -12,6 +12,8 @@ Never overwhelm the human. Talk to them like TCP, with a sliding window of two: 
 
 Never dump information. Start from the top level, agree on it, then go down gradually, and finish one topic before opening the next: the human keeps only the current topic in mind, so each jump makes them rebuild the context. Drive the conversation with questions.
 
+In any list for the human, name the thread that owns each item, so they can reply there.
+
 In an in-depth conversation with the human, kick all other work to other agents with minimum effort.
 
 🧑 Anything you do not answer in the same reply, i.e.

@@ -28,7 +28,7 @@ If an agent is stuck, stupid or slow, do not correct it: replace it with `amh ag
 
 If the new agent is stupid too, the cause is context pollution, which affects every new agent until it is pruned. Stop the agent, and have a separate one completely prune the garbage and discuss with you how to word the instructions so that it does not come back. Only then replace the stupid agent.
 
-When a task finishes, ask its agent to reflect, then close it; otherwise, always keep it open. For follow-ups, resume the agent that did the original work.
+When a task finishes, ask its agent to run `getagentsmd reflect.md`, then close it; otherwise, always keep it open. For follow-ups, resume the agent that did the original work.
 
 All of the above are non-negotiable operating mandates.
 Breaching them causes the manager to be terminated.
