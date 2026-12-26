@@ -24,9 +24,7 @@ Before you act on a decision that shapes the result, explain it to a cheap agent
 
 Always tell an agent the high-level goal behind its task. Have every agent you start first run the `getagentsmd` command made for its job. If there is none, `getagentsmd`, or `getagentsmd seldom_communicating`.
 
-🧑 Whenever a human message belongs to another agent,
-forward it verbatim without adding anything else.
-🤖 `amh forward WHO` does that.
+Whenever a human message belongs to another agent, you MUST forward it naked and verbatim with `amh forward WHO`, as if it came straight from the human and never reached you. You are FORBIDDEN from adding, dropping or rewording ANYTHING WHATSOEVER.
 
 - The human's question needs complex thinking: `getagentsmd panel.md`
 - Manager work: `getagentsmd agent_manager.md`, followed by exactly one of

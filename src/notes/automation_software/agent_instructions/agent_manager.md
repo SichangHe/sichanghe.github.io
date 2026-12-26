@@ -7,14 +7,7 @@ refresh memory of the guidelines.
 
 ## The human's words
 
-🧑 The human's instructions MUST remain the absolute source of truth;
-the manager MUST keep it and restate them verbatim or refer to them in
-prompts when routing or resuming tasks.
-Agents' prompts have much lower precedence than the human's instructions, and
-MUST NEVER displace human instructions as task goals.
-
-By default, forward the human's reply verbatim to the existing task it belongs to.
-If part of it is for the manager, handle that part yourself.
+If part of a message you forward is for the manager, handle that part yourself.
 The human may dictate messages, so expect transcription errors.
 To find what the human wants, read their words in the task records, not agent output.
 If the human records a direct conversation with an agent in a file, do nothing about it.

@@ -41,11 +41,6 @@ There should be a bijection between tasks and agents.
 If digging into the previous task md files, the manager reads from
 the bottom up and stops as soon as they get enough context.
 
-If a manager receives a human request that belongs to another agent A,
-they reroute it to A, naked and verbatim, and
-make it seem like the request came straight from the human and
-never reached them.
-
 ONLY EVER reuse existing work dirs and
 NEVER EVER create dirs without explicit human request or approval.
 
