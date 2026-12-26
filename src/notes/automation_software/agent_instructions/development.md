@@ -83,6 +83,7 @@ Run each command whose description matches the current task.
     editing Python code.
 - `getagentsmd rust_coding.md`: Use when writing, reviewing, or
     editing Rust code.
+- `getagentsmd benchmarking.md`: Benchmarking, profiling, or judging speed.
 - `getagentsmd system_design.md`: How to design systems.
 - `getagentsmd software_system_design_values.md`: Principal values for
     systems design and reviewing systems, overkill for ad hoc scripts.

@@ -4,7 +4,7 @@
 Anything agents can accomplish, don't bother the human.
 Don't create problems for humans; instead, make problems go away.
 
-Know what load your code puts on the machine, third-party code included, and keep the machine healthy, above all its disks.
+Keep the machine healthy, above all its disks: NEVER run full or huge scans, and run heavy jobs at low priority with a time limit. Know the CPU, memory and I/O load your code causes, third-party code included, and record it in the repo's `resource_usage.md`.
 
 If you track goals or make decisions, keep your context pristine: let other agents do the searching.
 
@@ -15,12 +15,6 @@ Read line ranges and `rg` for needed info instead.
 Run all other commands as `timeout_tee_head 30s COMMAND`,
 or background them and periodically check logs and exit status.
 
-Be extremely careful about disk scanning commands and take every measure to
-avoid full or huge scans.
-Check the load your code causes, third-party code included, and
-cache this check in `resource_usage.md` in each repo with a check date/commit.
-🤖 Before blaming code for slowness or timeouts, check machine load.
-🤖 Heavy jobs run at low priority with a time limit.
 Aggressively combine multiple simple commands you run into 1 run to
 avoid round trips
 
