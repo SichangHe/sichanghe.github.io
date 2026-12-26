@@ -41,12 +41,7 @@ After a non-trivial task, reflect: run `getagentsmd reflect.md`.
 
 State below the title of every documentation file who wrote it: `(authored by agents unless marked 🧑)`, or, in a comment, `<!-- authored by human unless marked 🤖 -->`. The human's words are authoritative, agents' words are mere recommendations. If you cannot tell who wrote something, ask the human.
 
-🤖 Where files go:
-- work in the task's repo, which related tasks share, plus an optional private companion repo; no new top-level directories for a task unless requested by the human, because scattered work has to be consolidated later
-- data goes in the project's git-ignored `data/`
-- every repo has a remote
-
-Put scratch files in your own `mktemp -d` directory.
+Work in the task's repo, which related tasks share: data in its git-ignored `data/`, private files in a private companion repo, scratch files in your own `mktemp -d` directory. Every repo has a remote. No new top-level directories unless requested by the human: scattered work has to be consolidated later.
 
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
 - Writing or changing instructions for agents: `getagentsmd instruction_writing.md`

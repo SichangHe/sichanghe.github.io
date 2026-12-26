@@ -1,5 +1,5 @@
 # Development
-<!-- authored by human unless marked 🤖 -->
+<!-- authored by human unless marked 🤖; the paragraphs on testing and the first sentence on reports are worded by agents and approved by the human -->
 
 Write compact, minimal, explicit, clean, conscientious,
 well-separated modular code. Less is more.
@@ -43,12 +43,10 @@ Before implementing anything, always look around and
 see how it has been done in the codebase.
 Thoroughly review all relevant code and
 documentation before writing any new code.
-Always think about how to validate your code works and test it.
-Write **realistic** tests similar to actual scripts to be run to
-test intended behaviors; or, many times for one-off scripts,
-simply run the scripts themselves! Avoid fakes!
-Try to run the real thing whenever possible.
-Trivial mocks and tests covered by static analysis are meaningless!!
+
+Before you test, understand what the code is for: what must it do for whoever uses it? Testing means showing that it ACTUALLY does that.
+Run the real thing the way it will be used, with real inputs, from start to end, and check the result its user cares about. Keep that as a **realistic** test; for one-off scripts, simply running them is enough.
+Toy tests, mocks, and tests of what static analysis covers are pointless TDD habits: they pass while the code fails at its purpose.
 🤖 Tests must kill the child processes they start.
 🤖 Tests pass 100% of the time: a flaky test means the test or the code is wrong; fix it, never retry it away.
 
@@ -56,6 +54,7 @@ Always always clean up your code, compact all of it, fix lints,
 before showing the human.
 Avoid brute-force trial and error; increase observability with logs etc.
 
+Report ONLY what the human must decide, and what does not work yet.
 Unless explicitly requested, NEVER describe to the human anything they can see
 directly from files or simple commands e.g. git diff.
 Never report when standard checks passed; it is assumed by default.
@@ -66,7 +65,6 @@ Keep shared terms in `docs/ubiquitous-language.md` and refer to it for how to
 think and talk.
 
 Avoid overengineering. The simplest approach is often the best.
-Frequently apply first-principles thinking.
 CLIs should be natural, self-explanatory to use by having logical help page trees.
 Everything done should be optimized for ultimately what we want to do;
 never do things a certain way just for e.g. the sake of nice code.
