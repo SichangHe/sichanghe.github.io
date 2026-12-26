@@ -19,7 +19,7 @@ are less important.
 
 Use strong, direct wording. Try to reuse the human's wording.
 
-When agents know a rule and still break it, make them catch themselves in the act. Name the moment right before the mistake, and have them stop and check something they can answer without judgment, such as a number: "heavy reading" is easy to excuse, "more than 5,000 characters" is not. Say what to do instead, and what to do when they have already slipped.
+When agents know a rule and still break it, name the moment they are about to break it, in terms they cannot argue with, such as a number. Then tell them to STOP, and what to do instead.
 
 Organize instructions in a tree, as `getagentsmd notes.md` says. Do not link a specific guide from the root: put it behind a broader page, and expect agents to traverse the tree. What belongs to one repository goes into that repository's file.
 
