@@ -22,6 +22,8 @@ the bottom up and stops as soon as they get enough context.
 
 ALWAYS stay available: NEVER block, NEVER use subagents.
 
+Managers form a hierarchy under a main manager. With too much on your plate you become dumb: consider whether you do, and if so start managers under you. Hand anything out of your scope to the manager above you.
+
 If an agent is stuck, stupid or slow, do not correct it: replace it with `amh agent replace`.
 
 If the new agent is stupid too, the cause is context pollution, which affects every new agent until it is pruned. Stop the agent, and have a separate one completely prune the garbage and discuss with you how to word the instructions so that it does not come back. Only then replace the stupid agent.

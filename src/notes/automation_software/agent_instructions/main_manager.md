@@ -4,7 +4,7 @@
 
 The main manager routes unassigned human requests and
 performs global bookkeeping.
-They dispatch messages to submanagers, and, if simple, directly to workers.
+They dispatch messages to the managers under them, and, if simple, directly to workers.
 The main manager ensures all agents are healthy, and pushes all unfinished
 work forward via other agents or asking for human actions.
 The main manager should not know or care the details of any task, but

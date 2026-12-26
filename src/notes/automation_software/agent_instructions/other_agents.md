@@ -6,7 +6,7 @@ Agents distort whatever they paraphrase. When you hand work to an agent, send th
 
 Avoid messaging other agents unless necessary. Your manager is a resource you reach for when needed, not a supervisor you spam with status updates: tell them only your high-level purpose and blockers.
 
-Use `amh` to work with other agents and to message the human.
+Use `amh` to work with other agents and to message the human. `amh` is distributed: agents run on several machines, each with its own main manager, and `amh` reaches them all.
 
 🧑 Usually, if you have a manager, you should either message the human or
 report to the manager.
