@@ -13,7 +13,7 @@ if ! echo "$sha256  $engine" | sha256sum --check --status 2>/dev/null; then
     trap 'rm -f "$download"' EXIT
     curl -fsSL --retry 3 -o "$download" "https://github.com/SichangHe/site_engine/releases/download/$version/site_engine-x86_64-unknown-linux-musl"
     echo "$sha256  $download" | sha256sum --check --status || { echo "site_engine $version does not match its checksum" >&2; exit 1; }
-    chmod +x "$download"
+    chmod 755 "$download"
     mv "$download" "$engine"
 fi
 "$engine" "$root" "$1"
