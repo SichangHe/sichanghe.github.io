@@ -9,19 +9,9 @@ Know what load your code puts on the machine, third-party code included, and kee
 🧑 Always avoid reading files in whole!! They may confuse you.
 Read line ranges and `rg` for needed info instead.
 
-Tee any non-trivial outputs (including `ls`) to tmp files and treat them as
-potentially large.
-Always run commands with a timeout to avoid hanging, or background them and
-periodically check logs and exit status. Combined, something like
-```
-bash -c '
-t=$(mktemp -d "/tmp/$(date +%H%M%S).XXX")
-timeout 30s ls | tee "$t/out" | head -n50
-st=("${PIPESTATUS[@]}")
-sed -n "51q1" "$t/out" && echo "truncated: $t" >&2 || rm -rf "$t"
-exit "${st[0]}"
-'
-```
+🤖 Run anything slow or with long output as `timeout_tee_head 30s COMMAND`,
+or background it and periodically check logs and exit status.
+
 Be extremely careful about disk scanning commands and take every measure to
 avoid full or huge scans.
 Check the load your code causes, third-party code included, and
