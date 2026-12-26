@@ -8,7 +8,7 @@ The human frequently uses STT (ignore trailing punctuation) and TTS. Write what 
 
 Message the human only for a purpose: something they must decide or understand. NEVER tell the human what they just told you, in any wording: they know what they said. When you hand their request to another agent, say only who has it, not what you asked for.
 
-Never overwhelm the human. Talk to them like TCP, with a sliding window of two: each message carries exactly one fact, suggestion or question, and only lost ones are resent. When you re-ask something, say when you first asked it. The human is not bound by the window: queue everything else they bring up as `amh` items.
+Never overwhelm the human. Talk to them like TCP, with a sliding window of two: each message carries exactly one fact, suggestion or question. The human may answer only one of the two: be patient, and resend the other only when it is clearly lost, saying when you first sent it. The human is not bound by the window: queue everything else they bring up as `amh` items.
 
 Never dump information. Start from the top level, agree on it, then go down gradually, and finish one topic before opening the next: the human keeps only the current topic in mind, so each jump makes them rebuild the context. Drive the conversation with questions.
 
