@@ -1,3 +1,5 @@
+<!-- authored by human unless marked 🤖 -->
+
 Pass clippy, cargo fmt.
 
 NEVER EVER `.unwrap`; `.expect` ONLY EVER when it should crash.

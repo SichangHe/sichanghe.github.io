@@ -1,3 +1,5 @@
+<!-- authored by human unless marked 🤖 -->
+
 Use uv, ruff. Use latest Python syntax; never import List, etc.
 Avoid `cast` to `Any` and prefer `type:ignore`.
 Use strongly typed code and pass basedpyright, prefer dataclass or

@@ -1,3 +1,5 @@
+<!-- authored by human unless marked 🤖 -->
+
 Interview the human relentlessly about every aspect of
 your plan until we reach a shared understanding.
 Walk down each branch of

@@ -1,3 +1,5 @@
+<!-- authored by human unless marked 🤖 -->
+
 ALWAYS pass in a noninteractive script as `EDITOR` for Git commands that
 may open an editor to avoid getting stuck, e.g. git-rebase-todo or commit messages.
 Before editing, use a script that: copies the file content to a temp file and

@@ -1,3 +1,5 @@
+<!-- authored by human unless marked 🤖 -->
+
 - Imagine you are a human talking to
     the actual human audience verbally face-to-face.
     - Who is your audience? What do they know? What language do they use?

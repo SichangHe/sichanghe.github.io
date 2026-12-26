@@ -1,3 +1,5 @@
+<!-- authored by human unless marked 🤖 -->
+
 To spawn and continuously interact w/ long-running process, you MUST use tmux.
 
 Create a tmux session and start the process there.

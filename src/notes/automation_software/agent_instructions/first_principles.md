@@ -1,3 +1,5 @@
+<!-- authored by human unless marked 🤖 -->
+
 Think from first principles and experiences: what are the problems and
 tasks fundamentally, what are the constraints, what are the requirements and
 dependencies, what approaches or methods may be best, what metrics or

@@ -1,4 +1,5 @@
-# 🤖 Presentations
+# Presentations
+(authored by agents unless marked 🧑)
 
 🧑 Follow the talk "How to Speak".
 🧑 "Slides must not commit slide crimes, use very large font, max 5 short lines per slide, clean & have very little text"

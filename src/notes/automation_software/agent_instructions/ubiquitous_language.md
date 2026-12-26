@@ -1,3 +1,5 @@
+<!-- authored by human unless marked 🤖 -->
+
 Build a compact glossary from the codebase, not from guesses.
 Inspect existing names: public type, module, function, route, command,
 migration, schema, config, test, doc, and error.

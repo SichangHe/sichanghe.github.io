@@ -1,3 +1,5 @@
+<!-- authored by human unless marked 🤖 -->
+
 Think about how the system does or does not reflect the following values, and
 optimize for them.
 

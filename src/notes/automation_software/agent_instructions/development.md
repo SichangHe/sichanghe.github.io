@@ -1,4 +1,5 @@
 # Development
+<!-- authored by human unless marked 🤖 -->
 
 Write compact, minimal, explicit, clean, conscientious,
 well-separated modular code. Less is more.

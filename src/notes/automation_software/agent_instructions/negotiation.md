@@ -1,4 +1,5 @@
-# 🤖 Negotiation (agents negotiating with others for the human)
+# Negotiation (agents negotiating with others for the human)
+(authored by agents unless marked 🧑)
 
 🧑 Use psychology and negotiation skill; learn from "Never Split the Difference".
 

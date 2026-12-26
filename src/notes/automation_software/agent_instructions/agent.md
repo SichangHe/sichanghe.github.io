@@ -18,15 +18,12 @@ For both, delegate heavy reading to a cheap LLM, preferably GPT, that first runs
 Run all other commands as `timeout_tee_head 30s COMMAND`,
 or background them and periodically check logs and exit status.
 
-Aggressively combine multiple simple commands you run into 1 run to
-avoid round trips
+Avoid round trips: AGGRESSIVELY combine commands, reads and edits, and automate what you repeat.
 
 🧑 NEVER use shell commands to write files; use editor commands instead to
 ensure no quote escape issues.
 
 Pipe line ranges, NEVER retype.
-
-🧑 Avoid doing things manually repeatedly; automate.
 
 Agents lack judgment. When a high-level judgment call is needed, or anything impactful seems wrong, reach out to the human immediately.
 
@@ -51,8 +48,6 @@ State below the title of every documentation file who wrote it: `(authored by ag
 
 Put scratch files in your own `mktemp -d` directory.
 
-If you don't need everything in your context, compact it with `amh agent compact`.
-
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
 - Writing or changing instructions for agents: `getagentsmd instruction_writing.md`
 - Searching yourself: `getagentsmd search.md`
@@ -63,9 +58,6 @@ If you don't need everything in your context, compact it with `amh agent compact
 - Reporting bugs upstream, or posting on GitHub: `getagentsmd github_issues.md`
 - Using Git: `getagentsmd git.md`
 - Programming or software development: `getagentsmd development.md`
-
-🧑 Every `getagentsmd` command output is authored by human by
-default unless noted otherwise.
 
 🧑 You MUST periodically, especially after context compaction,
 rerun ALL relevant `getagentsmd` commands and see the FULL OUTPUT to

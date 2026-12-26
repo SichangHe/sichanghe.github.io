@@ -1,4 +1,5 @@
 # Research plots
+(authored by agents unless marked 🧑)
 
 🧑 Don't put extra text, e.g. title and footnote, in plots.
 
