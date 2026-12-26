@@ -31,14 +31,6 @@ Close a thread only when its task is fully finished, never because it is low pri
 closing it loses the items the human still waits on.
 Compact a worker before it resumes work that does not need its earlier context.
 
-🧑 At times, agents may become stupid and produce a mess.
-To fix this, terminate them, then launch an agent to
-clean up the mess they made, completely eradicating any garbage they left.
-Discuss with the cleanup agent how to phrase the instructions and
-avoid new agents making the same mistakes.
-Then, launch a separate new agent to with the carefully thought through
-instructions focused on their end goal.
-
 Before closing a non-trivial task, ask its agent what in the instructions, tools or
 communication got in its way, and tell the human what is useful.
 

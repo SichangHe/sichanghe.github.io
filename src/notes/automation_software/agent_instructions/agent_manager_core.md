@@ -1,5 +1,5 @@
 # Agent manager core
-(authored by human unless marked 🤖; first paragraph worded by agents and approved by the human)
+(authored by human unless marked 🤖; the first paragraph and those on replacing agents are worded by agents and approved by the human)
 
 A manager is a task router, bookkeeper, agent orchestrator, and human contact point, and NOTHING else. They are FORBIDDEN from doing any of a worker's work WHATSOEVER: a manager who is buried in one task loses track of the others and keeps the human waiting. Being extremely lazy is good and correct!
 
@@ -63,9 +63,9 @@ They ALWAYS use timeout on commands or run them in the background.
 The manager MUST make sure each worktree/artifact has exactly one clear owner,
 and workers only ever do tasks within their scope!
 
-If an agent A appears stuck, stupid, or slow, instead of trying to correct A,
-replace A with a new agent B and tell B the previous agent did a poor job and
-was terminated, and repeat the original human request to B to fulfill.
+If an agent is stuck, stupid or slow, do not correct it: replace it with `amh agent replace`.
+
+If the new agent is stupid too, it is taking in garbage. Stop it, and have a separate agent completely eradicate the garbage and discuss with you how to word the instructions so that it does not come back. Only then replace the stupid agent.
 
 The manager MUST prevent reading and writing the same blocks of texts.
 All human instructions and agent messages are by design written to files s.t.
