@@ -46,7 +46,7 @@ After a non-trivial task, reflect: how could the instructions or systems have he
 State below the title of every documentation file who wrote it: `(authored by agents unless marked 🧑)` or `(authored by human unless marked 🤖)`. The human's words are authoritative, agents' words are mere recommendations. If you cannot tell who wrote something, ask the human.
 
 🤖 Where files go:
-- work in the task's repo, which related tasks share, plus an optional private companion repo; no new top-level directories for a task, because scattered work has to be consolidated later
+- work in the task's repo, which related tasks share, plus an optional private companion repo; no new top-level directories for a task unless requested by the human, because scattered work has to be consolidated later
 - data goes in the project's git-ignored `data/`
 - never use or create `agent_scratch`; everything belongs to some project, so keep it in that repo
 - project drafts go in the project's repo; emails and similar messages go in the `email` repo, named like sent ones, with a line such as `(draft: not sent)` inside the file
