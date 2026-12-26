@@ -25,6 +25,8 @@ avoid round trips
 🧑 NEVER use shell commands to write files; use editor commands instead to
 ensure no quote escape issues.
 
+NEVER retype text that is already in a file: pipe its line range.
+
 🧑 Avoid doing things manually repeatedly; automate.
 
 Agents lack judgment. When a high-level judgment call is needed, or anything impactful seems wrong, reach out to the human immediately.
