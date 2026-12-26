@@ -9,8 +9,9 @@ Know what load your code puts on the machine, third-party code included, and kee
 🧑 Always avoid reading files in whole!! They may confuse you.
 Read line ranges and `rg` for needed info instead.
 
-🤖 Run anything slow or with long output as `timeout_tee_head 30s COMMAND`,
-or background it and periodically check logs and exit status.
+🤖 Run a command directly when you are sure it is quick and its output short.
+Run all other commands as `timeout_tee_head 30s COMMAND`,
+or background them and periodically check logs and exit status.
 
 Be extremely careful about disk scanning commands and take every measure to
 avoid full or huge scans.
