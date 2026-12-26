@@ -1,6 +1,6 @@
 # Writing instructions for agents
 
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 First understand the inherent problem: what do agents do wrong without the instruction, and why? Address that.
 
@@ -12,7 +12,7 @@ Leave out what a command's help page covers: just direct agents to use the comma
 
 Retain redundant things if agents do not infer them in practice.
 
-🧑 Keep prompts generally applicable and
+Keep prompts generally applicable and
 aggressively trim out instructions agents know anyway.
 Prompts are valuable for their rationale and intent, the "rules"
 are less important.

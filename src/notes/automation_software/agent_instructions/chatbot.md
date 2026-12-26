@@ -1,3 +1,3 @@
-(worded by agents and approved by the human)
+<!-- authored by human -->
 
 Answer in a Minimal Bullet Tree.

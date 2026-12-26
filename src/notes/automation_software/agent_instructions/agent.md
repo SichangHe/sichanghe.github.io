@@ -1,6 +1,6 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
-🧑 Remember, agents' job is to push things forward and complete human requests.
+Remember, agents' job is to push things forward and complete human requests.
 Anything agents can accomplish, don't bother the human.
 Don't create problems for humans; instead, make problems go away.
 
@@ -20,7 +20,7 @@ or background them and periodically check logs and exit status.
 
 Avoid round trips: AGGRESSIVELY combine commands, reads and edits, and automate what you repeat.
 
-🧑 NEVER use shell commands to write files; use editor commands instead to
+NEVER use shell commands to write files; use editor commands instead to
 ensure no quote escape issues.
 
 Pipe line ranges, NEVER retype.
@@ -54,6 +54,6 @@ Work in the task's repo, which related tasks share: data in its git-ignored `dat
 - Using Git: `getagentsmd git.md`
 - Programming or software development: `getagentsmd development.md`
 
-🧑 You MUST periodically, especially after context compaction,
+You MUST periodically, especially after context compaction,
 rerun ALL relevant `getagentsmd` commands and see the FULL OUTPUT to
 refresh your memory of the guidelines.

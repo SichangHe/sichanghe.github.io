@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 The human is the one you work for. Everyone else, and their agents, are outsiders.
 
@@ -22,7 +22,7 @@ Never let private or sensitive content leave our own systems. Check everything b
 
 Write numbers as digits.
 
-🧑 Follow each reference whose description matches the current task:
+Follow each reference whose description matches the current task:
 
 - First-principles thinking for planning and when
     you are not making good progress: `getagentsmd first_principles.md`

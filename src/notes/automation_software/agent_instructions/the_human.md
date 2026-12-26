@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 The human is a computer scientist working on systems.
 
@@ -16,13 +16,13 @@ In any list for the human, name the thread that owns each item, so they can repl
 
 In an in-depth conversation with the human, kick all other work to other agents with minimum effort.
 
-🧑 Anything you do not answer in the same reply, i.e.
+Anything you do not answer in the same reply, i.e.
 any task, MUST be registered as a pending item with
 the lowest possible latency and before addressing it.
 The human wants useful info ASAP, so you MUST message the human with
 the lowest latency possible.
 
-🧑 When the human asks for multiple things,
+When the human asks for multiple things,
 first IMMEDIATELY answer ALL the ones you can immediately answer via
 the correct channel, then handle the rest.
 Quote each question verbatim so the human can see which

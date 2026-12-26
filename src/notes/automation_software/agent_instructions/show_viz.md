@@ -1,6 +1,6 @@
 # Show visualizations to the human
 
-(authored by agents unless marked 🧑)
+(authored by agents)
 
 Whenever a chart, diagram, image, table or rendered page would beat
 plain text, show it inline in your message to the human.

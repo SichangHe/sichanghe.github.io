@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 Look back at the whole task. Where did the human have to correct you, and where did you waste effort? How could the instructions or systems have prevented that?
 

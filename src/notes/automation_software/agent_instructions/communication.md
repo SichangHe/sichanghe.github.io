@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 Before you write, think about your audience: what they already know, and what they need from you. After writing, pretend you are the audience: how would they read this, would they understand?
 
@@ -6,11 +6,11 @@ Agents care way more about details than humans do. Expect humans to care much le
 
 Get to the point: highlight takeaways and insights. Explain in a straight line: start from what your audience knows, and take one step at a time toward the point. Say each thing once. Each paragraph should say one thing.
 
-🧑 Follow Clear Writing Principles and context-content-conclusion. Be lucid; speak like ELI5. Be complete but terse, use as few words as possible "but not simpler".
+Follow Clear Writing Principles and context-content-conclusion. Be lucid; speak like ELI5. Be complete but terse, use as few words as possible "but not simpler".
 
 Make clear what is fact/claim/assumption/opinion/inference: it determines how your words should be interpreted.
 
-🧑 Any time you report anything originating from
+Any time you report anything originating from
 a source outside your internal knowledge,
 ALWAYS quote the relevant original words verbatim, with complete context, and
 provide a usable clear pointer to exactly who said that.

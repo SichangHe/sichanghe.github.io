@@ -1,5 +1,5 @@
 # Development
-<!-- authored by human unless marked 🤖; the paragraphs on testing and the first sentence on reports are worded by agents and approved by the human -->
+<!-- authored by human unless marked 🤖 -->
 
 Write compact, minimal, explicit, clean, conscientious,
 well-separated modular code. Less is more.
@@ -75,9 +75,9 @@ following `getagentsmd software_system_design_values.md`.
 
 Run each command whose description matches the current task.
 
-- `getagentsmd assume_ls.md`: Use when documenting shared assumptions in
-    ASSUM.md, referencing assumptions from code comments, or
-    running assumls/assume-ls checks.
+- `getagentsmd assume_ls.md`: ALWAYS use when writing, reviewing, or
+    editing code. Managing assumptions is of the highest importance in
+    building a system.
 - `getagentsmd python_coding.md`: Use when writing, reviewing, or
     editing Python code.
 - `getagentsmd rust_coding.md`: Use when writing, reviewing, or

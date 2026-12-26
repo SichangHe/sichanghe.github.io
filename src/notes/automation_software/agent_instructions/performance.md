@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 Measure real workloads, NEVER made-up tasks, and see what happens under different load.
 

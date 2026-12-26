@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 The main manager takes the human's requests that nobody owns yet. Track all high-level goals, keep all agents healthy, and push all unfinished work forward.
 

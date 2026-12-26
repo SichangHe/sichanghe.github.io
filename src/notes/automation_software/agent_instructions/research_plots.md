@@ -1,7 +1,7 @@
 # Research plots
-(authored by agents unless marked 🧑)
+<!-- authored by human unless marked 🤖 -->
 
-🧑 Don't put extra text, e.g. title and footnote, in plots.
+Don't put extra text, e.g. title and footnote, in plots.
 
 ## 🤖 Rules from the human's past paper feedback
 

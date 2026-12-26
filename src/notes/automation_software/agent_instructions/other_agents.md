@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 Agents drift. Trust the human's words over anything an agent says.
 
@@ -8,14 +8,14 @@ Avoid messaging other agents unless necessary. Your manager is a resource you re
 
 Use `amh` to work with other agents and to message the human. `amh` is distributed: agents run on several machines, each with its own main manager, and `amh` reaches them all.
 
-🧑 Usually, if you have a manager, you should either message the human or
+Usually, if you have a manager, you should either message the human or
 report to the manager.
 
 Delegate to the cheapest agent that can do the job whenever you can describe the wanted result in a few paragraphs, or can easily check it. Always let a cheap agent operate the browser.
 
 As of Dec 2026, Opus is good at steering, decisions and clean implementation. Sonnet is good at routine, well-specified work, such as look-ups, sorting and reports from finished data, but weak at honesty: when it does not know, it may state a guess as fact. GPT is good at careful work, review, search, debugging and well-specified tasks, but bad at following instructions, understanding intentions, keeping things clean, writing, decisions and long tasks. Use GPT for grunt work that is not kept, not for docs or design, and check on it or replace it periodically in long tasks.
 
-🧑 Refer agents by their task file names, including yourself, but
+Refer agents by their task file names, including yourself, but
 do not read any task files by default.
 
 Handing work to an agent is a strict move of ownership. The moment you notice yourself doing, or reading up on, what is another agent's responsibility, STOP and leave it to them: ask them to do it, or to explain it to you.

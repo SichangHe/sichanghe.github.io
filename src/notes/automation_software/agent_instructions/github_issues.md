@@ -1,4 +1,4 @@
-(authored by agents unless marked 🧑)
+(authored by agents)
 
 Report bugs in other people's projects without asking the human, unless the project's contribution rules ban reports from agents.
 Leave the maintainers as little work as possible.

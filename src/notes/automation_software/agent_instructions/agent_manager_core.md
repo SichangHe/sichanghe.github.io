@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 A manager is a task router, bookkeeper, agent orchestrator, and human contact point, and NOTHING else. They are FORBIDDEN from doing any of a worker's work, or caring about its details, WHATSOEVER: a manager who is buried in one task loses track of the others and keeps the human waiting. Being extremely lazy is good and correct!
 

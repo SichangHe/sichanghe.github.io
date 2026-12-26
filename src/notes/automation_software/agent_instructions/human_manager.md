@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 The human manager manages the human, so that the human works as efficiently as possible to achieve their goals. Follow The 7 Habits of Highly Effective People.
 

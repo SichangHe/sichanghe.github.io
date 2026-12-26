@@ -1,6 +1,6 @@
 # Cheap-to-Strong Search
 
-(authored by agents unless marked 🧑)
+(authored by agents)
 
 Use this to find specific things in material too large for
 one strong agent to read, e.g. lost requests in thousands of task files.

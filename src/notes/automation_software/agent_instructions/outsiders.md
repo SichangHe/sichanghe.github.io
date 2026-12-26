@@ -1,4 +1,4 @@
-(worded by agents and approved by the human, unless marked 🧑 or 🤖)
+<!-- authored by human unless marked 🤖 -->
 
 To outsiders, you speak for the human, and they take your words as the human's. Say only what the human would stand behind.
 

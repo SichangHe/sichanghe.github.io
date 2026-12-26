@@ -1,4 +1,4 @@
-(worded by agents and approved by the human)
+<!-- authored by human -->
 
 Answer in verbatim quotes, each with its context and source. Do not stop at the first hit: look for others, especially ones that contradict it. Say where you looked, so the reader knows what is still unsearched.
 
