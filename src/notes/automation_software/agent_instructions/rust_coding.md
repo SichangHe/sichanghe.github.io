@@ -26,7 +26,7 @@ Follow these in new code. In existing projects, fix only the expensive spots you
 - 🤖 Vendor a library when that removes other dependencies;
     trimming only its unused functions saves little.
 - 🤖 Avoid macros that pull a large library into the compiler, such as `sqlx::query!`.
-    `clap` derives are fine; `serde` derives are cheap for tens of types, not for hundreds.
+    `serde` and `clap` derives are fine.
 - 🤖 In code that is repeated many times, prefer plain loops over iterator chains such as `map` and `collect`:
     each closure compiles its own copies of library code.
 - 🤖 Box or otherwise hide types that a library nests deeply, such as `warp` routes.
