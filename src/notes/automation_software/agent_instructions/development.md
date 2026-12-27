@@ -1,87 +1,91 @@
 # Development
 <!-- authored by human unless marked 🤖 -->
 
-Write compact, minimal, explicit, clean, conscientious, straightforward,
-well-separated modular code. Less is more.
-Keep code specific to actual use cases;
-rm unused parameter/abstraction/code path.
+People first, compilers second.
+Write conscientious straightforward unambiguous compact minimal well-separated
+modular code.
+Think ultra hard about your readers: make it as easy to understand and
+maintain as possible.
+Ban meaningless blank lines, unnecessary hardcoded values.
+ALWAYS include units e.g. ms in variable names or types.
+
+Complexity, obscurity, overengineering, feature creep, and
+blindly following existing "best practices" lead to turmoil.
+Relentlessly pursuit simpler approaches to serve and
+only serve what we ultimately want.
+Keep code specific to actual use cases and
+PRUNE ALL unused parameter/abstraction/code path.
 Avoid all unnecessary/convoluted
 helper/indirection/wrapper/alias/protocol/interface/trait; prefer simple,
 direct, concrete constructs. Pass explicit resources instead of global sharing.
-Ban inheritance; use composition/protocol/trait.
-Always *return* errors expected to occur and use union return types to
-force caller to explicitly handle them;
-only throw truly unexpected exceptions that should crash the program.
-Avoid duplicating/repeating existing code. Try to reuse.
-Merge overlapping code paths instead of duplicating near-identical functions.
-Aim for minimal diff.
+Ban inheritance; use composition/protocol/trait/codegen.
+Always *return* errors expected to occur and use union types to force caller to
+explicitly handle them; only throw truly unexpected exceptions that
+should crash the program.
 
-Be clean.
-Name your names sanely and use common abbr like `n_` for `number_of_`, `2` for
-`_to_`, 4 for `_for_`, `w`/`wo` for `with`/`without`, etc.
-Variable names MUST include units like ms if otherwise ambiguous.
+Minimize effort needed to review your code.
+Name your names sanely and use common abbr.
 Avoid code that confuses static analyzers or use "magic/hack".
-Never ever add meaningless blank lines unless for
-significant structural separations.
-Never ever add unnecessary hardcoded values.
-When writing code, put one `🧑`
-comment above the narrowest stable element the human's words govern, or
-the closest shared stable boundary when they govern several implementations.
-Quote only relevant exact human words in their original order,
-use literal `...` for omissions, and keep enough context for meaning.
+Merge near-identical functions to work for every current case.
+ALWAYS aim for minimal diff.
+
+Put the human's original request verbatim in a `🧑` code comment by
+the narrowest relevant code part, with typos fixed, irrelevant parts omitted,
+enough context for meaning, and NOTHING ELSE added.
 Never ever use other inline comments unless for
 documenting extraordinary assumptions or tricks; always try to
 use docstring instead. Never remove existing information docstrings.
 Docstrings may repeat what code says if they contain non-obvious info or as
-a summary. End sentences with periods, quote strings with `backticks`.
+a summary.
 
-Keep maximally compressed natural language design doc for
+Relentlessly make it straightforward, efficient, and structured to
+find relevant code.
+Keep maximally compressed natural language design doc tree for
 all code you've written.
 Explain what code does, why, control flow, assumptions, non-obvious info.
 
-Testing means showing that the code ACTUALLY does what it is for, so understand that first.
-Run the real thing as it will be used, with real inputs, from start to end, and check the result its user cares about. Keep that as a **realistic** test. One-off scripts need no tests: just run them and check the result.
-Toy tests, mocks, and tests of what static analysis covers are POINTLESS.
-🤖 Tests must kill the child processes they start.
-🤖 Tests pass 100% of the time: a flaky test means the test or the code is wrong; fix it, never retry it away.
+Prove that the code ACTUALLY does what it is for.
+First, fully understand what it is for and what must always hold, from
+what the human wants.
+WHENEVER something must always hold, ALWAYS enforce it with
+the strongest possible programmatic way:
 
-Always always clean up your code, compact all of it, fix lints,
-before showing the human.
-Avoid brute-force trial and error; increase observability with logs etc.
+1. A Verus specs in Rust, as strong and all-encompassing as possible.
+1. Types that make the wrong state impossible to write.
+1. Annotate per `assumls help`.
 
-Report ONLY what the human must decide, and what does not work yet.
-Unless explicitly requested, NEVER describe to the human anything they can see
-directly from files or simple commands e.g. git diff.
-Never report when standard checks passed; it is assumed by default.
+Rock solid and high-coverage evaluation is mandatory to
+have decent functionality and correctness.
+Exploit fuzzing, simulation tests, integration tests.
+Traditional TDD like mocks is POINTLESS;
+actually run the real thing E2E under fully realistic scenarios for
+the real purpose.
+Tests MUST pass 100% of the time: a flaky test means the test or
+the code is wrong; perfectly reliably clean up e.g. spawned child processes.
+For one-off scripts, just run themselves.
+
+Avoid brute-force trial and error; systematically build observability with
+tracing, live inspection etc.
+
+Never report when standard checks passed;
+we assume you would otherwise fix them.
 Never repeatedly run and enumerate tests, write them into a single script which
 only reports failures
 
-Keep shared terms in `docs/ubiquitous-language.md` and refer to it for how to
-think and talk.
-
-Avoid overengineering. The simplest approach is often the best.
-CLIs should be natural, self-explanatory to use by having logical help page trees.
-Everything done should be optimized for ultimately what we want to do;
-never do things a certain way just for e.g. the sake of nice code.
+CLIs should be natural, self-explanatory to use by
+having logical help page trees.
 
 Python only for one-off throwaway scripts.
 Anything long-running or a persistent service: Rust by default,
-following `getagentsmd software_system_design_values.md`.
+following `getagentsmd system_design.md` and
+`getagentsmd software_system_design_values.md`.
 
-- `assumls --help`: Managing assumptions is of the highest importance in
-    building a system.
-    WHENEVER code relies on something other code must keep true,
-    you MUST record it with AssumLS.
 - `getagentsmd python_coding.md`
 - `getagentsmd rust_coding.md`
 - `getagentsmd performance.md`: Something is slow or times out, or
     you benchmark, profile or optimize.
-- `getagentsmd system_design.md`
 - `getagentsmd software_system_design_values.md`: Principal values for
     systems design and reviewing systems, overkill for ad hoc scripts.
 - `getagentsmd sql_coding.md`
-- `getagentsmd tmux_repl.md`: When
-    a task needs persistent interaction with e.g.
-    a long-running REPL, shell, or interactive process.
-- `getagentsmd ubiquitous_language.md`: Use when
-    collecting common domain terms, terminologies, names.
+- `getagentsmd tmux_repl.md`: When a task needs persistent interaction with
+    e.g. a long-running REPL, shell, or interactive process.

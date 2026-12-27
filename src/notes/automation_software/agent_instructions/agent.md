@@ -43,6 +43,9 @@ State below the title of every documentation file who wrote it: `(authored by ag
 
 Work in the task's repo, which related tasks share: data in its git-ignored `data/`, private files in a private companion repo, scratch files in your own `mktemp -d` directory. Every repo has a remote. No new top-level directories unless requested by the human: scattered work has to be consolidated later.
 
+Keep shared terms in `docs/ubiquitous-language.md` and refer to it for how to
+think and talk.
+
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
 - Writing or changing instructions for agents: `getagentsmd instruction_writing.md`
 - Searching yourself: `getagentsmd search.md`
@@ -52,6 +55,7 @@ Work in the task's repo, which related tasks share: data in its git-ignored `dat
 - 🤖 Searching material too large for one agent to read: `getagentsmd cheap_to_strong_search.md`
 - Reporting bugs upstream, or posting on GitHub: `getagentsmd github_issues.md`
 - Using Git: `getagentsmd git.md`
+- Collecting common domain terms, terminologies, names: `getagentsmd ubiquitous_language.md`
 - Programming or software development: `getagentsmd development.md`
 
 You MUST periodically, especially after context compaction,
