@@ -19,8 +19,17 @@ Build only the outputs somebody uses: no spare `cdylib`, no heavy library in `bu
 
 Agents that wait long for each check work slowly or stop checking. So the first agent finds the fastest commands in the real project, and writes into the project's notes exactly what to run, so that no other agent has to find out: the Verus version, the command while working, the command before committing, and how long each takes.
 
-- NEVER check dependencies, only our own code: use `cargo verus focus`, not `cargo verus verify`. In an almost empty project on Oak, they took 20 seconds and 2.5 minutes, because `verify` proved the Verus library `vstd` again every time.
-- While working, check only what changed: 1 function with `--verify-only-module M --verify-function F`. Try calling `verus` directly on the crate too: it took 1 second in the same project.
+- Set `export VERUS_Z3_PATH=VERUS_FOLDER/z3` before every run, always to the same path. Without it, Cargo thinks that something changed and checks the Verus library `vstd` again each time. In an almost empty project on Oak, `cargo verus verify` after an edit took 1 second with it, and without it 2.5 minutes even with no edit.
+- NEVER check dependencies, only our own code: use `cargo verus focus`, not `cargo verus verify`.
+- While working, check only what changed: 1 function with `--verify-only-module M --verify-function F`.
 - Before committing, check all our crates: `cargo verus focus --workspace`.
 - Keep verified code in small crates with few dependencies, split into modules, which Verus checks in parallel. Set `--num-threads` on shared machines.
 - When a check gets slow, find the cause with `--time-expanded`. Split long proofs into lemmas and hide definitions with `opaque`, instead of raising `--rlimit`.
+
+## Resource usage
+
+Rust and Verus are both resource hungry, and by default each uses all CPU cores. Limit them on shared machines, and write what the project really takes into its `resource_usage.md`.
+
+- Rust: `cargo build -j N` limits the CPU cores. The compiler took about 0.75 GB at its peak for 1 edit in each of 2 of our larger projects, and Cargo runs several compilers at once.
+- Verus: `--num-threads N` limits how many copies of the solver Z3 run at once. A hard proof can make Z3 take an insane amount of memory, so always set a memory and a time limit.
+  - Checking all of `vstd`, 2368 proofs, took 1.4 GB, 195 CPU seconds and 1 minute with 8 threads. Z3 needed only 0.3 GB of that.
