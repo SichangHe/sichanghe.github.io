@@ -19,10 +19,11 @@ Build only the outputs somebody uses: no spare `cdylib`, no heavy library in `bu
 
 Agents that wait long for each check work slowly or stop checking. So the first agent finds the fastest commands in the real project, and writes into the project's notes exactly what to run, so that no other agent has to find out: the Verus version, the command while working, the command before committing, and how long each takes.
 
-- Set `export VERUS_Z3_PATH=VERUS_FOLDER/z3` before every run, always to the same path. Without it, Cargo thinks that something changed and checks the Verus library `vstd` again each time. In an almost empty project on Oak, `cargo verus verify` after an edit took 1 second with it, and without it 2.5 minutes even with no edit.
+- Set `export VERUS_Z3_PATH=VERUS_FOLDER/z3` in every script and shell, always to the same path: 1 run without it spoils the saved results. Without it, Cargo thinks that something changed and checks the Verus library `vstd` again each time. In an almost empty project on Oak, `cargo verus verify` after an edit took 1 second with it, and without it 2.5 minutes even with no edit.
 - NEVER check dependencies, only our own code: use `cargo verus focus`, not `cargo verus verify`.
 - While working, check only what changed: 1 function with `--verify-only-module M --verify-function F`.
 - Before committing, check all our crates: `cargo verus focus --workspace`.
+- Look for the line `verification results`. No such line and exit code 0 means that nothing changed since the last check. "Got too many empty lines!" means that Z3 crashed and nothing was checked: the Z3 that comes with Verus needs glibc 2.38, so on older systems use the same Z3 version from the Python package `z3-solver`.
 - Keep verified code in small crates with few dependencies, split into modules, which Verus checks in parallel. Set `--num-threads` on shared machines.
 - When a check gets slow, find the cause with `--time-expanded`. Split long proofs into lemmas and hide definitions with `opaque`, instead of raising `--rlimit`.
 
