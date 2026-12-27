@@ -19,7 +19,7 @@ Build only the outputs somebody uses: no spare `cdylib`, no heavy library in `bu
 
 Agents that wait long for each check work slowly or stop checking. So the first agent finds the fastest commands in the real project, and writes into the project's notes exactly what to run, so that no other agent has to find out: the Verus version, the command while working, the command before committing, and how long each takes.
 
-- Set `export VERUS_Z3_PATH=VERUS_FOLDER/z3` in every script and shell, always to the same path: 1 run without it spoils the saved results. Without it, Cargo thinks that something changed and checks the Verus library `vstd` again each time. In an almost empty project on Oak, `cargo verus verify` after an edit took 1 second with it, and without it 2.5 minutes even with no edit.
+- Only if repeated runs check the Verus library `vstd` again: set `export VERUS_Z3_PATH=VERUS_FOLDER/z3` in every script and shell, always to the same path: 1 run without it spoils the saved results. Without it, Cargo may think that something changed. In an almost empty project, `cargo verus verify` after an edit took 1 second with it, and without it 2.5 minutes even with no edit.
 - NEVER check dependencies, only our own code: use `cargo verus focus`, not `cargo verus verify`.
 - While working, check only what changed: 1 function with `--verify-only-module M --verify-function F`.
 - Before committing, check all our crates: `cargo verus focus --workspace`.
