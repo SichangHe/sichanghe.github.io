@@ -37,6 +37,8 @@ documenting extraordinary assumptions or tricks; always try to
 use docstring instead. Never remove existing information docstrings.
 Docstrings may repeat what code says if they contain non-obvious info or as
 a summary.
+🤖 Docstrings of heavy functions MUST state their performance characteristics,
+so callers know what price they pay.
 
 Relentlessly make it straightforward, efficient, and structured to
 find relevant code.
@@ -74,6 +76,8 @@ only reports failures
 
 CLIs should be natural, self-explanatory to use by
 having logical help page trees.
+🤖 The help MUST state significant resource usage e.g. CPU, memory, I/O, processes,
+or say in a short sentence that the program takes very little.
 
 Python only for one-off throwaway scripts.
 Anything long-running or a persistent service: Rust by default,
