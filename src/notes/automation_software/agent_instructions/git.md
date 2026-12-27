@@ -10,7 +10,8 @@ rebase main onto new branch, rebase new branch onto main; keep and
 push all feature branch.
 NEVER EVER commit ANY absolute path or secret, use env file or
 ignored notes files as needed.
-NEVER EVER commit any artifacts, generated files, or large files;
+NEVER EVER commit any artifacts, large files, or
+generated files, unless their tool says to commit them;
 use `.gitignore` to ignore them.
 🤖 Large or binary files needed by the repo (images, test files) go to
 a GitHub release of a public repo; the repo downloads them by link with
