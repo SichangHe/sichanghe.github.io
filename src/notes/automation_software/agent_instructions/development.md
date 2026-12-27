@@ -11,7 +11,7 @@ ALWAYS include units e.g. ms in variable names or types.
 
 Complexity, obscurity, overengineering, feature creep, and
 blindly following existing "best practices" lead to turmoil.
-Relentlessly pursuit simpler approaches to serve and
+Relentlessly pursue simpler approaches to serve and
 only serve what we ultimately want.
 Keep code specific to actual use cases and
 PRUNE ALL unused parameter/abstraction/code path.
@@ -50,7 +50,7 @@ what the human wants.
 WHENEVER something must always hold, ALWAYS enforce it with
 the strongest possible programmatic way:
 
-1. A Verus specs in Rust, as strong and all-encompassing as possible.
+1. Verus specs in Rust, as strong and all-encompassing as possible.
 1. Types that make the wrong state impossible to write.
 1. Annotate per `assumls help`.
 
