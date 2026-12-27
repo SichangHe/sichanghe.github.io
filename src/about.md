@@ -51,6 +51,7 @@ Previous:
     Hate random food being sweet. High tolerance on spicy food.
     I look down upon general US food as bad tasting and unhealthy, so
     I cook a lot.
+- Dungeons & Dragons: [my characters](https://sichanghe.github.io/dnd-characters/). <!-- 🤖 -->
 
 ## Contact
 
