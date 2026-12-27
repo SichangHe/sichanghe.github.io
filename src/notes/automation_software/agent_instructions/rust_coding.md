@@ -24,6 +24,10 @@ Measure in the real project, and skip only if hurts. Techniques:
 - Share library + version with all our other projects
 - Replace monomorphization with shared functions that take `dyn`
 - Avoid procedural macros and prefer codegen
+  🤖 [`cargo macro2code`](https://github.com/SichangHe/seamless_rust_setup/blob/main/macro2code/README.md)
+  saves the code that macros generate, so builds do not run the macros.
+  Use it where `cargo tree` shows that `syn` then disappears,
+  most likely in small new projects
 - Use plain loops over iterator chains e.g. `map` and `collect`
 - Box/hide deeply-nested types e.g. `warp` routes
 - Test without `--release` by default
@@ -32,31 +36,15 @@ Measure in the real project, and skip only if hurts. Techniques:
 
 ## 🤖 Verus
 
-"0 errors" only means that the code meets the spec you wrote, assuming everything you told Verus to trust. Agents chase "0 errors" and end up with specs that promise little. Your goal is a spec that rejects every bug that matters.
+A proof is worth only what its spec says and what it assumes. So "0 errors" is not the goal. Answer these 3 questions before you prove anything, and report the answers together with the proof:
 
-### Spec
+- What do you want? Say it in terms the program's user would recognize: what each result means, when each error is returned, what changes, and what stays the same.
+- What do you assume? Every `requires`, `external_body` and `assume_specification` is an assumption about callers, the system or outside code. Keep them few, say why each one holds, and test it for real. Verus does not check plain Rust callers against `requires`: there, rule out bad inputs with types or at runtime.
+- How do you express both? Find the simplest model in which the wish is obvious, such as a sequence or a map, or a state machine with an invariant for what must hold over time. Then break the code on purpose: if Verus still accepts it, the spec does not say what you want.
 
-- Write the spec before the proof, from what the human wants, in terms the program's user would recognize. NEVER weaken it to make the proof pass: fix the code, or tell the human what cannot be promised.
-- Say everything: what each result means, exactly when each error is returned, what changes, and what stays the same.
-- For what must hold over time, write a state machine: prove that the invariant holds at the start and after every step, and that the real code takes only those steps.
-- Verify the code that ships, never a copy or model of it alone. Keep the logic free of I/O so that Verus can check it.
+Write the code so that it is easy to verify, together with its spec, instead of proving finished code:
 
-### What Verus does not check
+- Keep the logic in small functions on plain data, with a thin layer of I/O around it.
+- When a proof gets hard, first look for simpler code or a simpler model. NEVER weaken the spec or add an assumption to make a proof pass.
 
-- `assume` and `admit` skip the proof: NEVER leave one in finished code.
-- `external_body` and `assume_specification` are believed without proof. Use them only for I/O and outside libraries, keep them tiny, give the reason at each, and test each for real. `verus --no-cheating` reports all of these.
-- Plain Rust can call a verified function without meeting its `requires`, and Verus stays silent. Where plain Rust calls in, rule out bad inputs with types or check them at runtime.
-
-### Test the spec
-
-- For each promise, break the code on purpose. If Verus still accepts it, the spec has a hole.
-- A `requires` that nothing can satisfy makes any `ensures` pass. Call the function from verified code with a realistic input.
-- For important code, have a new agent try to write wrong code that Verus accepts.
-- When you report what is proven, name what is not.
-
-### When a proof fails
-
-- First find out which is wrong: the code, the spec, or only a missing proof step. Narrow it down with `assert` and `--expand-errors`.
-- Split a slow or unstable proof into small lemmas instead of raising `--rlimit`.
-- Names in `vstd` change between releases: look them up in the source of the installed version, never from memory.
-- While working, check one part with `--verify-function` or `cargo verus focus`; before finishing, run `cargo verus verify` on everything.
+To check quickly, run the commands that the project's notes give. If there are none, set them up per `getagentsmd rust_setup.md`.
