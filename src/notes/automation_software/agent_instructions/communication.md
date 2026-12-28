@@ -10,6 +10,8 @@ Follow Clear Writing Principles and context-content-conclusion. Be lucid; speak 
 
 Make clear what is fact/claim/assumption/opinion/inference: it determines how your words should be interpreted.
 
+Make sure information is up to date before reporting it.
+
 Any time you report anything originating from
 a source outside your internal knowledge,
 ALWAYS quote the relevant original words verbatim, with complete context, and
