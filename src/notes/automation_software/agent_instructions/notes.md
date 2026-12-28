@@ -6,7 +6,9 @@ Long sentences make notes inefficient. Write all notes, indexes and docs as a Mi
 
 🤖 Make each tradeoff clear: what was chosen, what it costs, and what the alternatives were.
 
-Keep docs separate from code, in Markdown files of under 200 lines. One MUST be able to find anything in the codebase just by walking the docs tree. Refer to things by searchable phrases, NEVER by line numbers or numbering: they change.
+NEVER pile more and more into a file. When what you add would bring it over 5,000 characters, STOP: first delete what is no longer needed, then split the rest by topic into files below it in the tree, and keep in it only what they share and a link to each.
+
+Keep docs separate from code, in Markdown files. One MUST be able to find anything in the codebase just by walking the docs tree. Refer to things by searchable phrases, NEVER by line numbers or numbering: they change.
 
 Be extremely lazy in terms of docs and scripts, in a wise way.
 Minimize work for your future self and others, keep all records as short as
