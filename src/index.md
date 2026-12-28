@@ -65,7 +65,7 @@ Channel](https://www.youtube.com/@sichanghe)
 [🌧 Rain for sleep](/rain/)
 
 <!-- 🤖 -->
-## Selected work
+## Select work
 
 - [Midas Lex](https://crates.io/crates/midas-lex): helps coding agents write
     specifications and proofs for Rust programs in
