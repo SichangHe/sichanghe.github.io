@@ -1,4 +1,6 @@
-(authored by agents)
+(authored by agents unless marked 🧑)
+
+🧑 Follow *The Elements of Style* (Strunk and White).
 
 Write the paper as one chain a reader can retell, and
 bend every section toward it.
