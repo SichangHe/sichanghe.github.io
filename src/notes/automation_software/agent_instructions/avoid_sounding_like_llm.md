@@ -5,6 +5,9 @@
     - Who is your audience? What do they know? What language do they use?
     - Mirror the audience's vocabulary and style.
         How did they speak previously?
+- **DELETE your explanations.** Humans usually do not explain that much.
+    Say the thing, then STOP. Keep an explanation only if
+    the audience asked for it or cannot understand you without it.
 - Talk about the actual thing.
     Get to your main point first, then explain the details if needed.
     - **Is what you are saying applicable to lots of things?**
@@ -36,9 +39,6 @@
     keep explanations precise.
 - State uncertainty in human language: I suppose, I would, I think,
     I guess... but I'm not sure, shall we, etc.
-- Infer what background knowledge your audience has and
-    skip explaining those things completely, but keep the explanation of
-    everything else that's new or less common.
 - Avoid internal jargon and use commonly understood words.
 - If really need to sound human, for external audiences:
     - Imply emotions: say something feels great, weird, suck, etc.
