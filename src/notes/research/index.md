@@ -27,6 +27,7 @@ ideas:
 
 ## 🤖 evidence-backed studies
 
+- [🤖 research frontier: per problem, how far anyone got & what is open](frontier/index.md)
 - [🤖 Agave verification sizing and pilot scope](agave_verification_scope.md)
 - [🤖 agent frontier: useful workers, unreliable autonomy](agent_frontier.md)
 - [🤖 HANDBOOK.md: long-context policy following](https://github.com/SichangHe/sichanghe.github.io/blob/main/src/notes/research/handbook.md)
