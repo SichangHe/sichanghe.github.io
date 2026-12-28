@@ -64,13 +64,24 @@ Channel](https://www.youtube.com/@sichanghe)
 <!-- 🤖 -->
 [🌧 Rain for sleep](/rain/)
 
+<!-- 🤖 -->
+## Selected work
+
+- [Midas Lex](https://crates.io/crates/midas-lex): helps coding agents write
+    specifications and proofs for Rust programs in
+    [Verus](https://github.com/verus-lang/verus).
+- [DeGenTWeb](https://arxiv.org/abs/2605.00087) (preprint, 2026): finds websites
+    whose text is mostly machine-generated, about 1 in 5 of
+    the sites Common Crawl archived in 2026.
+- [RPSLyzer](https://github.com/SichangHe/internet_route_verification)
+    (IMC 2024): checks whether Internet routes follow the routing policies that
+    networks publicly declare.
+
 {{ #include news/2026spring.md }}
 
 {{ #include news/2025spring.md }}
 
-{{ #include news/2024fall.md }}
-
-[Older news](/news/2024spring.html)
+[Older news](/news/2024fall.html)
 
 To comment on the news, please [go to the news page](/news/2025spring.html).
 
