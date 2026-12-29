@@ -20,4 +20,11 @@ need no authorship line; they are human-authored by default.
 
 🤖 Building or previewing the website: `scripts/README.md`.
 
+## Website goals
+
+Make the pages as small, as fast and as good for SEO as possible.
+Nothing that visitors do not need goes into the published page.
+
+🤖 After a change to how pages look or load, check on the live site that they did not get bigger or slower. How: `scripts/README.md`.
+
 🤖 Before you ask the human about the website or propose a change to it: read "Settled by the human" in `scripts/README.md`.

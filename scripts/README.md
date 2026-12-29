@@ -43,7 +43,8 @@ What they do not cover:
 - a local build warns about some 27 missing files when the submodules are not checked out; on GitHub they are, so do not "fix" the links
 - after a style change, a returning visitor can see the old style for up to 10 minutes: reload without cache before looking for a bug
 - the comments under a page in `news/` or `blogs/` belong to its tab title: renaming the page in `src/SUMMARY.md` hides them
-- keep pages small (Dec 29: the front page takes about 100 KB, before 226 KB)
+- keep pages small (Dec 29: the front page takes 93 KB, before 226 KB)
+  - check: Lighthouse, Google's test tool, `npx lighthouse@12.6.1 URL`; on Dec 29 it gave 100 of 100 for performance and for SEO on the front page, About and the Git note
   - `build.sh` joins the styles and scripts, and drops formula styles and code highlighting from pages without formulas or code: a new style or script file must be named there
   - no pictures or fonts from other websites: each costs a new connection; pictures in WebP with `width` and `height`, so that the text does not jump
   - fonts in `vendor/fonts/`, split by the letters named in `theme/css/fonts.css`, made with `pyftsubset --no-hinting --desubroutinize` from KaTeX 0.18.5 (`text`, `text_symbols`), CMU Serif from the npm package `computer-modern` 0.1.3 (`text_accents`) and `@fontsource/jetbrains-mono` 5.2.5 (`code`)
