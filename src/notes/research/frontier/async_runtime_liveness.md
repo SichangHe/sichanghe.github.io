@@ -52,6 +52,7 @@ nearest others, each missing 1 piece
 open, as far as our searches found
 
 - a machine-checked bound w/ work stealing, any number of threads
+    - planned by Ti Zhou, Lion's first author: a multi-threaded runtime w/ stealing & its liveness proof, on the to-do list of [Lion's dev branch](https://github.com/coladog/lion/tree/dev)
     - our idea: prove it on a fork of Lion, & state which order a thief must run stolen tasks in
         - Tokio's thief runs the last stolen task first & queues the older ones, where they can be stolen again
         - our model check of Tokio's rules, 2 to 4 threads, Dec 2026: a woken task can be stolen back & forth & never run
