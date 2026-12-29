@@ -119,6 +119,6 @@ kbd {
 button.chapter-fold-toggle {
     border: none;
     background: none;
-    color: inherit;
+    color: var(--sidebar-fg);
     font: inherit;
 }
