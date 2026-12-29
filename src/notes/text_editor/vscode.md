@@ -31,7 +31,7 @@ note: replace variable starting with `$` with actual value
     [headless Chrome](https://developer.chrome.com/docs/chromium/new-headless)
     in Tmux on server,
     and start
-    [Live Share](https://code.visualstudio.com/learn/collaboration/live-share).
+    [Live Share](https://learn.microsoft.com/en-us/visualstudio/liveshare/).
     needed to get persistent session
     1. download chrome and install on server: [Google Chrome Web
         Browser](https://www.google.com/chrome/next-steps.html?platform=linux&statcb=0&installdataindex=empty&defaultbrowser=0).

@@ -87,6 +87,8 @@ _site
 # Binary assets, downloaded from the `assets` release by scripts/fetch_assets.sh
 src/avatar.svg
 theme/favicon.svg
+theme/vendor/fonts/
+src/blogs/hue_grayscale_whiteboard.jpg
 src/diary/spring_2024_activities/flower_summit_talk_youtube.png
 src/notes/class_notes/media/image1.png
 src/notes/class_notes/media/image1.tiff

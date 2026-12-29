@@ -226,7 +226,7 @@ $$
 f(\Delta):=\frac{1}{1+e^{-\Delta}}
 $$
 
-![logistic function](https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Logistic-curve.svg/800px-Logistic-curve.svg.png)
+![logistic function](https://upload.wikimedia.org/wikipedia/commons/8/88/Logistic-curve.svg)
 
 then the score function is
 

@@ -2,10 +2,14 @@
 <html lang="en" class="light sidebar-visible" dir="ltr">
     <head>
         <meta charset="UTF-8">
-        <title>{{title}} - Steven Hé (Sīchàng)</title>
-        <meta name="description" content="Steven Hé (Sīchàng)&#x27;s personal website, for notes, blogs, CV, and fun.
-Steven Hé (Sīchàng) is also known as Steven He, StevenHe, Sichang He, SichangHe, StevenSichangHe, 何思畅, or 何思暢.
-">
+        <title>{{title_prefix}}Steven Hé (Sīchàng)</title>
+        <meta name="description" content="{{description}}">
+        <meta property="og:title" content="{{title_prefix}}Steven Hé (Sīchàng)">
+        <meta property="og:url" content="{{canonical}}">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Steven Hé (Sīchàng)">
+        <!-- For search engines: the other spellings of the name. -->
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Steven Hé (Sīchàng)","alternateName":["Steven He","StevenHe","Sichang He","SichangHe","StevenSichangHe","何思畅","何思暢"],"url":"https://sichanghe.github.io/","sameAs":["https://github.com/SichangHe","https://www.youtube.com/@sichanghe"]}</script>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -39,8 +43,8 @@ Steven Hé (Sīchàng) is also known as Steven He, StevenHe, Sichang He, Sichang
         <div id="mdbook-help-popup">
             <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
             <div>
-                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
-                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to go to the previous or next page</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search this website</p>
                 <p>Press <kbd>?</kbd> to show this help</p>
                 <p>Press <kbd>Esc</kbd> to hide this help</p>
             </div>
@@ -131,7 +135,7 @@ Steven Hé (Sīchàng) is also known as Steven He, StevenHe, Sichang He, Sichang
                         </button>
                     </div>
 
-                    <h1 class="menu-title">Steven Hé (Sīchàng)</h1>
+                    <a class="menu-title" href="{{root}}." title="Home page">Steven Hé (Sīchàng)</a>
 
                     <div class="right-buttons">
                         <a href="javascript:print()" title="Print this page" aria-label="Print this page">
@@ -147,7 +151,7 @@ Steven Hé (Sīchàng) is also known as Steven He, StevenHe, Sichang He, Sichang
                 <div id="mdbook-search-wrapper" class="hidden">
                     <form id="mdbook-searchbar-outer" class="searchbar-outer">
                         <div class="search-wrapper">
-                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this website ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
                             <div class="spinner-wrapper">
                                 <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
                             </div>

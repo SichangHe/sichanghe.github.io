@@ -9,7 +9,7 @@
   - to try an unreleased generator: `cargo run --release --manifest-path PATH_TO_SITE_ENGINE/Cargo.toml -- . _site/html`
 - warnings, e.g. about links inside the site that lead nowhere, appear on the GitHub page of the build and never stop publishing
 - `theme/`
-  - `page.html`: page template, holes written `{{name}}`; `toc.js`: sidebar
+  - `page.html`: page template; holes `{{description}}` and `{{title_prefix}}` need the generator that lists section pages; holes written `{{name}}`; `toc.js`: sidebar
   - `footers/NAME.html`: appended to every page under `src/NAME/`
   - `vendor/`: styles and scripts copied from mdBook 0.5.4 (MPL-2.0) and its bundled highlight.js and clipboard.js
   - `js/`: search box, page contents, scroll position, shortcuts
@@ -34,6 +34,8 @@ What they do not cover:
 - link to `a/`, not `a/index.html`: both open the page, but people and search engines should see one address
 - a local build warns about some 27 missing files when the submodules are not checked out; on GitHub they are, so do not "fix" the links
 - after a style change, a returning visitor can see the old style for up to 10 minutes: reload without cache before looking for a bug
+- the comments under a page in `news/` or `blogs/` belong to its tab title: renaming the page in `src/SUMMARY.md` hides them
+- no Google-Fonts-like style sheet through `@import`: it delays every page; `css/override.css` names the 4 code font files itself
+- letters with accents, as in the name, come from `vendor/fonts/` (`assets` release): Computer Modern Unicode, SIL Open Font License, cut to U+00A0-017F and U+01CD-01DC with `pyftsubset --no-hinting --desubroutinize --layout-features=kern`
 - known, left as is
   - without JavaScript, the sidebar shows only a link to the home page
-  - with the sidebar closed, `toc-toggle` shows nothing, because the page contents open inside the sidebar

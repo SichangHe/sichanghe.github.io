@@ -69,6 +69,25 @@ def test(page: Page, site: str) -> None:
     assert not sidebar.is_checked(), "Ctrl+B closes the sidebar"
 
 
+def test_phone(page: Page, site: str) -> None:
+    """Where the sidebar starts closed and covers the text."""
+    page.goto(f"{site}/blogs/perfect_grayscale.html")
+    contents, pages = page.locator("#page-toc"), page.locator("mdbook-sidebar-scrollbox")
+    page.locator("#toc-toggle").click()
+    expect(contents).to_be_in_viewport()
+    contents.locator("a").nth(2).click()
+    expect(contents).not_to_be_in_viewport()
+    assert "#" in page.url, "a chosen heading is shown"
+    page.locator("#mdbook-sidebar-toggle").click()
+    expect(pages).to_be_in_viewport()
+    expect(contents).to_be_hidden()
+    page.locator("#mdbook-sidebar-toggle").click()
+    formula = """Math.max(...[...document.querySelectorAll(".katex-display")].map(it => (it.scrollLeft = 999, it.scrollLeft)))"""
+    assert page.evaluate(formula) > 0, "wide formulas scroll"
+    page.locator(".menu-title").click()
+    page.wait_for_url(f"{site}/")
+
+
 handler = functools.partial(Quiet, directory=sys.argv[1])
 with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as playwright:
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -77,6 +96,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page = browser.new_page(viewport={"width": 1400, "height": 800})
         page.set_default_timeout(10_000)
         test(page, f"http://127.0.0.1:{server.server_port}")
+        phone = browser.new_page(viewport={"width": 390, "height": 844})
+        phone.set_default_timeout(10_000)
+        test_phone(phone, f"http://127.0.0.1:{server.server_port}")
     finally:
         browser.close()
         server.shutdown()

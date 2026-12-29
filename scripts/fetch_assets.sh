@@ -9,8 +9,13 @@ while read -r name path; do
     [ -f "$path" ] || curl -fsSL -o "$path" "$base/$name"
 done <<'LIST'
 avatar.svg src/avatar.svg
+cmu-latin-500-italic.woff2 theme/vendor/fonts/cmu-latin-500-italic.woff2
+cmu-latin-500-roman.woff2 theme/vendor/fonts/cmu-latin-500-roman.woff2
+cmu-latin-700-italic.woff2 theme/vendor/fonts/cmu-latin-700-italic.woff2
+cmu-latin-700-roman.woff2 theme/vendor/fonts/cmu-latin-700-roman.woff2
 favicon.svg theme/favicon.svg
 flower_summit_talk_youtube.png src/diary/spring_2024_activities/flower_summit_talk_youtube.png
+hue_grayscale_whiteboard.jpg src/blogs/hue_grayscale_whiteboard.jpg
 image1.png src/notes/class_notes/media/image1.png
 image1.tiff src/notes/class_notes/media/image1.tiff
 image2.tiff src/notes/class_notes/media/image2.tiff

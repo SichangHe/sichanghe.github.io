@@ -68,8 +68,8 @@ As a trade-off, I spent some time doing math on a whiteboard.
 
 ## Math: calculating linear RGB from hue and grayscale
 
-![Math for hue-grayscale to RGB conversion on a
-whiteboard](https://github.com/SichangHe/internet_route_verification/assets/84777573/11f8ad38-403c-4e5d-99da-66176795223f)
+[![Math for hue-grayscale to RGB conversion on a
+whiteboard](hue_grayscale_whiteboard.jpg)](https://github.com/SichangHe/internet_route_verification/assets/84777573/11f8ad38-403c-4e5d-99da-66176795223f)
 
 After some Wikipedia'ing,
 I extracted the formula for RGB-HSL and RGB-grayscale conversions,

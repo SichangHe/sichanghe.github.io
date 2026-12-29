@@ -320,7 +320,7 @@ Therefore, I implemented
 for an insertion-optimized set.
 I reuse the hash table from
 [HashBrown's "raw"
-module](https://docs.rs/hashbrown/latest/hashbrown/raw/index.html),
+module](https://docs.rs/hashbrown/0.14.5/hashbrown/raw/index.html),
 and added a bit vector for the Bloom filter.
 Initially, I used a Bloom filter package that hashed each name four times,
 but soon realized hashing is slow.

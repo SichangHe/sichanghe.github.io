@@ -36,11 +36,24 @@
                 const offset = active.link.getBoundingClientRect().top - toc.getBoundingClientRect().top;
                 toc.scrollTop += offset - toc.clientHeight / 2;
             }
+            const sidebarOpen = document.getElementById("mdbook-sidebar-toggle-anchor");
+            const toggleSidebar = () => document.getElementById("mdbook-sidebar-toggle").click();
+            function show(contents) {
+                toc.hidden = !contents;
+                sidebar.hidden = contents;
+                button.setAttribute("aria-expanded", String(contents));
+                if (contents && active) centerActive();
+            }
             button.addEventListener("click", () => {
-                toc.hidden = !toc.hidden;
-                sidebar.hidden = !toc.hidden;
-                button.setAttribute("aria-expanded", String(!toc.hidden));
-                if (!toc.hidden && active) centerActive();
+                if (sidebarOpen.checked) return show(toc.hidden);
+                toggleSidebar();
+                show(true);
+            });
+            // The sidebar's own button always opens the list of pages.
+            sidebarOpen.addEventListener("change", () => { if (sidebarOpen.checked) show(false); });
+            // Where the sidebar covers the text, make way for the chosen heading.
+            list.addEventListener("click", e => {
+                if (e.target.closest("a") && document.body.clientWidth < 1080) toggleSidebar();
             });
             let active;
             function update() {

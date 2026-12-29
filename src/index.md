@@ -44,7 +44,7 @@ Independent thinker, interested in formal verification and systems problems of t
 
 <div
     class="link-farm"
-    style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; font-size: 1.25em;"
+    style="display: flex; flex-direction: row; flex-wrap: wrap; column-gap: 1.5em; justify-content: space-between; align-items: center; font-size: 1.25em;"
 >
 
 [![GitHub icon](https://github.githubassets.com/favicons/favicon.svg)
@@ -83,7 +83,7 @@ Channel](https://www.youtube.com/@sichanghe)
 
 [Older news](/news/2024fall.html)
 
-To comment on the news, please [go to the news page](/news/2025spring.html).
+To comment on the news, please [go to the news page](/news/2026spring.html).
 
 Press <kbd>s</kbd> to search, press <kbd>→</kbd> for next page!
 
