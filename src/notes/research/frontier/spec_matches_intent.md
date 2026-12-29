@@ -76,6 +76,10 @@ open, as far as our searches found; no order
     - partly done: [Lion](https://github.com/stonysystems/lion) says its "assumptions' joint satisfiability and the theorem domain's non-vacuity" are "machine-checked by concrete witness executions"
         - whether they are true of real runs is not proved: 2 clock reads in 1 ms already [fall outside the theorem](https://github.com/stonysystems/lion/blob/main/TCB_and_limitations.md)
 - tests of a concurrent or distributed system's spec, derived from what its clients need, w/o hand-writing
+- specs that a program doing nothing cannot meet
+    - mostly known practice: say the exact step & tie it to an event log that only trusted code writes, as [IronFleet](https://www.andrew.cmu.edu/user/bparno/papers/ironfleet.pdf) does
+        - our toy runtime in Verus, 1 thread, Dec 2026: invariants alone accepted 15 of 15 broken versions, the exact step 0 of 15, for about 1.7 lines of spec & proof per code line
+    - left: a duty forgotten in both spec & code; steps w/o an exact result, since another thread acts meanwhile
 - a set of real spec bugs, to measure what share each method finds
 - do people judge formal specs correctly? we found no user study on formal specs
 
