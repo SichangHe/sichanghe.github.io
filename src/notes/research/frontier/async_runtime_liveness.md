@@ -52,6 +52,12 @@ nearest others, each missing 1 piece
 open, as far as our searches found
 
 - a machine-checked bound w/ work stealing, any number of threads
+    - our idea: prove it on a fork of Lion, & state which order a thief must run stolen tasks in
+        - Tokio's thief runs the last stolen task first & queues the older ones, where they can be stolen again
+        - our model check of Tokio's rules, 2 to 4 threads, Dec 2026: a woken task can be stolen back & forth & never run
+        - on real Tokio w/ ordinary tasks it always ran in the end: worst wait 6.1 s in 200 runs
+        - by agents, not peer-reviewed; not raised w/ Tokio's maintainers
+        - main doubt: the proof may take over 12 months
 - waiters that cancel: the others are still woken, on running code
 - a verified I/O surface under such a runtime
 - 1 proof from the app's waiting code down to the scheduler: Jackdaw & Lion each assume the other's half
