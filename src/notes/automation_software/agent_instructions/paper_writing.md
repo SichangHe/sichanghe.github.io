@@ -18,8 +18,8 @@ Trade nuance for a claim that sticks; somewhat imprecise is fine, false is not.
     policies the RPSL fundamentally operates on" → "but lack generality".
 - Lead with the plain claim; move counts, populations, and proxies later,
     or define them once instead of repeating them:
-    "We find 193 (3.3%) sites with strong evidence of a shared owner" →
-    "We find strong evidence that many sites share an owner".
+    "We find 120 (2.4%) servers with strong evidence of a shared bug" →
+    "We find strong evidence that many servers share a bug".
 - Keep at most one hedge word ("most", "largely").
 - Collapse multi-way breakdowns into the fewest groups that carry the claim;
     merge categories in prose even if the analysis keeps them apart.
@@ -29,7 +29,7 @@ Trade nuance for a claim that sticks; somewhat imprecise is fine, false is not.
     with, not a hypothesis; do not announce novelty readers will assume.
 
 Turn a weakness into a bounded claim, never a headline.
-- "Our detector misses the newest LLMs" →
+- "Our scanner misses the newest servers" →
     "these numbers are lower bounds, because ..."; future work goes last.
 
 Write headlines.

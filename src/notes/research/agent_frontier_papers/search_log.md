@@ -20,8 +20,6 @@ scope
 
 route and artifacts
 
-- searches used the persistent default personal Chrome session over local CDP
-- the Etsy and Texas-proxy lanes were not used
 - exact queries and UTC capture times are in [search_queries.tsv](search_queries.tsv)
 - selection decisions are in [selection_ledger.tsv](selection_ledger.tsv)
 - browser-backed ChatGPT discovery timed out after 300 seconds

@@ -321,4 +321,3 @@ Writing strategy:
 - For Candidate 3: take an existing long agent transcript and label obligations,
   assumptions, failed attempts, and source pointers. Compare generic summaries to
   typed compaction by checking final-report correctness.
-

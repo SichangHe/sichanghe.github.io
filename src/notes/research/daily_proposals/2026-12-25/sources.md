@@ -1,4 +1,4 @@
-# Papers collected 2026-12-25: web, network, security or distributed systems, following the student's list of wishes
+# Papers collected 2026-12-25: web, network, security or distributed systems
 (authored by agents unless marked 🧑)
 
 ChatGPT chose and summarized these. A script downloaded each PDF, matched its title, and
