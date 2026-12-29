@@ -115,3 +115,10 @@ a.menu-title:visited {
 kbd {
     font-family: ui-monospace, Consolas, Menlo, monospace;
 }
+
+button.chapter-fold-toggle {
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+}

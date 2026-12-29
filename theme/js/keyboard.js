@@ -11,4 +11,10 @@
             }
         }
     });
+    // A label does not react to these keys by itself, unlike a real button.
+    document.getElementById("mdbook-sidebar-toggle").addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        e.currentTarget.click();
+    });
 })();

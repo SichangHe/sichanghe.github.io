@@ -60,6 +60,11 @@ def test(page: Page, site: str) -> None:
     press(page, "#mdbook-searchbar", "Escape", composing=False)
     expect(bar).to_be_hidden()
 
+    # The arrows in the sidebar open a section.
+    section = page.locator("#mdbook-sidebar li.chapter-item:not(.expanded):has(> ol)").first.element_handle()
+    section.query_selector(".chapter-fold-toggle").click()
+    assert "expanded" in section.get_attribute("class"), "a section opens"
+
     # Shortcuts for the sidebar and the page contents.
     sidebar = page.locator("#mdbook-sidebar-toggle-anchor")
     assert sidebar.is_checked(), "the sidebar starts open on a wide screen"

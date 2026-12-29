@@ -2,9 +2,6 @@
 
 /* global default_theme, default_dark_theme, default_light_theme, hljs, ClipboardJS */
 
-// Fix back button cache problem
-window.onunload = function() { };
-
 // Global variable, shared between modules
 function playground_text(playground, hidden = true) {
     const code_block = playground.querySelector('code');
