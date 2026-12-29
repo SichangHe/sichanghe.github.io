@@ -49,12 +49,17 @@ Explain what code does, why, control flow, assumptions, non-obvious info.
 Prove that the code ACTUALLY does what it is for.
 First, fully understand what it is for and what must always hold, from
 what the human wants.
-WHENEVER something must always hold, ALWAYS enforce it with
-the strongest possible programmatic way:
+🤖 Give every demand of the human about behaviour its own check, below their words. State what the user gets, not how the code does it, both what must happen and what must never happen, on the outermost function. Use the strongest check that fits:
 
-1. Verus specs in Rust, as strong and all-encompassing as possible.
+1. Verus specs, for decisions on plain data.
 1. Types that make the wrong state impossible to write.
-1. Annotate per `assumls help`.
+1. Simulation, for order, time, crashes and lost messages.
+1. Tests of the real program, for screens, speed and other programs.
+1. `assumls help`, for what no tool can check.
+
+🤖 NEVER weaken, delete or go around such a check: STOP and ask the human.
+
+🤖 A check counts only after it rejected code you broke on purpose.
 
 Rock solid and high-coverage evaluation is mandatory to
 have decent functionality and correctness.
