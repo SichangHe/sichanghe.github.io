@@ -5,7 +5,7 @@ C2PA](peripheral_literature.html#c2pa-implementation). Photos taken:
 
 | Click        | Capture Cam                                                   | ProofMode  |
 | ------------ | ------------------------------------------------------------- | ---------- |
-| [1733499304] | [bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7vcarjma] | [IMG_4717] |
+| 1733499304 | bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7vcarjma | IMG_4717 |
 
 ## Signers and public key
 
@@ -275,9 +275,7 @@ $ RUST_LOG=trace cargo r -- 1733499304.jpg trust
               "tiff": "http://ns.adobe.com/tiff/1.0/",
               "xmp": "http://ns.adobe.com/xap/1.0/"
             },
-            "exif:GPSLatitude": "33 deg 59' 21.47 N",
             "exif:ApertureValue": "1.6",
-            "exif:GPSLongitude": "118 deg 21' 16.58 W",
             "tiff:Make": "Apple",
             "exif:GPSAltitude": "0.00",
             "exif:GPSRadius": "approximate",
@@ -356,7 +354,6 @@ $ RUST_LOG=trace cargo r -- bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7
             ],
             "identifier": "bafybeicbxmbnzynhvoxr3x5mfly4ptc3rpeqbm7qokm4s3rbjpq6cmijsm",
             "url": "https://verify.numbersprotocol.io/asset-profile/bafybeicbxmbnzynhvoxr3x5mfly4ptc3rpeqbm7qokm4s3rbjpq6cmijsm",
-            "locationCreated": "34.021771068073, -118.290588268337",
             "dateCreated": "2024-12-08T17:46:21Z"
           },
           "kind": "Json"
@@ -402,9 +399,7 @@ $ RUST_LOG=trace cargo r -- bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7
               "xmp": "http://ns.adobe.com/xap/1.0/"
             },
             "EXIF:DateTimeOriginal": "2024-12-08T17:46:04Z",
-            "EXIF:GPSTimeStamp": "2024-12-08T17:46:04Z",
-            "EXIF:GPSLongitude": "-118.290588268337",
-            "EXIF:GPSLatitude": "34.021771068073"
+            "EXIF:GPSTimeStamp": "2024-12-08T17:46:04Z"
           },
           "kind": "Json"
         }
@@ -534,7 +529,3 @@ $ RUST_LOG=trace cargo r -- IMG_4717.JPG trust
 ```
 
 </details>
-
-[1733499304]: https://github.com/user-attachments/assets/d9504a4b-8b46-4b66-bb09-9518305a341d
-[bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7vcarjma]: https://github.com/user-attachments/assets/0a561df7-272d-40ab-9990-17cd620b4752
-[IMG_4717]: https://github.com/user-attachments/assets/f8bd31f3-4cfe-43b5-ba70-5f0fc6529a87
