@@ -30,8 +30,10 @@ jobs:
         run: rm -f _site/html/curriculum_vitae/index.html
       - name: Check for past problems
         run: scripts/check_site.sh _site/html
-      - name: Minify HTML and CSS
-        run: find _site/html -type f \( -name "*.html" -o -name "*.css" \) -print0 | xargs -0 ./minhtml
+      - name: Minify HTML, CSS and JavaScript
+        run: |
+          find _site/html -type f -name "*.html" -print0 | xargs -0 ./minhtml
+          npx --yes esbuild@0.25.10 _site/html/css/site.css _site/html/js/site.js _site/html/toc.js --minify --allow-overwrite --outdir=_site/html --outbase=_site/html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

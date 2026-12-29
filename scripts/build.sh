@@ -19,3 +19,13 @@ if ! echo "$sha256  $engine" | sha256sum --check --status 2>/dev/null; then
 fi
 [ -e "$root/linked/DeGenTWeb/.git" ] || echo "Linked repositories are not checked out: warnings about their missing files are expected here, not on GitHub." >&2
 "$engine" "$root" "$1"
+
+# Fewer and smaller downloads for visitors.
+cd "$1"
+cat vendor/css/variables.css vendor/css/general.css vendor/css/chrome.css vendor/highlight.css css/fonts.css css/override.css > css/site.css
+{ echo '@media print {'; cat vendor/css/print.css; echo '}'; } >> css/site.css
+cat js/search.js vendor/book.js js/math.js js/scroll.js js/keyboard.js > js/site.js
+rm -r vendor/css vendor/highlight.css vendor/book.js css/fonts.css css/override.css js/search.js js/math.js js/scroll.js js/keyboard.js
+without() { find . -name '*.html' -exec grep -L "$1" {} + | tr '\n' '\0' | xargs -0r sed -i "/$2/d"; }
+without 'class="katex' 'dist\/katex.min.css'
+without '<pre' 'vendor\/clipboard.min.js\|vendor\/highlight.js'

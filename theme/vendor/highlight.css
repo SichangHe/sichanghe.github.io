@@ -1,83 +1,273 @@
-/*
- * An increased contrast highlighting scheme loosely based on the
- * "Base16 Atelier Dune Light" theme by Bram de Haan
- * (http://atelierbram.github.io/syntax-highlighting/atelier-schemes/dune)
- * Original Base16 color scheme by Chris Kempson
- * (https://github.com/chriskempson/base16)
- */
+/* highlight.js colors for each theme, from mdBook. `:where` adds no weight, so the styles for inline code still win. */
+:where(.light, .rust, html:not(.js)) {
+    /*
+     * An increased contrast highlighting scheme loosely based on the
+     * "Base16 Atelier Dune Light" theme by Bram de Haan
+     * (http://atelierbram.github.io/syntax-highlighting/atelier-schemes/dune)
+     * Original Base16 color scheme by Chris Kempson
+     * (https://github.com/chriskempson/base16)
+     */
 
-/* Comment */
-.hljs-comment,
-.hljs-quote {
-  color: #575757;
+    /* Comment */
+    .hljs-comment,
+    .hljs-quote {
+      color: #575757;
+    }
+
+    /* Red */
+    .hljs-variable,
+    .hljs-template-variable,
+    .hljs-attribute,
+    .hljs-attr,
+    .hljs-tag,
+    .hljs-name,
+    .hljs-regexp,
+    .hljs-link,
+    .hljs-name,
+    .hljs-selector-id,
+    .hljs-selector-class {
+      color: #d70025;
+    }
+
+    /* Orange */
+    .hljs-number,
+    .hljs-meta,
+    .hljs-built_in,
+    .hljs-builtin-name,
+    .hljs-literal,
+    .hljs-type,
+    .hljs-params {
+      color: #b21e00;
+    }
+
+    /* Green */
+    .hljs-string,
+    .hljs-symbol,
+    .hljs-bullet {
+      color: #008200;
+    }
+
+    /* Blue */
+    .hljs-title,
+    .hljs-section {
+      color: #0030f2;
+    }
+
+    /* Purple */
+    .hljs-keyword,
+    .hljs-selector-tag {
+      color: #9d00ec;
+    }
+
+    .hljs {
+      display: block;
+      overflow-x: auto;
+      background: #f6f7f6;
+      color: #000;
+    }
+
+    .hljs-emphasis {
+      font-style: italic;
+    }
+
+    .hljs-strong {
+      font-weight: bold;
+    }
+
+    .hljs-addition {
+      color: #22863a;
+      background-color: #f0fff4;
+    }
+
+    .hljs-deletion {
+      color: #b31d28;
+      background-color: #ffeef0;
+    }
 }
 
-/* Red */
-.hljs-variable,
-.hljs-template-variable,
-.hljs-attribute,
-.hljs-attr,
-.hljs-tag,
-.hljs-name,
-.hljs-regexp,
-.hljs-link,
-.hljs-name,
-.hljs-selector-id,
-.hljs-selector-class {
-  color: #d70025;
+:where(.coal, .navy) {
+    /* Tomorrow Night Theme */
+    /* https://github.com/jmblog/color-themes-for-highlightjs */
+    /* Original theme - https://github.com/chriskempson/tomorrow-theme */
+    /* https://github.com/jmblog/color-themes-for-highlightjs */
+
+    /* Tomorrow Comment */
+    .hljs-comment {
+      color: #969896;
+    }
+
+    /* Tomorrow Red */
+    .hljs-variable,
+    .hljs-attribute,
+    .hljs-attr,
+    .hljs-tag,
+    .hljs-regexp,
+    .ruby .hljs-constant,
+    .xml .hljs-tag .hljs-title,
+    .xml .hljs-pi,
+    .xml .hljs-doctype,
+    .html .hljs-doctype,
+    .css .hljs-id,
+    .css .hljs-class,
+    .css .hljs-pseudo {
+      color: #cc6666;
+    }
+
+    /* Tomorrow Orange */
+    .hljs-number,
+    .hljs-preprocessor,
+    .hljs-pragma,
+    .hljs-built_in,
+    .hljs-literal,
+    .hljs-params,
+    .hljs-constant {
+      color: #de935f;
+    }
+
+    /* Tomorrow Yellow */
+    .ruby .hljs-class .hljs-title,
+    .css .hljs-rule .hljs-attribute {
+      color: #f0c674;
+    }
+
+    /* Tomorrow Green */
+    .hljs-string,
+    .hljs-value,
+    .hljs-inheritance,
+    .hljs-header,
+    .hljs-name,
+    .ruby .hljs-symbol,
+    .xml .hljs-cdata {
+      color: #b5bd68;
+    }
+
+    /* Tomorrow Aqua */
+    .hljs-title,
+    .hljs-section,
+    .css .hljs-hexcolor {
+      color: #8abeb7;
+    }
+
+    /* Tomorrow Blue */
+    .hljs-function,
+    .python .hljs-decorator,
+    .python .hljs-title,
+    .ruby .hljs-function .hljs-title,
+    .ruby .hljs-title .hljs-keyword,
+    .perl .hljs-sub,
+    .javascript .hljs-title,
+    .coffeescript .hljs-title {
+      color: #81a2be;
+    }
+
+    /* Tomorrow Purple */
+    .hljs-keyword,
+    .javascript .hljs-function {
+      color: #b294bb;
+    }
+
+    .hljs {
+      display: block;
+      overflow-x: auto;
+      background: #1d1f21;
+      color: #c5c8c6;
+    }
+
+    .coffeescript .javascript,
+    .javascript .xml,
+    .tex .hljs-formula,
+    .xml .javascript,
+    .xml .vbscript,
+    .xml .css,
+    .xml .hljs-cdata {
+      opacity: 0.5;
+    }
+
+    .hljs-addition {
+      color: #718c00;
+    }
+
+    .hljs-deletion {
+      color: #c82829;
+    }
 }
 
-/* Orange */
-.hljs-number,
-.hljs-meta,
-.hljs-built_in,
-.hljs-builtin-name,
-.hljs-literal,
-.hljs-type,
-.hljs-params {
-  color: #b21e00;
-}
+:where(.ayu) {
+    /*
+    Based off of the Ayu theme
+    Original by Dempfi (https://github.com/dempfi/ayu)
+    */
 
-/* Green */
-.hljs-string,
-.hljs-symbol,
-.hljs-bullet {
-  color: #008200;
-}
+    .hljs {
+      display: block;
+      overflow-x: auto;
+      background: #191f26;
+      color: #e6e1cf;
+    }
 
-/* Blue */
-.hljs-title,
-.hljs-section {
-  color: #0030f2;
-}
+    .hljs-comment,
+    .hljs-quote {
+      color: #5c6773;
+    }
 
-/* Purple */
-.hljs-keyword,
-.hljs-selector-tag {
-  color: #9d00ec;
-}
+    .hljs-variable,
+    .hljs-template-variable,
+    .hljs-attribute,
+    .hljs-attr,
+    .hljs-regexp,
+    .hljs-link,
+    .hljs-selector-id,
+    .hljs-selector-class {
+      color: #ff7733;
+    }
 
-.hljs {
-  display: block;
-  overflow-x: auto;
-  background: #f6f7f6;
-  color: #000;
-}
+    .hljs-number,
+    .hljs-meta,
+    .hljs-builtin-name,
+    .hljs-literal,
+    .hljs-type,
+    .hljs-params {
+      color: #ffee99;
+    }
 
-.hljs-emphasis {
-  font-style: italic;
-}
+    .hljs-string,
+    .hljs-bullet {
+      color: #b8cc52;
+    }
 
-.hljs-strong {
-  font-weight: bold;
-}
+    .hljs-title,
+    .hljs-built_in,
+    .hljs-section {
+      color: #ffb454;
+    }
 
-.hljs-addition {
-  color: #22863a;
-  background-color: #f0fff4;
-}
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-symbol {
+      color: #ff7733;
+    }
 
-.hljs-deletion {
-  color: #b31d28;
-  background-color: #ffeef0;
+    .hljs-name {
+        color: #36a3d9;
+    }
+
+    .hljs-tag {
+        color: #00568d;
+    }
+
+    .hljs-emphasis {
+      font-style: italic;
+    }
+
+    .hljs-strong {
+      font-weight: bold;
+    }
+
+    .hljs-addition {
+      color: #91b362;
+    }
+
+    .hljs-deletion {
+      color: #d96c75;
+    }
 }

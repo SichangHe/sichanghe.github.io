@@ -89,6 +89,9 @@ src/avatar.svg
 theme/favicon.svg
 theme/vendor/fonts/
 src/blogs/hue_grayscale_whiteboard.jpg
+src/blogs/*.webp
+src/github_mark.svg
+src/youtube_logo.svg
 src/diary/spring_2024_activities/flower_summit_talk_youtube.png
 src/notes/class_notes/media/image1.png
 src/notes/class_notes/media/image1.tiff

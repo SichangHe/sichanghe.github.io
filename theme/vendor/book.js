@@ -169,7 +169,8 @@ function mdbook_something_else_has_focus(e) {
     }
 
     // Syntax highlighting Configuration
-    hljs.configure({
+    // Absent on pages without code blocks, see build.sh.
+    window.hljs?.configure({
         tabReplace: '    ', // 4 spaces
         languages: [], // Languages used for auto-detection
     });
@@ -201,7 +202,7 @@ function mdbook_something_else_has_focus(e) {
             });
     } else {
         code_nodes.forEach(function(block) {
-            hljs.highlightBlock(block);
+            window.hljs?.highlightBlock(block);
         });
     }
 
@@ -330,11 +331,6 @@ aria-label="Show hidden lines"></button>';
     themePopup.querySelectorAll('button.theme').forEach(function(el) {
         themeIds.push(el.id);
     });
-    const stylesheets = {
-        ayuHighlight: document.querySelector('#mdbook-ayu-highlight-css'),
-        tomorrowNight: document.querySelector('#mdbook-tomorrow-night-css'),
-        highlight: document.querySelector('#mdbook-highlight-css'),
-    };
 
     function showThemes() {
         themePopup.style.display = 'block';
@@ -396,20 +392,10 @@ aria-label="Show hidden lines"></button>';
         let ace_theme;
 
         if (theme === 'coal' || theme === 'navy') {
-            stylesheets.ayuHighlight.disabled = true;
-            stylesheets.tomorrowNight.disabled = false;
-            stylesheets.highlight.disabled = true;
-
             ace_theme = 'ace/theme/tomorrow_night';
         } else if (theme === 'ayu') {
-            stylesheets.ayuHighlight.disabled = false;
-            stylesheets.tomorrowNight.disabled = true;
-            stylesheets.highlight.disabled = true;
             ace_theme = 'ace/theme/tomorrow_night';
         } else {
-            stylesheets.ayuHighlight.disabled = true;
-            stylesheets.tomorrowNight.disabled = true;
-            stylesheets.highlight.disabled = false;
             ace_theme = 'ace/theme/dawn';
         }
 
@@ -767,6 +753,7 @@ aria-label="Show hidden lines"></button>';
 
 (function clipboard() {
     const clipButtons = document.querySelectorAll('.clip-button');
+    if (!clipButtons.length) return;
 
     function hideTooltip(elem) {
         elem.firstChild.innerText = '';

@@ -43,7 +43,9 @@ What they do not cover:
 - a local build warns about some 27 missing files when the submodules are not checked out; on GitHub they are, so do not "fix" the links
 - after a style change, a returning visitor can see the old style for up to 10 minutes: reload without cache before looking for a bug
 - the comments under a page in `news/` or `blogs/` belong to its tab title: renaming the page in `src/SUMMARY.md` hides them
-- no Google-Fonts-like style sheet through `@import`: it delays every page; `css/override.css` names the 4 code font files itself
-- letters with accents, as in the name, come from `vendor/fonts/` (`assets` release): Computer Modern Unicode, SIL Open Font License, cut to U+00A0-017F and U+01CD-01DC with `pyftsubset --no-hinting --desubroutinize --layout-features=kern`
+- keep pages small (Dec 29: the front page takes about 100 KB, before 226 KB)
+  - `build.sh` joins the styles and scripts, and drops formula styles and code highlighting from pages without formulas or code: a new style or script file must be named there
+  - no pictures or fonts from other websites: each costs a new connection; pictures in WebP with `width` and `height`, so that the text does not jump
+  - fonts in `vendor/fonts/`, split by the letters named in `theme/css/fonts.css`, made with `pyftsubset --no-hinting --desubroutinize` from KaTeX 0.18.5 (`text`, `text_symbols`), CMU Serif from the npm package `computer-modern` 0.1.3 (`text_accents`) and `@fontsource/jetbrains-mono` 5.2.5 (`code`)
 - known, left as is
   - without JavaScript, the sidebar shows only a link to the home page

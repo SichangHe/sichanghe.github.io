@@ -47,13 +47,13 @@ Independent thinker, interested in formal verification and systems problems of t
     style="display: flex; flex-direction: row; flex-wrap: wrap; column-gap: 1.5em; justify-content: space-between; align-items: center; font-size: 1.25em;"
 >
 
-[![GitHub icon](https://github.githubassets.com/favicons/favicon.svg)
+[![GitHub icon](/github_mark.svg)
 GitHub](https://github.com/SichangHe)
 
 [🎓 CV](/curriculum_vitae/) & [PDF](/curriculum_vitae/cv-sichang_he.pdf)
 
 [![YouTube
-icon](https://www.gstatic.com/youtube/img/branding/youtubelogo/svg/youtubelogo.svg)
+icon](/youtube_logo.svg)
 Channel](https://www.youtube.com/@sichanghe)
 
 [🧠 Blog](/blogs/)

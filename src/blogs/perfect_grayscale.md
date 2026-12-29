@@ -21,9 +21,9 @@ However, we were plotting stacked areas like the left one below,
 which contains dense and tiny vertical bars,
 so a grayscale gradient seems to be our only option.
 <div style="display: flex; align-items: center; justify-content: space-around;">
-    <img src="https://github.com/SichangHe/internet_route_verification/assets/84777573/c3db5029-fa3c-470a-af22-feec7292f9ef"
+    <img src="stacked_areas.webp" width="1500" height="866"
         alt="Original stacked area plot example">
-    <img src="https://github.com/SichangHe/sichanghe.github.io/assets/84777573/36bb2ed2-545a-4146-ae9a-ab1da07ebe4f"
+    <img src="matplotlib_colormaps.webp" width="1280" height="337"
         alt="Sequential Matplotlib colormaps">
 </div>
 
@@ -44,9 +44,9 @@ After wasting an hour failing to find any implementation on the Internet,
 I rolled my own scripts to calculate RGB color values from hue and grayscale,
 which allowed hand-picking hues while still having perfect grayscale gradient:
 <div style="display: flex; justify-content: space-around;">
-    <img src="https://github.com/SichangHe/internet_route_verification/assets/84777573/6e18f178-3819-4d50-95b4-fc4a6ec46fa0"
+    <img src="grayscale_gradient.webp" width="1500" height="848"
         alt="Grayscale-gradient stacked area plot">
-    <img src="https://github.com/SichangHe/internet_route_verification/assets/84777573/7de03ae0-1468-4922-b2d2-502843eb2de9"
+    <img src="grayscale_gradient_printed.webp" width="1500" height="816"
         alt="Grayscale-gradient stacked area plot in grayscale">
 </div>
 
@@ -191,9 +191,9 @@ then convert each grayscale to linear RGB and apply the hue-grayscale to
 linear RGB conversion, and finally convert them back to sRGB. And, that is it!
 A perfect grayscale-gradient colormap with hand-picked hues.
 <div style="display: flex; justify-content: space-around;">
-    <img src="https://github.com/SichangHe/internet_route_verification/assets/84777573/6e18f178-3819-4d50-95b4-fc4a6ec46fa0"
+    <img src="grayscale_gradient.webp" width="1500" height="848"
         alt="Grayscale-gradient stacked area plot">
-    <img src="https://github.com/SichangHe/internet_route_verification/assets/84777573/7de03ae0-1468-4922-b2d2-502843eb2de9"
+    <img src="grayscale_gradient_printed.webp" width="1500" height="816"
         alt="Grayscale-gradient stacked area plot in grayscale">
 </div>
 

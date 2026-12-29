@@ -1,0 +1,142 @@
+/* Text: KaTeX_Main (MIT license) and, for accents, which it lacks, CMU Serif (SIL Open Font License); both are Computer Modern.
+   Code: JetBrains Mono (SIL Open Font License).
+   Split by letters, so that a page loads only what it shows; how they were made: scripts/README.md. */
+@font-face {
+    font-family: "Computer Modern";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../vendor/fonts/text_regular.woff2") format("woff2");
+    unicode-range: U+0020-007E, U+00A0, U+2010-2026;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../vendor/fonts/text_bold.woff2") format("woff2");
+    unicode-range: U+0020-007E, U+00A0, U+2010-2026;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../vendor/fonts/text_italic.woff2") format("woff2");
+    unicode-range: U+0020-007E, U+00A0, U+2010-2026;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../vendor/fonts/text_bold_italic.woff2") format("woff2");
+    unicode-range: U+0020-007E, U+00A0, U+2010-2026;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../vendor/fonts/text_symbols_regular.woff2") format("woff2");
+    unicode-range: U+00A7, U+00B0, U+00B1, U+00D7, U+2190-22FF;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../vendor/fonts/text_symbols_bold.woff2") format("woff2");
+    unicode-range: U+00A7, U+00B0, U+00B1, U+00D7, U+2190-22FF;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../vendor/fonts/text_symbols_italic.woff2") format("woff2");
+    unicode-range: U+00A7, U+00B0, U+00B1, U+00D7, U+2190-22FF;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../vendor/fonts/text_symbols_bold_italic.woff2") format("woff2");
+    unicode-range: U+00A7, U+00B0, U+00B1, U+00D7, U+2190-22FF;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../vendor/fonts/text_accents_regular.woff2") format("woff2");
+    unicode-range: U+00A1-00A6, U+00A8-00AC, U+00AE, U+00AF, U+00B2-00D6, U+00D8-016B, U+01CD-01DC;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../vendor/fonts/text_accents_bold.woff2") format("woff2");
+    unicode-range: U+00A1-00A6, U+00A8-00AC, U+00AE, U+00AF, U+00B2-00D6, U+00D8-016B, U+01CD-01DC;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../vendor/fonts/text_accents_italic.woff2") format("woff2");
+    unicode-range: U+00A1-00A6, U+00A8-00AC, U+00AE, U+00AF, U+00B2-00D6, U+00D8-016B, U+01CD-01DC;
+}
+
+@font-face {
+    font-family: "Computer Modern";
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../vendor/fonts/text_accents_bold_italic.woff2") format("woff2");
+    unicode-range: U+00A1-00A6, U+00A8-00AC, U+00AE, U+00AF, U+00B2-00D6, U+00D8-016B, U+01CD-01DC;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../vendor/fonts/code_regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../vendor/fonts/code_bold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../vendor/fonts/code_italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../vendor/fonts/code_bold_italic.woff2") format("woff2");
+}

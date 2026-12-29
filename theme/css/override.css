@@ -1,74 +1,5 @@
-/* KaTeX_Main has no accented letters; these are the same design, Computer Modern. */
-@font-face {
-    font-family: "CMU Latin";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("../vendor/fonts/cmu-latin-500-roman.woff2") format("woff2");
-    unicode-range: U+00A0-017F, U+01CD-01DC;
-}
-
-@font-face {
-    font-family: "CMU Latin";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("../vendor/fonts/cmu-latin-700-roman.woff2") format("woff2");
-    unicode-range: U+00A0-017F, U+01CD-01DC;
-}
-
-@font-face {
-    font-family: "CMU Latin";
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url("../vendor/fonts/cmu-latin-500-italic.woff2") format("woff2");
-    unicode-range: U+00A0-017F, U+01CD-01DC;
-}
-
-@font-face {
-    font-family: "CMU Latin";
-    font-style: italic;
-    font-weight: 700;
-    font-display: swap;
-    src: url("../vendor/fonts/cmu-latin-700-italic.woff2") format("woff2");
-    unicode-range: U+00A0-017F, U+01CD-01DC;
-}
-
-@font-face {
-    font-family: "JetBrains Mono";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.2.5/files/jetbrains-mono-latin-400-normal.woff2") format("woff2");
-}
-
-@font-face {
-    font-family: "JetBrains Mono";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.2.5/files/jetbrains-mono-latin-700-normal.woff2") format("woff2");
-}
-
-@font-face {
-    font-family: "JetBrains Mono";
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.2.5/files/jetbrains-mono-latin-400-italic.woff2") format("woff2");
-}
-
-@font-face {
-    font-family: "JetBrains Mono";
-    font-style: italic;
-    font-weight: 700;
-    font-display: swap;
-    src: url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.2.5/files/jetbrains-mono-latin-700-italic.woff2") format("woff2");
-}
-
 html {
-    font-family: "KaTeX_Main", "CMU Latin", "Times New Roman", serif
+    font-family: "Computer Modern", "Times New Roman", serif
 }
 
 :root {
@@ -178,4 +109,9 @@ a.menu-title:visited {
 /* mdBook's link blue is too dark to read well on these backgrounds. */
 :is(.navy, .coal) {
     --links: #4a9cc9;
+}
+
+/* 2 keys on the front page are no reason to load the code font. */
+kbd {
+    font-family: ui-monospace, Consolas, Menlo, monospace;
 }
