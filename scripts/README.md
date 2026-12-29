@@ -30,6 +30,7 @@ deploy, `.github/workflows/deploy.yml`
 - before a linked repository is hidden, renamed or deleted: first remove its submodule, its links in `src/` and its lines in `src/SUMMARY.md`, and publish
   - otherwise the next build fails, and the site shows the old pages until one succeeds
   - then delete older `github-pages` artifacts under Actions: anyone with a GitHub account can download them
+- `linked/DeGenTWeb` stays on its branch `website`: compare before moving it, as newer commits of `main` change published pages
 - a link in `src/` to a folder of a linked repository publishes all its files, also those no page mentions: link single files
 - `rm _site/html/curriculum_vitae/index.html` is on purpose: the address belongs to another repository's pages
   - when that page leaves `src/SUMMARY.md`, remove the step too, or every deploy fails
