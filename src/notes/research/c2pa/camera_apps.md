@@ -5,7 +5,7 @@ C2PA](peripheral_literature.html#c2pa-implementation). Photos taken:
 
 | Click        | Capture Cam                                                   | ProofMode  |
 | ------------ | ------------------------------------------------------------- | ---------- |
-| 1733499304 | bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7vcarjma | IMG_4717 |
+| 1733499304 | capture_cam | IMG_4717 |
 
 ## Signers and public key
 
@@ -67,7 +67,7 @@ Capture Cam seems to reuse its own pubkey w/ certificate issued by DigiCert.
 </summary>
 
 ```sh
-$ c2patool --certs bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7vcarjma.jpg | openssl x509 -text -noout
+$ c2patool --certs capture_cam.jpg | openssl x509 -text -noout
 Certificate:
     Data:
         Version: 3 (0x2)
@@ -318,7 +318,7 @@ $ RUST_LOG=trace cargo r -- 1733499304.jpg trust
   ]
 }
 
-$ RUST_LOG=trace cargo r -- bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7vcarjma.jpg trust
+$ RUST_LOG=trace cargo r -- capture_cam.jpg trust
 [2024-12-10T23:33:26Z DEBUG c2patool] Using trust anchors from Url(Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("contentcredentials.org")), port: None, path: "/trust/anchors.pem", query: None, fragment: None })
 [2024-12-10T23:33:26Z DEBUG c2patool] Using allowed list from Url(Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("contentcredentials.org")), port: None, path: "/trust/allowed.sha256.txt", query: None, fragment: None })
 [2024-12-10T23:33:26Z DEBUG c2patool] Using trust config from Url(Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("contentcredentials.org")), port: None, path: "/trust/store.cfg", query: None, fragment: None })
@@ -332,7 +332,7 @@ $ RUST_LOG=trace cargo r -- bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7
   "manifests": {
     "numbersprotocol:urn:uuid:92583583-b457-4c09-bb89-756ee7951cc8": {
       "claim_generator": "Numbers_Protocol c2patool/0.9.9 c2pa-rs/0.35.1",
-      "title": "bafybeicbxmbnzynhvoxr3x5mfly4ptc3rpeqbm7qokm4s3rbjpq6cmijsm",
+      "title": "<removed>",
       "format": "image/jpeg",
       "instance_id": "xmp:iid:bca14d74-857d-45f0-9c64-a01996492e43",
       "thumbnail": {
@@ -352,8 +352,8 @@ $ RUST_LOG=trace cargo r -- bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7
                 "name": "ra25"
               }
             ],
-            "identifier": "bafybeicbxmbnzynhvoxr3x5mfly4ptc3rpeqbm7qokm4s3rbjpq6cmijsm",
-            "url": "https://verify.numbersprotocol.io/asset-profile/bafybeicbxmbnzynhvoxr3x5mfly4ptc3rpeqbm7qokm4s3rbjpq6cmijsm",
+            "identifier": "<removed>",
+            "url": "<removed>",
             "dateCreated": "2024-12-08T17:46:21Z"
           },
           "kind": "Json"
@@ -372,8 +372,8 @@ $ RUST_LOG=trace cargo r -- bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7
         {
           "label": "numbers.assetTree",
           "data": {
-            "assetTreeCid": "bafkreifitnkbzucemuguagkc4zxg3ywvenaqbheqo4joepwxonc35ckphe",
-            "assetTreeSha256": "a89b541cd044650d401942e66e6de2d52341009c907712e23ed77345be894f39",
+            "assetTreeCid": "<removed>",
+            "assetTreeSha256": "<removed>",
             "assetTreeSignature": "0xb95262c7947c87b5de6b26d4233eb66ca325634dec7df4729e758172231ad21b303c64c2d9073fbc1b4960a23dda9f7600ecab7b66d91548a99622e3c631c6331b",
             "committer": "0x51130dB91B91377A24d6Ebeb2a5fC02748b53ce1"
           }
@@ -381,9 +381,9 @@ $ RUST_LOG=trace cargo r -- bafybeiaq7b5fyime2l3lb6niajrmksfipe26r2rycxius3twog7
         {
           "label": "numbers.integrity.json",
           "data": {
-            "nid": "bafybeicbxmbnzynhvoxr3x5mfly4ptc3rpeqbm7qokm4s3rbjpq6cmijsm",
+            "nid": "<removed>",
             "publicKey": "ra25",
-            "mediaHash": "f05977bbc4454dc596d9a1bb6b83261992fa545e26dde1716ccbcae39c85c007",
+            "mediaHash": "<removed>",
             "captureTimestamp": 1733679964
           }
         },
