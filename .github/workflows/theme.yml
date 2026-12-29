@@ -1,0 +1,17 @@
+name: Test the theme
+on:
+  push:
+    paths: ["theme/**", "scripts/build.sh", "scripts/test_theme.py", ".github/workflows/theme.yml"]
+  pull_request:
+    paths: ["theme/**", "scripts/build.sh", "scripts/test_theme.py", ".github/workflows/theme.yml"]
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/fetch_assets.sh
+      - run: scripts/build.sh _site/html
+      - run: pip install --quiet playwright==1.49.1
+      - run: python scripts/test_theme.py _site/html

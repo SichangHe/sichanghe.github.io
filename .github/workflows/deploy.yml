@@ -27,7 +27,9 @@ jobs:
           AGENTS_DIR=/notes/automation_software/
           cp "src${AGENTS_DIR}AGENTS.md" "_site/html${AGENTS_DIR}"
       - name: Remove dummy CV for search indexing, making clicks fall through to the other repository's pages
-        run: rm _site/html/curriculum_vitae/index.html
+        run: rm -f _site/html/curriculum_vitae/index.html
+      - name: Check for past problems
+        run: scripts/check_site.sh _site/html
       - name: Minify HTML and CSS
         run: find _site/html -type f \( -name "*.html" -o -name "*.css" \) -print0 | xargs -0 ./minhtml
       - name: Upload artifact

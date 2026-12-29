@@ -17,4 +17,5 @@ if ! echo "$sha256  $engine" | sha256sum --check --status 2>/dev/null; then
     chmod 755 "$download"
     mv "$download" "$engine"
 fi
+[ -e "$root/linked/DeGenTWeb/.git" ] || echo "Linked repositories are not checked out: warnings about their missing files are expected here, not on GitHub." >&2
 "$engine" "$root" "$1"
