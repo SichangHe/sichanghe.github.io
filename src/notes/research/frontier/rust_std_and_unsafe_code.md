@@ -62,6 +62,7 @@ nearest others, each missing 1 piece
 open, as far as our searches found
 
 - prove the std specs that systems proofs assume (e.g. `vstd`) against std's own code
+    - under way by the Verus team: [plan to join verify-rust-std](https://github.com/model-checking/verify-rust-std/issues/554), branch `verify-rustlib`
     - incl. moving a contract proved in 1 tool into another w/o trusting the translation
 - 1 verifier that proves real std code under an aliasing model, foundational
 - `Arc` & atomics: functional correctness (not only UB freedom) on std's code under relaxed memory, w/o patched or trusted rules

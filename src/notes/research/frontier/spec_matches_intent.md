@@ -43,6 +43,9 @@ nearest others, each missing 1 piece
         - they hid code bugs, system-level spec problems, or both
         - incl. [Lion](async_runtime_liveness.md): 11 of 72 external specs, 3 code bugs (their table)
     - misses: a spec some code could satisfy, but the real code does not
+- trusted specs, tested: [verus-spec-check](https://github.com/tautschnig/verus-spec-check) runs Verus specs against the real code
+    - use it names: "automatically testing the soundness of assumed specifications and axioms"
+    - [open PR](https://github.com/verus-lang/verus/pull/3539), Nov 2026: std specs in Verus, "two of them have been wrong in ways that let verified code prove false facts"
 - no code needed: [Scope](https://doi.org/10.1145/3779212.3790152), ASPLOS 2026
     - rule-based consistency checks on Arm's confidential computing spec: 35 bugs confirmed by Arm
     - "treats the specification as the sole ground truth", so finds self-contradiction, not intent
@@ -63,15 +66,15 @@ nearest others, each missing 1 piece
     - agents prove a benchmark spec impossible or its reference code wrong
     - "cannot ensure that specifications are semantically correct or complete"
 
-open, as far as our searches found; most promising first (our judgment)
+open, as far as our searches found; no order
 
-- trusted specs that are possible but false: test them against the real external code
-    - e.g. OS calls & libraries under `external_body` in Verus
-    - why promising: the real code is an oracle, unlike intent; Anchor shows such specs get much wrong
+- trusted specs of OS calls & concurrent code that are possible but false
+    - for plain functions the tools above do it; here results depend on state & interleaving, so a random test says little
 - are the assumptions of a liveness proof satisfiable & true of real environments?
     - if not satisfiable, the proof says nothing
     - Anchor covers only pre/postconditions (Floyd-Hoare logic)
-    - fits Lion, whose assumptions are not machine-checked
+    - partly done: [Lion](https://github.com/stonysystems/lion) says its "assumptions' joint satisfiability and the theorem domain's non-vacuity" are "machine-checked by concrete witness executions"
+        - whether they are true of real runs is not proved: 2 clock reads in 1 ms already [fall outside the theorem](https://github.com/stonysystems/lion/blob/main/TCB_and_limitations.md)
 - tests of a concurrent or distributed system's spec, derived from what its clients need, w/o hand-writing
 - a set of real spec bugs, to measure what share each method finds
 - do people judge formal specs correctly? we found no user study on formal specs

@@ -79,6 +79,7 @@ open, as far as our searches found
     - safety already reaches such code (ReFlex ports, Holt); liveness proofs are on code written for them
     - our idea: add liveness on top of ReFlex's Raft proofs, w/ Lion's event-log method
         - main risk: ReFlex & Lion authors overlap & may be doing it
+        - main doubt: real stalls in deployed Raft come from partial partitions ([openraft 2080](https://github.com/databendlabs/openraft/issues/2080)), full queues between tasks ([2230](https://github.com/databendlabs/openraft/issues/2230)) & membership change, which a first theorem would leave out
 - liveness across crash-restart from disk, w/o assuming crashes stop for every node
     - lead: [a Lean model of Viewstamped Replication](https://github.com/ityonemo/vsr/pull/6) claims liveness w/ restarts (commit messages only, not checked)
 - liveness across membership change
