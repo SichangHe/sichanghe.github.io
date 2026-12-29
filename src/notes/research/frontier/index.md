@@ -14,9 +14,15 @@ verified systems, the current direction
 - running a program's tasks: [async runtime liveness](async_runtime_liveness.md)
     - best: every woken task runs again, machine-checked on real Rust code, 1 thread per runtime
     - stops at: tasks that move between threads
-- distributed systems on running code: no page yet
-    - material: [verification database](../distributed_verification_db/index.md), [topic notes](../topic_studies/distributed_systems.md)
-- Rust standard library & unsafe code: no page yet
-    - material: [topic notes](../topic_studies/formal_verification_rust.md), [paper takeaways](../paper_takeaways/rustv.md)
-- does the spec say what people meant: no page yet
-    - material: [paper takeaways](../paper_takeaways/spec.md)
+- distributed systems on running code: [verified distributed systems](verified_distributed_systems.md)
+    - best: a consensus protocol that tolerates lying nodes (PBFT), proved safe & live on running Lean code; preprint
+    - stops at: code written for the proof; no liveness of code people already deploy
+    - more: [verification database](../distributed_verification_db/index.md), [topic notes](../topic_studies/distributed_systems.md)
+- Rust [standard library & unsafe code](rust_std_and_unsafe_code.md)
+    - best: 11,970 of 16,748 auto-generated bounded checks on std pass, no new memory-safety bug
+    - stops at: generics, aliasing rules, concurrency under relaxed memory
+    - more: [topic notes](../topic_studies/formal_verification_rust.md), [paper takeaways](../paper_takeaways/rustv.md)
+- [does the spec say what people meant](spec_matches_intent.md)
+    - best: 3 ways to test a spec found 10 spec bugs in 6 verified systems
+    - stops at: a person must judge the intent; no measure of the bugs left
+    - more: [paper takeaways](../paper_takeaways/spec.md)
