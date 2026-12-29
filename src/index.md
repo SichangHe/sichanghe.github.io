@@ -87,6 +87,8 @@ To comment on the news, please [go to the news page](/news/2026spring.html).
 
 Press <kbd>s</kbd> to search, press <kbd>→</kbd> for next page!
 
+<!-- 🧑 The "Don't click" button stays: it is something special that others don't do.
+Do not ask about it again without a strong case against it. -->
 <div style="display: flex; justify-content: center;">
 <button
     id="dont-click"

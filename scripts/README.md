@@ -22,6 +22,14 @@ They live in the [`assets` release](https://github.com/SichangHe/sichanghe.githu
 run `scripts/fetch_assets.sh` before building to download them into place.
 To add one, upload it to that release and add a line to the script.
 
+## Settled by the human: do not ask or propose again
+
+Only a strong new case reopens one of these.
+- the "Don't click" button on the front page stays: 🧑 "It is something special that others don't do."
+- the opinions on the About page stay: 🧑 "We can have opinions."
+- news says when something started, not when it ended: 🧑 "We just need to say when we started."
+- the CV page may be small on a phone: 🧑 "that's how CVs behave"
+
 ## Before you change something: past problems
 
 `scripts/check_site.sh` runs in each deploy and stops one that repeats a past problem of `deploy.yml`, the linked repositories, links to folders, or search engines; its messages say what to keep.

@@ -19,3 +19,5 @@ unless the human explicitly says otherwise.
 need no authorship line; they are human-authored by default.
 
 🤖 Building or previewing the website: `scripts/README.md`.
+
+🤖 Before you ask the human about the website or propose a change to it: read "Settled by the human" in `scripts/README.md`.
