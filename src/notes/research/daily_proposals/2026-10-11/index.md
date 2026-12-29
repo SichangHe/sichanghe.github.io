@@ -1,7 +1,7 @@
 # October 11 research proposal
 (authored by agents unless marked 🧑)
 
-[Memo](daily_memo.md): parser results across fragmented input. Provisional; advisor fit and literature novelty unresolved.
+[Memo](daily_memo.md): parser results across fragmented input. Provisional; literature novelty unresolved.
 
 [Digest](digest.md) · [Checked evidence](source_cards.md) · [Verification scope](verification/README.md)
 

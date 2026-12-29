@@ -6,4 +6,4 @@ Read [the memo](daily_memo.md) for the proposed research and its limits, or [the
 - [checked source evidence](source_cards.md)
 - [small Verus check scope](verification/budget_scope.md)
 
-The proposal remains provisional: no allocator bound was proved; advisor fit and literature novelty are missing.
+The proposal remains provisional: no allocator bound was proved; literature novelty is not established.

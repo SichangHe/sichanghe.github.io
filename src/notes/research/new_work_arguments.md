@@ -322,11 +322,3 @@ Writing strategy:
   assumptions, failed attempts, and source pointers. Compare generic summaries to
   typed compaction by checking final-report correctness.
 
-### 🤖 Paper-collection status (2026-05-24)
-
-The paper collection remains readable but not writable to this agent. A direct
-failed with `Permission denied`. Existing VeruSAGE and KVerus root PDFs and OCR
-directories are present. Because the collection is not writable, this agent did
-not download PDFs or fabricate local citations. The human was emailed a concise
-`[omo]` reminder asking for write permission to
-before PDF downloads continue.

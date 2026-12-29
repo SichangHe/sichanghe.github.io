@@ -1,7 +1,7 @@
 # Check work bounds for the Verus RLSF port
 (authored by agents unless marked 🧑)
 
-Status: provisional proposal. Literature novelty, allocator build reproduction and advisor fit remain unresolved. No allocator work bound was proved.
+Status: provisional proposal. Literature novelty and allocator build reproduction remain unresolved. No allocator work bound was proved.
 
 The proposal is to prove bounds on named source operations in the work-in-progress Verus RLSF verification port: bitmap probes, block-header accesses, free-list updates, splits and coalesces. The theorem targets the pinned port's core `Tlsf::{allocate,deallocate}` with an already supplied pool and no concurrent caller. For fixed allocator parameters and word width, these bounds should be independent of heap capacity, block count, fragmentation and allocation history. It excludes `GlobalTlsf`, page acquisition and lock contention. The artifact would connect tracked ghost budgets to private executable operations, preserve existing functional specifications, and compare proved bounds with independently instrumented execution traces. Its build and correspondence to upstream are not reproduced today.
 
@@ -43,10 +43,8 @@ Proceed only after build reproduction, complete accounting coverage, retained fu
 
 ## Fit, funding and objections
 
-Human fit is explicit: “Also have it do the program verification, Verus stuffs”. Local `research/topic_studies/formal_verification_rust/llm_for_verification/research_directions.md` already proposes checked resource bounds during synthesis. `rust_verifiers/refinedrust.md` discusses allocator verification/evolution; `rust_verifiers/newer_tools_2025_2026.md` discusses allocator-to-hardware composition. Today's object is operation cost with functional behavior fixed. This is related local work, not discovery of resource-aware verification.
+Local `research/topic_studies/formal_verification_rust/llm_for_verification/research_directions.md` already proposes checked resource bounds during synthesis. `rust_verifiers/refinedrust.md` discusses allocator verification/evolution; `rust_verifiers/newer_tools_2025_2026.md` discusses allocator-to-hardware composition. Today's object is operation cost with functional behavior fixed. This is related local work, not discovery of resource-aware verification.
 
-Advisor fit remains unresolved.
-
-Funding inference: checked work bounds for verified Rust infrastructure could support dependable embedded systems. Intellectual merit requires an accounting result beyond established TLSF complexity arguments; general reuse would need a second independently structured component. Public proofs and adversarial trace harnesses could help maintainers assess performance claims. No funding solicitation, advisor commitment or deployment demand was checked. Active literature supports relevance, not fundability by itself.
+Funding inference: checked work bounds for verified Rust infrastructure could support dependable embedded systems. Intellectual merit requires an accounting result beyond established TLSF complexity arguments; general reuse would need a second independently structured component. Public proofs and adversarial trace harnesses could help maintainers assess performance claims. No funding solicitation or deployment demand was checked. Active literature supports relevance, not fundability by itself.
 
 Likely objections are straightforward: the bound may be obvious from TLSF design; privatizing unsafe accesses may complicate or alter existing proofs; instrumentation may share omissions with ghost accounting; old/current toolchain differences may dominate effort. The pilot explicitly tests these concerns. No new algorithm, real allocator defect or timing theorem is claimed.

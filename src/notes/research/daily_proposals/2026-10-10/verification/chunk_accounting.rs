@@ -1,6 +1,5 @@
 use vstd::prelude::*;
 
-// 🧑 "Also have it do the program verification, Verus stuffs"
 verus! {
 proof fn append_preserves_prefix(old: Seq<u8>, chunk: Seq<u8>)
     ensures

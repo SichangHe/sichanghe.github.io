@@ -245,6 +245,3 @@
 - official artifact
   - [Figshare snapshot](https://figshare.com/s/2ab7020cacaffcf0d258)
   - local SHA-256: `70f2d599f09171c960a06a656ab01a883f12655eb0ad82d520480066ddb15579`
-- forwarded Scholar alert
-  - discovery evidence only
-  - no wrapped alert URL is used as technical evidence

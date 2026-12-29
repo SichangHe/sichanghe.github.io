@@ -523,14 +523,6 @@ Concrete evaluation plan:
 - Compare against direct prompting, AutoVerus-style repair, RAG-only retrieval,
   and a smart coding-agent baseline with the same Verus wrapper.
 
-Paper repository status: root PDFs for `VeruSAGE` and `KVerus` already exist in
-that repository is readable but not writable by the agent account; ACL test failed
-with `Permission denied` at both the collection root and an existing per-paper
-directory. The available OCR convention is `ocr_all.py`, which runs
-`marker_single` over root PDFs not listed in `done_ocr.txt`; it was not practical
-or safe to run because the repository already has unrelated uncommitted OCR
-outputs and the agent cannot write new root PDFs.
-
 ## 🤖 Agent-added verification transfer (2026-06-07): web/L7 trusted boundary
 
 - 🤖 Best transfer: verify small boundary components that decide what a web

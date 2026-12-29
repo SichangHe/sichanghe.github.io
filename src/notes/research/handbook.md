@@ -2,9 +2,8 @@ handbook.md: long-context policy following 🤖
 
 scope
 
-- assumption: “our DL/agent work” means the local agent-frontier, policy-compliance, and auditable-context agendas
-  - no separately named local `DL` project was identifiable
-- discovery route: the persistent PB Chrome route, then Google Scholar
+- long-context policy following by agents
+- discovery: Google Scholar
   - queries: `tau-bench policy following agent`, `long-horizon agent benchmark ICML ICLR`, `Terminal-Bench agent benchmark`, and `AgentIF instruction following agentic`
   - Scholar did not yet return the exact HANDBOOK.md title on 2026-07-29; the paper was submitted the day before
 

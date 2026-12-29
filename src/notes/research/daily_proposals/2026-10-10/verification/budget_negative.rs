@@ -1,6 +1,5 @@
 include!("budget.rs");
 
-// 🧑 "Also have it do the program verification, Verus stuffs"
 verus! {
 proof fn overspend()
 {

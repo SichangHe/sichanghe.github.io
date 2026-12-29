@@ -68,7 +68,3 @@ Concrete evaluation plan:
 - Required artifact: an inspectable compaction log where every compacted claim is
   tagged as exact quote, derived fact, assumption, failed attempt, open
   obligation, or stale/deleted branch.
-
-Paper repository status: PDFs for several foundational adjacent papers already
-new memory-compaction PDFs because the collection is not writable by
-the agent account. URLs above are recorded as fallbacks until PDFs can be added.

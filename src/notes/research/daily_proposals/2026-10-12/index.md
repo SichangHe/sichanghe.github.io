@@ -9,4 +9,4 @@ research
 
 limits
 - no recovery implementation or proof
-- literature novelty and advisor fit unresolved
+- literature novelty unresolved

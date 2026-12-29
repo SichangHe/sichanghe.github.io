@@ -1,6 +1,5 @@
 use vstd::prelude::*;
 
-// 🧑 "Also have it do the program verification, Verus stuffs"
 verus! {
 pub tracked struct Budget { pub ghost remaining: nat }
 

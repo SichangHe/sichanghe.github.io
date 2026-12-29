@@ -88,14 +88,14 @@
          *
          * Example:
          *
-         *   $280 / $480
+         *   $100 / $120
          *   ...
-         *   [ $58.00 ]  <- strategy price
+         *   [ $7.00 ]  <- strategy price
          *
          * Expanded underneath:
          *
-         *   $280 Call   $58.00
-         *   $480 Call    $0.01
+         *   $100 Call   $10.00
+         *   $120 Call    $3.00
          *
          * Those individual leg prices are NOT the denominator for the
          * aggregate Greeks shown above them.

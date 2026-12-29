@@ -1,6 +1,6 @@
 # 🤖 VeriSkill: August 2026
 
-## direct answers to the human follow-up
+## direct answers
 
 - public status as of 2026-08-03
   - VeriSkill is publicly available only as arXiv v1, submitted 2026-07-30

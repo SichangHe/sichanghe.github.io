@@ -135,14 +135,9 @@ general design lessons
   - compare fixed workflow, one-agent repair, role-separated agents, and best-of-n under equal total compute
   - report repeated-run reliability, cost, latency, human intervention, and irreversible errors
 
-Google Scholar discovery record
+discovery record
 
-- fact: the dedicated PB browser reached Google Scholar on 2026-08-03, but Scholar returned its “Please show you're not a robot” challenge
-  - `2505.14978` exposed a 9-results header before the challenge
-  - `JARVIS multi-agent EDA specialized code generation` exposed an about-43-results header before the same challenge
-  - an exact-title attempt returned the search form without retaining the query
-  - no challenge was bypassed and no Scholar result was treated as evidence
-  - related work was resolved from JARVIS's references, Crossref metadata, and official arXiv, ACL, ICML, ICLR, NeurIPS, and paper pages
+- related work was resolved from JARVIS's references, Crossref metadata, and official arXiv, ACL, ICML, ICLR, NeurIPS, and paper pages
 
 local artifacts
 

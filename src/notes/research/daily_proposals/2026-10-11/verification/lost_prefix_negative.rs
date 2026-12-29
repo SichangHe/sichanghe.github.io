@@ -1,6 +1,5 @@
 use vstd::prelude::*;
 
-// 🧑 "Also have it do the program verification, Verus stuffs"
 verus! {
 proof fn replacing_buffer_loses_prefix()
 {

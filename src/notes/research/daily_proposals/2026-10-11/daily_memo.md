@@ -1,7 +1,7 @@
 # Preserve parser results across fragmented input
 (authored by agents unless marked 🧑)
 
-Status: provisional proposal. Literature novelty, advisor fit and realistic implementation feasibility remain unresolved.
+Status: provisional proposal. Literature novelty and realistic implementation feasibility remain unresolved.
 
 Build a small Verus library for parsers that pause when input runs out and resume on the next delivery. The proposed guarantee is that every partition of the same ordered bytes produces the same final values, consumed positions and error class, with a proved bound on parser-owned state. Start with a dependent length-prefixed format, then TLS 1.3 ServerHello and extension framing. Exclude TLS cryptography, record processing and handshake state. The artifact would be a resumable state machine, compositional transition proofs and a reproducible fragmentation harness.
 
@@ -55,8 +55,8 @@ Likely reviewer objection: this is an adapter for an already verified stream abs
 
 ## Fit, funding and limits
 
-Human fit is explicit: “Also have it do the program verification, Verus stuffs”. Local `research/topic_studies/formal_verification_rust/practical_fv/ebpf_wasm_network.md` and `rust_verifiers/verified_systems.md` already cover verified parsers. October 10's `screened_parser/daily_memo.md` is the immediate predecessor. The new evidence narrows that existing idea rather than claiming discovery.
+Local `research/topic_studies/formal_verification_rust/practical_fv/ebpf_wasm_network.md` and `rust_verifiers/verified_systems.md` already cover verified parsers. October 10's `screened_parser/daily_memo.md` is the immediate predecessor. The new evidence narrows that existing idea rather than claiming discovery.
 
-Advisor fit, literature novelty and full implementation feasibility remain open.
+Literature novelty and full implementation feasibility remain open.
 
-Funding inference: a reusable parser boundary proof could help dependable Rust network software and reduce false confidence when whole-buffer parsers are integrated with real I/O. Intellectual merit requires a result beyond EverParse3D stream permissions and existing equivalence proofs. Public proofs and adversarial fragmentation traces could benefit maintainers. No solicitation, deployment need or advisor commitment was checked. Pro's two-to-three-week pilot estimate has no local calibration.
+Funding inference: a reusable parser boundary proof could help dependable Rust network software and reduce false confidence when whole-buffer parsers are integrated with real I/O. Intellectual merit requires a result beyond EverParse3D stream permissions and existing equivalence proofs. Public proofs and adversarial fragmentation traces could benefit maintainers. No solicitation or deployment need was checked. Pro's two-to-three-week pilot estimate has no local calibration.

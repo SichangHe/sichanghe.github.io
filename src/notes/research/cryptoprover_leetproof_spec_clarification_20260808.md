@@ -56,8 +56,8 @@ example, proving that a sort routine preserves length does not prove that it
 sorts. CryptoProver blocks the agent from weakening the frozen public contract,
 but it does not prove that the human chose a complete public contract.
 
-This is the answer to the “pointless specification” objection. If no meaningful
-public contract were fixed before generation, the objection would be decisive:
+The public contract keeps the specification from being pointless. Without a
+meaningful public contract fixed before generation, it would be pointless:
 an agent could merely describe whatever the implementation already does. In
 CryptoProver, however, the public contracts are human-written, frozen inputs,
 and the agent may not weaken them. Agent-generated internal contracts can mirror
@@ -168,7 +168,7 @@ tests leaves the central English-intent risk unresolved. [LP]
 
 ## The Verus benchmark principle
 
-The human's objection is correct: one human specification cannot be treated as
+One human specification cannot be treated as
 infallible ground truth. Human and agent specifications should be judged against
 the same independent semantic evidence, not against one another's text.
 
@@ -182,7 +182,7 @@ or agent win.
 
 This principle does not make informal intent perfectly provable. It makes human
 and agent omissions equally visible and prevents either source from becoming the
-oracle. The manager owns the concrete benchmark design, staging, and launch.
+oracle.
 
 ### CP — CryptoProver
 

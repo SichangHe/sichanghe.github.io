@@ -18,9 +18,4 @@ Focused review conclusion
 - source cards contain task, benchmark, baseline, metric, result and limitation
   - paper identities and exact quotations checked against fresh PDFs
   - numerical results not reproduced
-- local human-interest notes explicitly discuss storage engines and crash consistency
-  - existing notes are agent-authored planning evidence
-  - human request for Verus/program verification is the authoritative fit evidence
-- advisor evidence missing
-  - agent-passed status rejected
 - unsupported gap: admission plus complete-recovery budget absent from prior systems

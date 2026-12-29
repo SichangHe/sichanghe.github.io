@@ -3,7 +3,7 @@ Bound recovery work before accepting a transaction
 
 status
 - provisional research proposal with six checked primary papers
-- literature novelty, advisor fit and implementation feasibility remain unresolved
+- literature novelty and implementation feasibility remain unresolved
 - no system was implemented or verified today
 
 proposal

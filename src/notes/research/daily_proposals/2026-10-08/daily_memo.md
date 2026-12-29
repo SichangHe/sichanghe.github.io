@@ -1,7 +1,7 @@
 # Test Verus translations against concrete meanings
 (authored by agents unless marked 🧑)
 
-No verifier defect was found. This is an archived candidate, with literature novelty, advisor fit and meaningful pilot evidence still missing; no decision is requested today.
+No verifier defect was found. This is an archived candidate, with literature novelty and meaningful pilot evidence still missing; no decision is requested today.
 
 Status: provisional proposal. Today's family differs from recent daily memos. The small verification check below ran; the proposed research system has not been built.
 
@@ -39,10 +39,8 @@ Stop if the first supported fragment produces no increment over exact mutation/u
 
 ## Fit, objections and limits
 
-Human fit is explicit: “Also have it do the program verification, Verus stuffs”. Relevant existing notes include `research/static_analysis.md` and `research/topic_studies/formal_verification_rust/practical_fv/spec_quality_trusted_base.md`. The latter concerns specification quality and trusted boundaries; this candidate concerns whether the verifier preserves an already defined source meaning. Cancellation-history testing and storage-boundary checks were screened out because the local topic studies already develop them.
+Relevant existing notes include `research/static_analysis.md` and `research/topic_studies/formal_verification_rust/practical_fv/spec_quality_trusted_base.md`. The latter concerns specification quality and trusted boundaries; this candidate concerns whether the verifier preserves an already defined source meaning. Cancellation-history testing and storage-boundary checks were screened out because the local topic studies already develop them.
 
-Advisor fit remains unresolved.
-
-Funding inference: a reliable Verus testing artifact could help systems developers avoid false confidence in verified Rust. Intellectual merit requires a demonstrated oracle/localization or coverage advantage over established verifier testing. Public minimized examples and pinned replay records could benefit maintainers. No funding call, advisor commitment or production deployment was checked. The 2026 semantic work supports timing, not fundability by itself.
+Funding inference: a reliable Verus testing artifact could help systems developers avoid false confidence in verified Rust. Intellectual merit requires a demonstrated oracle/localization or coverage advantage over established verifier testing. Public minimized examples and pinned replay records could benefit maintainers. No funding call or production deployment was checked. The 2026 semantic work supports timing, not fundability by itself.
 
 Likely objections: this could be a straightforward port of state embedding or translation validation; the oracle may share the same semantic mistake as the verifier; finite integer examples may miss the difficult systems features; upstream already has broad tests; seeded faults may favor our generator. Answer with independent oracle tests, upstream coverage inspection and held-out historical evidence. These answers are planned, not established.

@@ -260,12 +260,6 @@ Concrete evaluation plan:
   not just success rate; it is whether the hybrid path reduces rediscovery,
   lowers unsafe clicks, and makes outcomes auditable.
 
-Paper repository status: existing PDFs/notes include several browser-agent
-papers such as AgentOccam, BrowserAgent, Branch-and-Browse, Beyond Browsing,
-APISENSOR, and internal-API work. Missing high-value PDFs for BrowserGym,
-WorkArena, and VisualWebArena could not be downloaded by this agent because the
-paper repository ACL denies writes to the agent account.
-
 ## 🤖 Agent-added broad directions (2026-06-07): beyond receipts-as-infra
 
 - 🤖 Causal receipts: keep the flight-recorder idea, but frame it as causal

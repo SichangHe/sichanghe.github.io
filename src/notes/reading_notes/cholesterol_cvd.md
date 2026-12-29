@@ -131,9 +131,7 @@ So the answer to the original controversy is: cholesterol/ApoB-containing partic
 
 Evidence collection:
 
-- Perplexity: used existing long-running Chrome via CDP, signed-in profile, discovery result saved then quarantined outside the notes repo
-- Gemini: used existing long-running Chrome via CDP, discovery result saved then quarantined outside the notes repo
-- Google Scholar: used existing long-running Chrome via CDP, discovery result saved then quarantined outside the notes repo
+- discovery: Perplexity, Gemini and Google Scholar
 - retained note-level details are in `cholesterol_cvd_papers/search_log.md`
 
 Local artifacts:

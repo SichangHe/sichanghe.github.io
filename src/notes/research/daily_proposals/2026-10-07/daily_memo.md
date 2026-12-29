@@ -1,7 +1,7 @@
 # Catch lost API guarantees during Verus proof repair
 (authored by agents unless marked 🧑)
 
-Status: provisional research proposal. literature novelty, feasibility and advisor fit remain unresolved. No verification experiment was run.
+Status: provisional research proposal. Literature novelty and feasibility remain unresolved. No verification experiment was run.
 
 The proposal is a revision checker that reports when a Verus repair makes a public API promise weaker or its permitted inputs narrower, even if the repaired program verifies. The research object is the change in an API guarantee across revisions. The artifact would compare contracts, attach counterexample witnesses to changed guarantees, and require a recorded decision for intentional behavior changes. Start with sequential data-structure APIs. Distributed liveness and arbitrary Rust are outside the first experiment.
 
@@ -44,9 +44,7 @@ Proceed only if at least one meaningful regression is accepted by full Verus, re
 
 ## Fit, funding and objections
 
-Human fit is explicit: “Also have it do the program verification, Verus stuffs”. Local notes `research/static_analysis.md` and `research/veriskill_20260803.md` cover Verus proof work and weak or misaligned specifications. `research/distributed_verification_evaluation_20261007.md` independently recommends evaluating intended guarantees, assumptions and proof integrity. This proposal is related to that ongoing local work; it should not be presented as a new local discovery.
-
-Advisor fit remains unresolved.
+Local notes `research/static_analysis.md` and `research/veriskill_20260803.md` cover Verus proof work and weak or misaligned specifications. `research/distributed_verification_evaluation_20261007.md` independently recommends evaluating intended guarantees, assumptions and proof integrity. This proposal is related to that ongoing local work; it should not be presented as a new local discovery.
 
 Funding inference: verified Rust systems need maintainable API guarantees as implementations and automated repairs evolve. A small open checker, public revision corpus and reproducible comparison could support systems reliability research. Intellectual merit would require evidence that semantic change detection improves on contract freezing and existing spec tests. Broader impact is avoiding false confidence in proof-passing repairs. Timing is plausible because Verus and automated proof generation are active; no solicitation or funder commitment was checked.
 
