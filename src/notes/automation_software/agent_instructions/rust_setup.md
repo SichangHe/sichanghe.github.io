@@ -15,6 +15,8 @@ debug = false
 
 Build only the outputs somebody uses: no spare `cdylib`, no heavy library in `build.rs`.
 
+Rust build slow, stuck or failing on our machines? Look up the symptom: <https://github.com/SichangHe/seamless_rust_setup/blob/main/docs/problems.md>
+
 ## Verus
 
 Agents that wait long for each check work slowly or stop checking. So the first agent finds the fastest commands in the real project, and writes into the project's notes exactly what to run, so that no other agent has to find out: the Verus version, the command while working, the command before committing, and how long each takes.
