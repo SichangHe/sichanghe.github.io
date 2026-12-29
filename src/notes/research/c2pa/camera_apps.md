@@ -342,7 +342,7 @@ $ RUST_LOG=trace cargo r -- capture_cam.jpg trust
             "author": [
               {
                 "@type": "Person",
-                "name": "ra25"
+                "name": "ACCOUNT_NAME"
               }
             ],
             "identifier": "PHOTO_ID",
@@ -375,7 +375,7 @@ $ RUST_LOG=trace cargo r -- capture_cam.jpg trust
           "label": "numbers.integrity.json",
           "data": {
             "nid": "PHOTO_ID",
-            "publicKey": "ra25",
+            "publicKey": "ACCOUNT_NAME",
             "mediaHash": "FILE_HASH",
             "captureTimestamp": "TIME"
           }
@@ -489,8 +489,8 @@ $ RUST_LOG=trace cargo r -- IMG_4717.JPG trust
                 "@context": "https://schema.org",
                 "@id": "https://keys.openpgp.org",
                 "@type": "Person",
-                "identifier": "ae1a4c380d43bfb2",
-                "name": "ae1a4c380d43bfb2"
+                "identifier": "KEY_ID",
+                "name": "KEY_ID"
               }
             ]
           },
