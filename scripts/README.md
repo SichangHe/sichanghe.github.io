@@ -29,6 +29,7 @@ Only a strong new case reopens one of these.
 - the opinions on the About page stay: 🧑 "We can have opinions."
 - news says when something started, not when it ended: 🧑 "We just need to say when we started."
 - the CV page may be small on a phone: 🧑 "that's how CVs behave"
+- all pages stay in one `src/SUMMARY.md`: 🧑 "having everything in one list is nice because you can just do a search within the file"
 
 ## Before you change something: past problems
 
