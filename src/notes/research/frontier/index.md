@@ -14,7 +14,7 @@ verified systems, the current direction
 
 - running a program's tasks: [async runtime liveness](async_runtime_liveness.md)
     - best: every woken task runs again, machine-checked on real Rust code, 1 thread per runtime
-    - stops at: tasks that move between threads
+    - stops at: tasks that move between threads; partly proved in our fork
 - distributed systems on running code: [verified distributed systems](verified_distributed_systems.md)
     - best: a consensus protocol that tolerates lying nodes (PBFT), proved safe & live on running Lean code; preprint
     - stops at: code written for the proof; no liveness of code people already deploy

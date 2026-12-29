@@ -51,14 +51,17 @@ nearest others, each missing 1 piece
 
 open, as far as our searches found
 
-- a machine-checked bound w/ work stealing, any number of threads
-    - planned by Ti Zhou, Lion's first author: a multi-threaded runtime w/ stealing & its liveness proof, on the to-do list of [Lion's dev branch](https://github.com/coladog/lion/tree/dev)
-    - our idea: prove it on a fork of Lion, & state which order a thief must run stolen tasks in
-        - Tokio's thief runs the last stolen task first & queues the older ones, where they can be stolen again
-        - our model check of Tokio's rules, 2 to 4 threads, Dec 2026: a woken task can be stolen back & forth & never run
-        - on real Tokio w/ ordinary tasks it always ran in the end: worst wait 6.1 s in 200 runs
-        - by agents, not peer-reviewed; not raised w/ Tokio's maintainers
-        - main doubt: the proof may take over 12 months
+- work stealing: partly proved by us on running code, Dec 2026: [our fork of Lion](https://github.com/SichangHe/stonysystems--lion/tree/idle_workers_steal_tasks)
+    - any number of workers: every task finishes within a bounded number of ticks of the worker that has it, under stated assumptions
+    - most single steps of a steal are proved on the code; no stolen task is lost
+    - not proved, by its own list of limits: that the whole code does only the steps the theorem allows; that a sleeping worker learns of a waiting task; that a thief takes anything
+    - planned too by Ti Zhou, Lion's first author, on the to-do list of [Lion's dev branch](https://github.com/coladog/lion/tree/dev)
+    - by agents, not peer-reviewed
+- order of stolen tasks: Tokio's thief runs the last stolen task first & queues the older ones, where they can be stolen again
+    - our model check of Tokio's rules, 2 to 4 threads, Dec 2026: a woken task can be stolen back & forth & never run
+    - on real Tokio w/ ordinary tasks it always ran in the end: worst wait 6.1 s in 200 runs
+    - not raised w/ Tokio's maintainers
+- lesson: 3 AI judges put a stealing proof at over 12 months; agents had the above in days, so time a pilot before calling a proof too big
 - waiters that cancel: the others are still woken, on running code
 - a verified I/O surface under such a runtime
 - hangs between an app's own tasks, on any runtime
