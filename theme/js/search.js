@@ -10,6 +10,7 @@
     const EXCERPT_CHARS = 160;
     const TITLE_POINTS = 10;
     const PART_OF_WORD = 0.4;
+    const SAME_PAGE = 0.8;
     // Lower case without accents and curly quotes. Keeps the length, so positions fit the original text.
     const fold = text => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
         .replace(/[\u00c0-\u024f\u0370-\u03ff\u1e00-\u1fff]/g, letter => letter.normalize("NFD")[0]).toLowerCase();
@@ -44,7 +45,17 @@
             });
         }
         for (const result of found) result.points *= (result.nTerms / terms.length) ** 2;
-        return found.filter(({points}) => points).sort((a, b) => b.points - a.points).map(({section}) => section);
+        const byPoints = (a, b) => b.points - a.points;
+        const ranked = found.filter(({points}) => points).sort(byPoints);
+        // Each further section of the same page counts less, so that 1 long page does not fill the list.
+        const nBefore = new Map();
+        for (const result of ranked) {
+            const page = result.section.url.split("#")[0];
+            const n = nBefore.get(page) ?? 0;
+            nBefore.set(page, n + 1);
+            result.points *= SAME_PAGE ** n;
+        }
+        return ranked.sort(byPoints).map(({section}) => section);
     }
     // Names of the chapters above a page, from the sidebar.
     function chaptersAbove(href) {
