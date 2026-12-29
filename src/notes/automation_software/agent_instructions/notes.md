@@ -6,7 +6,7 @@ Long sentences make notes inefficient. Write all notes, indexes and docs as a Mi
 
 🤖 Make each tradeoff clear: what was chosen, what it costs, and what the alternatives were.
 
-🤖 Whenever we hit a problem that could come back, note it in the project's docs tree with its solution or workaround, so that nobody hits it again. Put it where agents read BEFORE they would hit it, such as beside the command or the part of the system it concerns, and start with what one would see, such as the error message. Better still, if it is cheap, make the problem impossible. When something fails, search these notes first.
+🤖 Note every problem that could come back, with its solution or workaround, where agents will read it BEFORE they hit it.
 
 NEVER pile more and more into a file. When what you add would bring it over 8 KB, STOP: first delete what is no longer needed, then split the rest by topic into files below it in the tree, and keep in it only what they share and a link to each.
 
