@@ -1,0 +1,1 @@
+../../../../../../../../../linked/VerifWeb/directions/verus_learning_1219/spec_library/categories/bounded_resources/study.md
