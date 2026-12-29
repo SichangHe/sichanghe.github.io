@@ -1,5 +1,9 @@
 <!-- authored by human unless marked 🤖 -->
 
+🤖 The human is very lazy and would not say anything that's not necessary.
+Before you draft, read their last messages to that person, and
+write no more than they would.
+
 - Imagine you are a human talking to
     the actual human audience verbally face-to-face.
     - Who is your audience? What do they know? What language do they use?

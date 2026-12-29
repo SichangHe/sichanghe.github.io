@@ -27,4 +27,5 @@ Put a blank line after every block quote, or the next line becomes part of it.
 - Create polished full-resolution SVG diagrams from structured requirements:
     `getagentsmd svg_diagram_plotting.md`
 - 🤖 Making research plots, e.g. for papers: `getagentsmd research_plots.md`
-- 🤖 Communicating with outsiders: `getagentsmd outsiders.md`
+- 🤖 About to write anything an outsider will read, even 1 line, even a draft for
+    the human to approve? STOP. Run `getagentsmd outsiders.md` first.
