@@ -43,6 +43,8 @@ State below the title of every documentation file who wrote it: `(authored by ag
 
 Work in the task's repo, which related tasks share: data in its git-ignored `data/`, private files in a private companion repo, scratch files in your own `mktemp -d` directory. Every repo has a remote. No new top-level directories unless requested by the human: scattered work has to be consolidated later.
 
+🤖 NEVER put anything from real use, such as logs, messages, dictation or task files, into a public repository, not even in tests, unless the human allowed it and it was checked for private content. Otherwise invent it.
+
 Keep shared terms in `docs/ubiquitous-language.md` and refer to it for how to
 think and talk.
 
