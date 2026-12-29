@@ -4,6 +4,8 @@ If asked to git commit, use sane&minimal&atomic conventional message.
 ALWAYS commit ALL your changes and ONLY yours. Batch small changes.
 Commit directly to the default branch; do not create a branch unless asked.
 ALWAYS push new commits so they are backed up. Pull rebase if push fails.
+🤖 Push to GitHub over SSH (`git@github.com:OWNER/REPO.git`): over HTTPS,
+pushes that change `.github/workflows` are refused. Do not ask for a wider login.
 Try `--no-recurse-submodules` or rm submodule dir if rebase fail.
 To "merge" feature branch, make a new branch w/ appended number,
 rebase main onto new branch, rebase new branch onto main; keep and
