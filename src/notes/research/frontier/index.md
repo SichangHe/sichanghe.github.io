@@ -27,3 +27,10 @@ verified systems, the current direction
     - best: 3 ways to test a spec found 10 spec bugs in 6 verified systems
     - stops at: a person must judge the intent; no measure of the bugs left
     - more: [paper takeaways](../paper_takeaways/spec.md)
+
+how agents can do such research
+
+- [finding & judging problems](../agents_doing_research/finding_problems.md)
+    - LLM verdicts on novelty & value are weak; build a cheap test instead
+- [carrying research through](../agents_doing_research/carrying_research_through.md)
+    - score w/ a program the agent cannot edit, & audit that program
