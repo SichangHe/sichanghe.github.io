@@ -8,6 +8,8 @@ Long sentences make notes inefficient. Write all notes, indexes and docs as a Mi
 
 🤖 Note every problem we hit, with its solution or workaround, where agents will read it BEFORE they hit it. Then take concrete measures that prevent it from reoccurring with certainty.
 
+🤖 If the notes or the Git history show an earlier fix to the same part, STOP: do not patch it again. Run `getagentsmd seamless_design.md`.
+
 NEVER pile more and more into a file. When what you add would bring it over 8 KB, STOP: first delete what is no longer needed, then split the rest by topic into files below it in the tree, and keep in it only what they share and a link to each.
 
 Keep docs separate from code, in Markdown files. One MUST be able to find anything in the codebase just by walking the docs tree. Refer to things by searchable phrases, NEVER by line numbers or numbering: they change.
