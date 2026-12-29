@@ -4,7 +4,6 @@
         const menu = document.querySelector(".left-buttons");
         const headings = [...document.querySelectorAll("main :is(h1,h2,h3,h4,h5,h6) > a.header")];
         if (sidebar && menu && headings.length) {
-            // 🧑 "Clean up the ToC hack we did and preserve the functionalities"
             const toc = document.createElement("div");
             toc.id = "page-toc";
             toc.className = "sidebar-scrollbox";

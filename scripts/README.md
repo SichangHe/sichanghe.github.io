@@ -40,7 +40,7 @@ local build
 - warns about some 27 missing files when the submodules are not checked out; on GitHub they are, so do not "fix" the links
 
 search engines
-- 🧑 "Sitemaps are not for human visitors": no site map page or link to one; `robots.txt` names `sitemap.xml` and `sitemap_pages.xml`
+- site maps are for search engines, not visitors: no site map page or link to one; `robots.txt` names `sitemap.xml` and `sitemap_pages.xml`
 - a page needs one address: keep `{{canonical}}` in `theme/page.html`, and link to `a/`, not `a/index.html`
 
 theme; no automatic test covers its JavaScript, so try these by hand

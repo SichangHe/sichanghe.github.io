@@ -59,8 +59,7 @@
   extractors; compare live-only, archive-only, and live+archive agents on
   claim support, time-of-claim accuracy, capture completeness, replay fidelity,
   and human review time.
-- 🤖 Anchors: Browsertrix, WACZ, Memento/RFC 7089, Heritrix, Retrieval Collapse,
-  PB stale/dedupe/news-quality work logs.
+- 🤖 Anchors: Browsertrix, WACZ, Memento/RFC 7089, Heritrix, Retrieval Collapse.
 
 ## 🤖 Agent-added crawling direction (2026-06-07): web atoms for invalidation
 
@@ -75,5 +74,5 @@
 - 🤖 Sketch: learn atom graphs from CDP traces, crawl diffs, resource
   dependencies, and site maps; invalidate linked receipts/scripts/tests when an
   atom changes; measure stale-claim prevention, recrawl cost, and repair time.
-- 🤖 Anchors: `web_atoms.md`, Web Dependency Analyzer, WebREC, Browsertrix,
+- 🤖 Anchors: Web Dependency Analyzer, WebREC, Browsertrix,
   Fable, dynamic web exploration state-flow graphs.
