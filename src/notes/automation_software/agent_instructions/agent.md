@@ -51,6 +51,7 @@ think and talk.
 - 🤖 Writing or looking up notes, indexes or docs: `getagentsmd notes`
 - Writing or changing instructions for agents: `getagentsmd instruction_writing.md`
 - Searching yourself: `getagentsmd search.md`
+- 🤖 Looking for research directions: `getagentsmd research_directions.md`
 - Searching the web: `pb-ai-search --help`
 - Asked to plan or design in detail: `getagentsmd grill_me.md`
 - Asked to review code or prose, or telling a reviewer how: `getagentsmd review.md`
