@@ -21,3 +21,27 @@ Binary files (images, PDFs) are not committed.
 They live in the [`assets` release](https://github.com/SichangHe/sichanghe.github.io/releases/tag/assets);
 run `scripts/fetch_assets.sh` before building to download them into place.
 To add one, upload it to that release and add a line to the script.
+
+## Before you change something: past problems
+
+deploy, `.github/workflows/deploy.yml`
+- keep `concurrency: github-pages` with `cancel-in-progress: false`: publishes 2 quick pushes one after the other
+- keep `submodules: true` and `fetch-depth: 0`: linked repositories hold pages, and edit times come from the full Git history
+- `rm _site/html/curriculum_vitae/index.html` is on purpose: the address belongs to another repository's pages
+  - when that page leaves `src/SUMMARY.md`, remove the step too, or every deploy fails
+- `build.sh` must `chmod 755` the generator: `mktemp` makes files only their owner can use
+
+local build
+- warns about some 27 missing files when the submodules are not checked out; on GitHub they are, so do not "fix" the links
+
+search engines
+- 🧑 "Sitemaps are not for human visitors": no site map page or link to one; `robots.txt` names `sitemap.xml` and `sitemap_pages.xml`
+- a page needs one address: keep `{{canonical}}` in `theme/page.html`, and link to `a/`, not `a/index.html`
+
+theme; no automatic test covers its JavaScript, so try these by hand
+- search box: opens in view when the page is scrolled down; `git-lfs` and `"rust"` find pages; the query survives a reload
+- shortcuts must ignore keys while Chinese is being typed: check `event.isComposing` first
+- after a style change, a returning visitor can see the old style for up to 10 minutes: reload without cache before looking for a bug
+- known, left as is
+  - without JavaScript, the sidebar shows only a link to the home page
+  - with the sidebar closed, `toc-toggle` shows nothing, because the page contents open inside the sidebar
