@@ -61,5 +61,10 @@ open, as far as our searches found
         - main doubt: the proof may take over 12 months
 - waiters that cancel: the others are still woken, on running code
 - a verified I/O surface under such a runtime
+- hangs between an app's own tasks, on any runtime
+    - real: [openraft 2230](https://github.com/databendlabs/openraft/issues/2230), "We found a deadlocked RaftCore instance in production": 2 tasks, each waiting on the other's full queue
+    - tried by us, Dec 2026: 1 rule by hand on 6 reported hangs & their fixes; told bug from fix in at most 3 w/o modelling the program
+        - why: what blocks whom hides in `select!`, wrappers, futures nobody polls, reply order
+    - easy class left: a future kept but no longer polled while its task awaits something else ([Oxide's account](https://rfd.shared.oxide.computer/rfd/0609))
 - 1 proof from the app's waiting code down to the scheduler: Jackdaw & Lion each assume the other's half
 - searches did not read accepted-paper lists of PLDI, OOPSLA, POPL, EuroSys etc. page by page

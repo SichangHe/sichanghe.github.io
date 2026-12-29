@@ -82,6 +82,11 @@ open, as far as our searches found
         - main doubt: real stalls in deployed Raft come from partial partitions ([openraft 2080](https://github.com/databendlabs/openraft/issues/2080)), full queues between tasks ([2230](https://github.com/databendlabs/openraft/issues/2230)) & membership change, which a first theorem would leave out
 - liveness across crash-restart from disk, w/o assuming crashes stop for every node
     - lead: [a Lean model of Viewstamped Replication](https://github.com/ityonemo/vsr/pull/6) claims liveness w/ restarts (commit messages only, not checked)
+- progress when only some network links fail
+    - known on paper: [conditions for consensus](https://arxiv.org/abs/2505.02646), "necessary and sufficient", PODC 2025; needs 1-way reachability only
+    - [Omni-Paxos](http://omnipaxos.com/blog/how-omnipaxos-handles-partial-connectivity-and-why-other-protocols-cant/), EuroSys 2023: a leader needs only a majority it can talk to; authors say no other protocol "can overcome all these scenarios"
+    - Raft w/ PreVote & CheckQuorum: live by a [prose argument](https://decentralizedthoughts.github.io/2020-12-12-raft-liveness-full-omission/)
+    - open: a machine-checked version for code people deploy
 - liveness across membership change
 - 1 proof from protocol through a multi-threaded runtime to the sockets
     - Shipwright assumes its runtime; Lion proves a runtime, not a protocol
