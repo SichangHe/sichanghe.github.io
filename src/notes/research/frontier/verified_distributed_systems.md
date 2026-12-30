@@ -88,6 +88,10 @@ open, as far as our searches found
     - Raft w/ PreVote & CheckQuorum: live by a [prose argument](https://decentralizedthoughts.github.io/2020-12-12-raft-liveness-full-omission/)
     - open: a machine-checked version for code people deploy
 - liveness across membership change
+- shared documents (CRDT engines such as yjs): an edit that arrives before those it depends on must wait, then be applied
+    - real: HedgeDoc users "entirely lose their changes", cause "discarding operations during revision gap recovery" ([issue](https://github.com/hedgedoc/hedgedoc/issues/6342), [cause](https://github.com/hedgedoc/hedgedoc/releases/tag/1.10.8))
+    - tried by us, Dec 2026, on y-octo: Verus on the waiting code took 80 min & met [a real bug](https://github.com/y-crdt/y-octo/issues/85); but trying all orders of 2 to 4 edits finds nearly all such bugs in seconds, so this part alone needs no proof
+    - open: the whole way, w/ lost connections & a server that forgets, on running code
 - 1 proof from protocol through a multi-threaded runtime to the sockets
     - Shipwright assumes its runtime; Lion proves a runtime, not a protocol
 - circular liveness dependencies between separately proved components
