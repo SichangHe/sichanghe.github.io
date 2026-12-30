@@ -17,3 +17,4 @@ Build a narrative and paint a picture. Claim things definitely, and exaggerate s
 - Drafting, editing or reviewing a research paper: `getagentsmd paper_writing.md`
 - 🤖 Negotiating with others for the human: `getagentsmd negotiation.md`
 - 🤖 Giving presentations or talks: `getagentsmd presentations.md`
+- 🤖 Making a demo video of a tool: `getagentsmd demo_videos.md`
