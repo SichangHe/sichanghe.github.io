@@ -91,7 +91,12 @@ open, as far as our searches found
 - shared documents (CRDT engines such as yjs): an edit that arrives before those it depends on must wait, then be applied
     - real: HedgeDoc users "entirely lose their changes", cause "discarding operations during revision gap recovery" ([issue](https://github.com/hedgedoc/hedgedoc/issues/6342), [cause](https://github.com/hedgedoc/hedgedoc/releases/tag/1.10.8))
     - tried by us, Dec 2026, on y-octo: Verus on the waiting code took 80 min & met [a real bug](https://github.com/y-crdt/y-octo/issues/85); but trying all orders of 2 to 4 edits finds nearly all such bugs in seconds, so this part alone needs no proof
-    - open: the whole way, w/ lost connections & a server that forgets, on running code
+    - the whole way, from 1 person typing to the other seeing it: we found no proof on running code for text; [Trillium](https://iris-project.org/pdfs/2024-popl-trillium.pdf) has it for a counter
+    - tried by us, Dec 2026, on Automerge: dropped, because random testing does most of what a proof would
+        - same edits give the same text: the core took an agent 15 min in Verus, but none of the 7 real bugs we found was in it
+        - lost connections, old copies, a server that forgets: millions of random runs lost no edit in documented use
+        - 4 old bugs of this kind put back: 2 found within seconds, 2 missed, at least 1 by a blind spot of our checker; small sample
+        - what a proof still adds: all orders of events, & which faults are survived
 - 1 proof from protocol through a multi-threaded runtime to the sockets
     - Shipwright assumes its runtime; Lion proves a runtime, not a protocol
 - circular liveness dependencies between separately proved components

@@ -32,6 +32,8 @@ do: require an attack and a cheap first test before calling a problem good
     - same study: idea-stage and after-execution scores correlate weakly (r from -0.32 to 0.21)
 - against: tests ideas executed by people, not whether an agent's pilot run improves its ideas; no such test found
 - agent today: yes for small experiments; size the claim to what a pilot can show
+- hint for proof projects, from 1 case of ours, Dec 2026: put old bugs back & see whether a cheap random tester finds them, before choosing what to prove
+    - we did it last, after 2 proof trials, & it ended [the shared-document idea](../frontier/verified_distributed_systems.md)
 
 do: generate many, expect to drop nearly all, and deduplicate
 
