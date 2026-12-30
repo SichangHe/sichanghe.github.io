@@ -20,7 +20,10 @@
   - proof work found liveness bugs (duplicate service name, GC race)
 - Welder (2026): composes controller liveness guarantees by rely/guarantee; only acyclic dependencies are demonstrated, not circular progress dependencies.
 - IronFleet (Dafny): IronRSL gives a reply to a repeatedly submitted request if a live quorum has eventually bounded-time networking; IronKV's reliable transmission assumes host loops run infinitely often. A later paper judges the IronRSL network assumption stronger than needed.
-- Shipwright: PBFT single-log-entry agreement, termination and validity in Dafny, extracted to Go; 44,495 lines, partial synchrony assumed.
+- [Shipwright](https://arxiv.org/abs/2507.14080): PBFT implementation verified for safety and liveness, partial synchrony assumed.
+    - Revision of Dec 2026 (v2, only its abstract read here): in Lean, "supporting multiple log slots and views, view changes, checkpointing"; a payment application is verified against PBFT's 237-line specification.
+    - Version of July 2025 (v1): single log entry, in Dafny, extracted to Go; 44,495 lines.
+    - How far proofs of distributed systems got: [verified distributed systems](../frontier/verified_distributed_systems.md)
 - Velisarios: PBFT safety in Coq, extracted to OCaml, 27.6 us per request locally, about 7 s view-change recovery. Safety only.
 - Mysticeti (Coq): a counterexample lets honest nodes skip rounds without limit so nothing commits; fix by restricting jumping and adding a catchup time; 6271 proof lines by two people in two months.
 - Concurrency termination: VeriFast ghost signals prove a CLH lock (343 annotation lines for 49 code lines) and a bounded FIFO producer-consumer (160 for 37) terminate under fair scheduling; Iris/Coq call permissions prove a lock-free stack with helping terminates; Rocq/Iris Lawyer logic proves fair termination (ticket lock) and wait-freedom of an SPSC queue.
