@@ -66,6 +66,13 @@ open, as far as our searches found
     - incl. moving a contract proved in 1 tool into another w/o trusting the translation
 - 1 verifier that proves real std code under an aliasing model, foundational
 - `Arc` & atomics: functional correctness (not only UB freedom) on std's code under relaxed memory, w/o patched or trusted rules
+- when shared memory may be freed in lock-free code: the shipped [crossbeam-epoch](https://github.com/crossbeam-rs/crossbeam), under relaxed memory
+    - why: it had a wrong memory order from 2018 or before to [Dec 2026](https://github.com/crossbeam-rs/crossbeam/pull/1363), w/ loom, Miri & ThreadSanitizer in its CI
+        - our blind random programs missed it too, but found 1 of 2 old Tokio bugs in seconds
+    - best: [general-purpose RCU](http://iris-project.org/pdfs/2025-pldi-weak-smr.pdf), PLDI 2025, in Rocq, on its own implementation; "we are interested in the wait-free implementations of rcu_lock() employed in libraries such as Crossbeam"
+    - in Verus: release/acquire on the branch [`irc11`](https://github.com/verus-lang/verus/tree/irc11), not in `main`; no SeqCst fence there, which this library needs
+        - [RCU in Asterinas](https://arxiv.org/abs/2612.17460), preprint, 2026, builds on it
+    - ours, Dec 2026: a small cut of that bug on `irc11`; the proof passes w/ the fixed order & fails w/ the old one. Epochs protecting readers, the hard part, not tried
 - generic unsafe code for all types, at std's scale
 - keeping the proofs valid across std releases at low cost
 - not covered by the search
