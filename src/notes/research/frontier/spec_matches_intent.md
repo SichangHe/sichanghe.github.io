@@ -37,6 +37,9 @@ where it stops, & why
 
 nearest others, each missing 1 piece
 
+- by hand: Arm's v8-M spec, OOPSLA 2017: 12 bugs, 2 of them in security (not checked)
+- where bugs of verified systems sit: [Fonseca et al.](https://www.cs.purdue.edu/homes/pfonseca/papers/eurosys2017-dsbugs.pdf), EuroSys 2017: 16 bugs, none in the protocol; all in spec, glue code & tools (not checked)
+- specs too weak admit bugs, too strong exclude valid use
 - trusted specs: [Anchor](https://arxiv.org/abs/2612.35716), preprint, Dec 2026
     - checks whether any code at all could satisfy each external spec
     - 55 impossible ones in 5 published verified systems; with them fixed, the old proofs fail

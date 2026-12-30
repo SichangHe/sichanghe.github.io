@@ -68,14 +68,12 @@ All numbers are author claims on their own workloads, not reproduced. No novelty
 
 ## Verification and testing of replicated code
 
-- IronFleet proves Paxos RSM and sharded store ([MSR](https://www.microsoft.com/en-us/research/publication/ironfleet-proving-practical-distributed-systems-correct/)); Perennial proves crash-safe systems ([paper](https://pdos.csail.mit.edu/papers/perennial:sosp19.pdf))
-- Grove: leases, reconfiguration, recovery together; cannot verify liveness; about 12x proof-to-code ([paper](https://pdos.csail.mit.edu/papers/grove:sosp23.pdf))
+- proofs on running code, how far they got: [frontier page](../frontier/verified_distributed_systems.md)
+- Perennial proves crash-safe systems ([paper](https://pdos.csail.mit.edu/papers/perennial:sosp19.pdf))
 - CCF (NSDI 2025): TLA+ model checking plus trace validation in CI; 6 bugs ([paper](https://www.usenix.org/system/files/nsdi25-howard.pdf))
   - about 2 engineer-months for consensus trace spec
   - MongoDB's earlier attempt "failed" because its spec was abstract and written late
 - Ellsberg: checks message traces against protocol; misses storage corruption, deadlock, performance ([paper](https://www.usenix.org/system/files/nsdi25-ding.pdf))
-- IronSpec: 10 specification bugs across 6 verified systems ([paper](https://www.usenix.org/system/files/osdi24-goldweber.pdf))
-- Fonseca 2017: 16 bugs in verified systems, none in the protocol; all in spec, shim, tooling
 - Raft in Coq: 90 invariants, about 45000 proof lines
 - bug finding in unverified Raft code
   - Antithesis (Jul 2026): bugs in every Raft implementation tried, including OpenRaft

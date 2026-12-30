@@ -56,9 +56,7 @@
   - One lifetime per spec; no shared refs or concurrency; no Stacked/Tree Borrows link
 - VeriFast: explicit ownership proofs, partial LinkedList/RawVec and simplified Rc/Arc/RefCell proofs
   - Foundational VeriFast (Rocq certificates, 2026) has one known unsoundness: MIR StorageLive/Dead ignored
-- Std-library campaign (Cook et al., https://arxiv.org/abs/2606.17374): 33,955 functions
-  - Kani harnesses: 16,748 generated, 11,970 verified; 989 contract proofs (295 automatic); VeriFast linked-list 19 functions
-  - No accepted solutions for atomics or Arc; 9,635 generic functions skipped; 71 intrinsics and 813 library functions unmodeled; SIMD models only randomly tested
+- Std library & unsafe code, how far proofs got: [frontier page](../frontier/rust_std_and_unsafe_code.md)
 - Concurrency: Loom (exhaustive, small), Shuttle (random), Miri (one execution), Miri plus GenMC/RustMC (early); TickTock models interrupts as a call anywhere
 - Unsafe foundations
   - RustBelt (POPL 2018): safe API soundness needs every allowed safe caller to stay safe; the relaxed-memory extension found an Arc data race
@@ -103,11 +101,7 @@
   - EquiVM proved 23 deployed Ethereum contracts in Lean
   - OtterSec Kani on Squads multisig (https://osec.io/blog/formally-verifying-solana-programs/) swapped in cheaper types
   - No published proof of Agave or Firedancer
-- Specification quality
-  - IronSpec (OSDI 2024): ten spec bugs in six verified systems
-  - Arm v8-M validation (OOPSLA 2017): twelve bugs, two security
-  - Scope (ASPLOS 2026): 35 of 38 reported RMM inconsistencies confirmed by Arm
-  - Weak specs admit bugs; overly strong specs exclude valid use; consistency is not intent coverage
+- Specification quality: [frontier page](../frontier/spec_matches_intent.md)
 - Proof maintenance
   - Dafny measure-complexity: coefficient of variation under 20% advised; Pumpkin Pi (PLDI 2021) transports proofs across type equivalences, quotient version at OOPSLA 2025
   - Open: whether solver instability predicts real maintenance failures
