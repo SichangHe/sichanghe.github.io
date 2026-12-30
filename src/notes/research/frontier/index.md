@@ -8,6 +8,7 @@
     - other people's ideas belong here too, attributed
     - quotes were checked against the paper unless marked "not checked"
     - when an idea dies, note here what it taught: which claim fell, by which source, what stays open; the next idea starts there
+        - pattern in 5 ideas that died on 2026-12-30: 1 recent bug + a known proof method = no new result. Start from what the closest method cannot express, not from the bug
     - when a new paper moves the frontier, change the page; do not append a list
 
 verified systems, the current direction

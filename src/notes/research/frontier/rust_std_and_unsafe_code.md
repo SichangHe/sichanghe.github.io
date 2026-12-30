@@ -73,6 +73,10 @@ open, as far as our searches found
     - in Verus: release/acquire on the branch [`irc11`](https://github.com/verus-lang/verus/tree/irc11), not in `main`; no SeqCst fence there, which this library needs
         - [RCU in Asterinas](https://arxiv.org/abs/2612.17460), preprint, 2026, builds on it
     - ours, Dec 2026: a small cut of that bug on `irc11`; the proof passes w/ the fixed order & fails w/ the old one. Epochs protecting readers, the hard part, not tried
+    - an AI critic rejected a proposal on thread exit in this library, Dec 2026: both bugs are fixed, & the PLDI paper has the main argument; so name first what that proof cannot express
+- code that runs between `fork` & `exec` calls only what is safe there, e.g. never allocates
+    - real: allocating there "sometimes leads to deadlocks" ([libs-team 701](https://github.com/rust-lang/libs-team/issues/701)); a reviewer caught it in [a proposed change to std](https://github.com/rust-lang/rust/pull/157144#pullrequestreview-4395343070)
+    - our idea died, Dec 2026: walking the call graph for forbidden calls is known static analysis; a proof must show what that misses
 - generic unsafe code for all types, at std's scale
 - keeping the proofs valid across std releases at low cost
 - not covered by the search

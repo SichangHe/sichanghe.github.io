@@ -80,6 +80,14 @@ open, as far as our searches found
     - our idea: add liveness on top of ReFlex's Raft proofs, w/ Lion's event-log method
         - main risk: ReFlex & Lion authors overlap & may be doing it
         - main doubt: real stalls in deployed Raft come from partial partitions ([openraft 2080](https://github.com/databendlabs/openraft/issues/2080)), full queues between tasks ([2230](https://github.com/databendlabs/openraft/issues/2230)) & membership change, which a first theorem would leave out
+    - too narrow alone, Dec 2026: proving that a follower catches up after a snapshot in HashiCorp's Raft
+        - real: a follower loops forever ([697](https://github.com/hashicorp/raft/issues/697), open), found by testing w/ Antithesis; [a fix](https://github.com/hashicorp/raft/pull/735) waits for review
+        - closest: [Antithesis's formalization](https://github.com/antithesishq/hashicorp-raft-formalized), Nov 2026, "almost entirely AI-generated": model proved safe in TLA+ & Lean, code checked against it by testing; its spec table says "Liveness | ❌ | Safety only"
+- crash recovery of a whole deployed store, log & applied state together
+    - real: after a failed log write, etcd "loses acknowledged writes" at a later reboot ([23144](https://github.com/etcd-io/etcd/issues/23144), open)
+    - Holt proves the halves: etcd members "that do not crash", & separately etcd's log on a crashing node
+    - our idea died, Dec 2026: joining the halves has a known method, [Argosy](https://doi.org/10.1145/3314221.3314585), PLDI 2019 (not checked), & the pilot aimed at an old, fixed bug
+        - next idea must say why Argosy's method does not fit etcd; the new bug sits in what Linux's page cache holds after a failed write, so a disk model must have that
 - liveness across crash-restart from disk, w/o assuming crashes stop for every node
     - lead: [a Lean model of Viewstamped Replication](https://github.com/ityonemo/vsr/pull/6) claims liveness w/ restarts (commit messages only, not checked)
 - progress when only some network links fail
@@ -100,6 +108,9 @@ open, as far as our searches found
 - 1 proof from protocol through a multi-threaded runtime to the sockets
     - Shipwright assumes its runtime; Lion proves a runtime, not a protocol
 - circular liveness dependencies between separately proved components
+    - real: deleting a Kubernetes namespace & cleaning up its jobs wait for each other ([145517](https://github.com/kubernetes/kubernetes/issues/145517))
+    - known: Welder's rule "focuses on acyclic liveness dependencies"; for cycles "developers need to reason about non-waiting actions first and then chain them with their dependent actions". Older: [McMillan 1999](https://doi.org/10.1007/3-540-48153-2_30) (not checked)
+    - our idea died, Dec 2026: a proof of that 1 cycle only applies this recipe. Open: a real cycle where the recipe fails
 
 searches did not cover
 
