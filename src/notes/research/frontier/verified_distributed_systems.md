@@ -89,7 +89,7 @@ open, as far as our searches found
     - our idea died, Dec 2026: joining the halves has a known method, [Argosy](https://doi.org/10.1145/3314221.3314585), PLDI 2019 (not checked), & the pilot aimed at an old, fixed bug
     - our idea of a proof method for failed writes died, Dec 2026
         - fell: "disk models cannot express it"; Holt's etcd proof ([etcd-grove](https://github.com/mit-pdos/etcd-grove)) assumes "No failed writeback", but its older model could state the failure
-        - random runs of etcd's own log on our simulated page cache find the loss in under 0.1 s, & never w/ the [proposed fix](https://github.com/etcd-io/etcd/pull/23145)
+        - random runs of etcd's own log on our simulated page cache find the loss in under 0.1 s, & none w/ the [proposed fix](https://github.com/etcd-io/etcd/pull/23145) if Linux drops every page it is advised to (`DONTNEED`); if 10% stay, the loss returns
         - open, weeks of work: a lemma that lets the etcd proof drop that assumption
 - liveness across crash-restart from disk, w/o assuming crashes stop for every node
     - lead: [a Lean model of Viewstamped Replication](https://github.com/ityonemo/vsr/pull/6) claims liveness w/ restarts (commit messages only, not checked)
@@ -104,10 +104,10 @@ open, as far as our searches found
     - on models only: [Farahbakhsh et al.](https://arxiv.org/abs/2606.00942), 2026, on paper; [Demirbas](https://muratbuffalo.blogspot.com/2026/09/metastability-as-failed-conditional.html), 2026, model checking & partial proofs
     - our idea of proving it on running code died, Dec 2026
         - IronFleet's Paxos has no message that causes more of its own kind (our reading), so the proof looks easy there
-        - openraft in our simulation: after a pause, a follower can stay behind for good, as a batch outlasts the 37.5 ms deadline & is sent again. A 1 s deadline or smaller batches cured all 4 cases tried, & a sweep w/ 3 nodes finds them
+        - openraft in our simulation (invented costs): after a pause, a follower stayed behind for the 60 s watched, if each resend of a batch costs as much as the 1st & that exceeds the 37.5 ms default deadline. A 1 s deadline or smaller batches cured all 4 cases tried, & a sweep w/ 3 nodes finds them
         - open: a deployed system that stays stuck whatever its settings
 - a cluster that runs 2 releases during an upgrade
-    - our idea of proving it safe died, Dec 2026: if each host's steps refine the same abstract step, mixed hosts compose (argued, not built)
+    - our idea of proving the protocol safe died, Dec 2026: hosts whose steps refine the same abstract step & read each other's messages alike compose (argued, not built). Not settled: showing 2 releases do read messages & stored data alike, where most upgrade failures are ([SOSP 2021](https://yonglezh-purdue.github.io/files/sosp21-upgrade.pdf))
     - open: an upgrade that changes the abstract protocol itself
 - shared documents (CRDT engines such as yjs): an edit that arrives before those it depends on must wait, then be applied
     - real: HedgeDoc users "entirely lose their changes", cause "discarding operations during revision gap recovery" ([issue](https://github.com/hedgedoc/hedgedoc/issues/6342), [cause](https://github.com/hedgedoc/hedgedoc/releases/tag/1.10.8))

@@ -9,12 +9,12 @@
     - quotes were checked against the paper unless marked "not checked"
     - when an idea dies, note here what it taught: which claim fell, by which source, what stays open; the next idea starts there
         - pattern in 5 ideas that died on 2026-12-30: 1 recent bug + a known proof method = no new result. Start from what the closest method cannot express, not from the bug
-        - pattern in the ideas that died on 2026-12-31: the hole in the closest proof was real, but no deployed code fell into it, or its owners had already written down the fix. Before reading papers, check that real code reaches the hole, & read the owner's list of limits & open pull requests
+        - ideas that died on 2026-12-31 died for mixed reasons: no deployed code reached the hole, its owners had written down the fix or assumption, or a test or setting was enough. Before reading papers, check that real code reaches the hole, & read the owner's list of limits & open pull requests
             - a written assumption may be a cost choice, not a missing method: look whether the closest proof could state it
-            - in 4 of them a tester w/ random inputs & small queues, windows or clusters found the bug within seconds to minutes. Ask first why such a tester would miss it, or look for what a proof makes possible instead of the bugs it finds (opinion)
+            - in 4 of them (full queues, HTTP/2 windows, openraft overload, etcd failed writes) a small random tester or sweep found the bug in under minutes, but each was written knowing the bug. Ask first why such a tester would miss it, or look for what a proof makes possible instead of the bugs it finds (opinion)
             - tried next: which safeguards could a proof remove to make a system faster? None found
-                - PostgreSQL, nginx & Redis under load, seen from user space: checks, copies, locks & reference counts take 0.5 to 21%, much of it needed
-                - PostgreSQL's lock kept "just to be safe": removing it gains 6% on `TRUNCATE` w/ 1000 connections, & 1 memory barrier gets nearly all of that
+                - PostgreSQL, nginx & Redis under load (x86, sampled in user space, misses inlined code): safeguard-like functions take 0.5 to 21%; much is needed, & nginx's 20% (re-opening files) goes w/ a config line
+                - PostgreSQL's lock kept "just to be safe": 1 memory barrier & a test w/o the lock gain 6% on `TRUNCATE` w/ 8 clients & 1000 mostly empty slots (28% on `LOCK TABLE` alone); an unsound version that skips more gains 13% on `TRUNCATE`. Ranges are wide, & it helps only when the other slots are idle or in other databases
                 - not measured: ARM; checks inside the kernel; OpenJDK's stronger atomics, kept "unless we can prove that a weaker form is sufficiently safe"
     - when a new paper moves the frontier, change the page; do not append a list
 

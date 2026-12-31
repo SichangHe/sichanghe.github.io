@@ -76,11 +76,11 @@ open, as far as our searches found
         - trusted: the rule follows PLDI 2025's `Fence-SC`; using it w/ any Verus invariant is argued, not proved
         - not shown: more readers, several freeing threads, the library's x86 path
     - our idea of proving the shipped library died, Dec 2026
-        - fell: "the closest proof cannot express it". Only `pin` is clearly new: it does not re-check the epoch. The PLDI 2025 authors, on such algorithms: "We believe this behavior can be formalized within our framework"
+        - mostly fell: "the closest proof cannot express it". Off x86, only `pin` is clearly new (no re-check of the epoch), & the PLDI 2025 authors expect their framework to cover it (future work): "We believe this behavior can be formalized within our framework". On x86 `pin` uses a `SeqCst` CAS as a fence, which that model seems not to cover (not fully checked)
         - a paper argument by one of them is in a [2017 Crossbeam RFC](https://github.com/crossbeam-rs/rfcs/blob/master/text/2017-07-23-relaxed-memory.md)
         - fell: "somebody is hurt"; we found no failure in use, & no verified system waiting for it
         - in the way: `Guard::repin` is reported unsound ([1392](https://github.com/crossbeam-rs/crossbeam/issues/1392), open; not reproduced by us)
-        - 1 method for all such designs (Crossbeam, liburcu, folly) died too: the shared part is 1 known lemma, the rest differs per design
+        - 1 method for all such designs (Crossbeam, liburcu, folly) was dropped (judgment): they share 1 known lemma but differ in fences & counting. A generic method exists only w/o weak memory ([Gotsman et al.](https://software.imdea.org/~gotsman/papers/recycling-esop13.pdf), ESOP 2013)
         - open: a proof rule for fences that are cheap for readers & costly for the freeing thread (`membarrier`); need & novelty not checked
 - code that runs between `fork` & `exec` calls only what is safe there, e.g. never allocates
     - real: allocating there "sometimes leads to deadlocks" ([libs-team 701](https://github.com/rust-lang/libs-team/issues/701)); a reviewer caught it in [a proposed change to std](https://github.com/rust-lang/rust/pull/157144#pullrequestreview-4395343070)

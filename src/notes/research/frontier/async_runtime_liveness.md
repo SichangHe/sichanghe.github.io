@@ -72,16 +72,16 @@ open, as far as our searches found
         - the openraft bug put back: a request hangs within seconds; fixed code: 0 hangs in 4,387 trials
         - [iroh 2346](https://github.com/n0-computer/iroh/pull/2346): found only if the client may send a request while it leaves an earlier reply stream unread, so what the server may assume about its clients decides whether it is a bug
         - both testers were written after reading the bug reports
-        - the same between client & server, e.g. HTTP/2 streams that share 1 window: 11 real hangs found, but random clients w/ small windows hung our rebuilt version of 1 of them on the 2nd trial
-        - open: such a hang that this tester misses, because it only shows at sizes a tester cannot shrink
+        - the same between client & server (11 reports of stalls, incl. iroh: both sides writing before reading, or an unread HTTP/2 stream holding what others need): for 1, kubo, modelled by us, random clients w/ small windows hung it on the 2nd trial (by a tester written knowing the bug)
+        - open: a real hang that no tester w/ shrunk queues & windows finds, because it shows only at sizes it cannot shrink
     - easy class left: a future kept but no longer polled while its task awaits something else ([Oxide's account](https://rfd.shared.oxide.computer/rfd/0609))
-        - our idea of a contract & proof for it died, Dec 2026: [Rust RFC 4019](https://github.com/rust-lang/rfcs/pull/4019) is writing the contract, & a [lint prototype](https://farnoy.dev/posts/futurelock-linting) exists
+        - our idea of a contract & proof for it was dropped, Dec 2026 (weakly: 4 fixes read): [Rust RFC 4019](https://github.com/rust-lang/rfcs/pull/4019), not accepted, proposes the contract in docs, & an early [lint](https://farnoy.dev/posts/futurelock-linting) flags the pattern; nothing proves it
         - open: such futures kept in struct fields & not polled while a queue is full; we found no checker
 - 1 proof from the app's waiting code down to the scheduler: Jackdaw & Lion each assume the other's half
     - tried by us, Dec 2026, 2 tasks & 1 queue on Lion: its theorem applies to the task that waits, but assumes the reply arrives; that the other task's reply wakes it cannot be stated, as the model has no queue between tasks
         - missing (opinion): a queue model & a contract per wake-up, then known methods; plumbing, not a new method
         - the server mistake we tried, replying only when a batch is full, is outside Lion's theorem, but a test w/ 1 request finds it
 - a future dropped midway (`select!`, timeout): in Verus the caller then knows nothing about the state it touched
-    - our idea of a contract for it died, Dec 2026: all 11 bugs we sampled fit "a condition holds at every `await`", as in crash proofs
+    - our idea of a contract for it died, Dec 2026: 11 bugs from a GitHub search all seem to fit "a condition holds at every `await`", as in crash proofs (judged from PR descriptions)
     - open: progress when a wait is cancelled & restarted again and again
 - searches did not read accepted-paper lists of PLDI, OOPSLA, POPL, EuroSys etc. page by page
