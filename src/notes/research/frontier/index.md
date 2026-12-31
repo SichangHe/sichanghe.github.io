@@ -12,6 +12,10 @@
         - pattern in the ideas that died on 2026-12-31: the hole in the closest proof was real, but no deployed code fell into it, or its owners had already written down the fix. Before reading papers, check that real code reaches the hole, & read the owner's list of limits & open pull requests
             - a written assumption may be a cost choice, not a missing method: look whether the closest proof could state it
             - in 4 of them a tester w/ random inputs & small queues, windows or clusters found the bug within seconds to minutes. Ask first why such a tester would miss it, or look for what a proof makes possible instead of the bugs it finds (opinion)
+            - tried next: which safeguards could a proof remove to make a system faster? None found
+                - PostgreSQL, nginx & Redis under load, seen from user space: checks, copies, locks & reference counts take 0.5 to 21%, much of it needed
+                - PostgreSQL's lock kept "just to be safe": removing it gains 6% on `TRUNCATE` w/ 1000 connections, & 1 memory barrier gets nearly all of that
+                - not measured: ARM; checks inside the kernel; OpenJDK's stronger atomics, kept "unless we can prove that a weaker form is sufficiently safe"
     - when a new paper moves the frontier, change the page; do not append a list
 
 verified systems, the current direction
