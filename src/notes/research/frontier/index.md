@@ -10,6 +10,8 @@
     - when an idea dies, note here what it taught: which claim fell, by which source, what stays open; the next idea starts there
         - pattern in 5 ideas that died on 2026-12-30: 1 recent bug + a known proof method = no new result. Start from what the closest method cannot express, not from the bug
         - pattern in the ideas that died on 2026-12-31: the hole in the closest proof was real, but no deployed code fell into it, or its owners had already written down the fix. Before reading papers, check that real code reaches the hole, & read the owner's list of limits & open pull requests
+            - a written assumption may be a cost choice, not a missing method: look whether the closest proof could state it
+            - in 4 of them a tester w/ random inputs & small queues, windows or clusters found the bug within seconds to minutes. Ask first why such a tester would miss it, or look for what a proof makes possible instead of the bugs it finds (opinion)
     - when a new paper moves the frontier, change the page; do not append a list
 
 verified systems, the current direction

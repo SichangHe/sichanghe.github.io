@@ -70,9 +70,10 @@ open, as far as our searches found
         - why: what blocks whom hides in `select!`, wrappers, futures nobody polls, reply order
     - a cheap tester finds the full-queue kind, tried by us, Dec 2026: every queue set to size 1, random requests, a timeout
         - the openraft bug put back: a request hangs within seconds; fixed code: 0 hangs in 4,387 trials
-        - [iroh 2346](https://github.com/n0-computer/iroh/issues/2346): found only if the client may send a request while it leaves an earlier reply stream unread, so what the server may assume about its clients decides whether it is a bug
+        - [iroh 2346](https://github.com/n0-computer/iroh/pull/2346): found only if the client may send a request while it leaves an earlier reply stream unread, so what the server may assume about its clients decides whether it is a bug
         - both testers were written after reading the bug reports
-        - open: such a hang that this tester misses
+        - the same between client & server, e.g. HTTP/2 streams that share 1 window: 11 real hangs found, but random clients w/ small windows hung our rebuilt version of 1 of them on the 2nd trial
+        - open: such a hang that this tester misses, because it only shows at sizes a tester cannot shrink
     - easy class left: a future kept but no longer polled while its task awaits something else ([Oxide's account](https://rfd.shared.oxide.computer/rfd/0609))
         - our idea of a contract & proof for it died, Dec 2026: [Rust RFC 4019](https://github.com/rust-lang/rfcs/pull/4019) is writing the contract, & a [lint prototype](https://farnoy.dev/posts/futurelock-linting) exists
         - open: such futures kept in struct fields & not polled while a queue is full; we found no checker

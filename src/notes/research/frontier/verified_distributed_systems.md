@@ -87,7 +87,10 @@ open, as far as our searches found
     - real: after a failed log write, etcd "loses acknowledged writes" at a later reboot ([23144](https://github.com/etcd-io/etcd/issues/23144), open)
     - Holt proves the halves: etcd members "that do not crash", & separately etcd's log on a crashing node
     - our idea died, Dec 2026: joining the halves has a known method, [Argosy](https://doi.org/10.1145/3314221.3314585), PLDI 2019 (not checked), & the pilot aimed at an old, fixed bug
-        - next idea must say why Argosy's method does not fit etcd; the new bug sits in what Linux's page cache holds after a failed write, so a disk model must have that
+    - our idea of a proof method for failed writes died, Dec 2026
+        - fell: "disk models cannot express it"; Holt's etcd proof ([etcd-grove](https://github.com/mit-pdos/etcd-grove)) assumes "No failed writeback", but its older model could state the failure
+        - random runs of etcd's own log on our simulated page cache find the loss in under 0.1 s, & never w/ the [proposed fix](https://github.com/etcd-io/etcd/pull/23145)
+        - open, weeks of work: a lemma that lets the etcd proof drop that assumption
 - liveness across crash-restart from disk, w/o assuming crashes stop for every node
     - lead: [a Lean model of Viewstamped Replication](https://github.com/ityonemo/vsr/pull/6) claims liveness w/ restarts (commit messages only, not checked)
 - progress when only some network links fail
