@@ -68,6 +68,11 @@ open, as far as our searches found
     - real: [openraft 2230](https://github.com/databendlabs/openraft/issues/2230), "We found a deadlocked RaftCore instance in production": 2 tasks, each waiting on the other's full queue
     - tried by us, Dec 2026: 1 rule by hand on 6 reported hangs & their fixes; told bug from fix in at most 3 w/o modelling the program
         - why: what blocks whom hides in `select!`, wrappers, futures nobody polls, reply order
+    - a cheap tester finds the full-queue kind, tried by us, Dec 2026: every queue set to size 1, random requests, a timeout
+        - the openraft bug put back: a request hangs within seconds; fixed code: 0 hangs in 4,387 trials
+        - [iroh 2346](https://github.com/n0-computer/iroh/issues/2346): found only if the client may send a request while it leaves an earlier reply stream unread, so what the server may assume about its clients decides whether it is a bug
+        - both testers were written after reading the bug reports
+        - open: such a hang that this tester misses
     - easy class left: a future kept but no longer polled while its task awaits something else ([Oxide's account](https://rfd.shared.oxide.computer/rfd/0609))
         - our idea of a contract & proof for it died, Dec 2026: [Rust RFC 4019](https://github.com/rust-lang/rfcs/pull/4019) is writing the contract, & a [lint prototype](https://farnoy.dev/posts/futurelock-linting) exists
         - open: such futures kept in struct fields & not polled while a queue is full; we found no checker
