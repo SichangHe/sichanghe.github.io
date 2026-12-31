@@ -11,7 +11,12 @@
         - pattern in 5 ideas that died on 2026-12-30: 1 recent bug + a known proof method = no new result. Start from what the closest method cannot express, not from the bug
         - ideas that died on 2026-12-31 died for mixed reasons: no deployed code reached the hole, its owners had written down the fix or assumption, or a test or setting was enough. Before reading papers, check that real code reaches the hole, & read the owner's list of limits & open pull requests
             - a written assumption may be a cost choice, not a missing method: look whether the closest proof could state it
-            - in 4 of them (full queues, HTTP/2 windows, openraft overload, etcd failed writes) a small random tester or sweep found the bug in under minutes, but each was written knowing the bug. Ask first why such a tester would miss it, or look for what a proof makes possible instead of the bugs it finds (opinion)
+            - in 4 of them (full queues, HTTP/2 windows, openraft overload, etcd failed writes) a small random tester or sweep found the bug in under minutes, but each was written knowing the bug. So "a cheap tester finds it" is a weak reason to drop an idea
+                - tried the same day: 3 agents, told of no bug, each wrote a random tester for 1 of these projects (openraft, iroh-docs, etcd's log) at a version w/ its known bug. 0 of 3 found that bug
+                - why, for openraft & etcd: the author never varied what the bug needs (queue sizes, failing writes). All 3 found other serious faults, 1 of them [reported before](https://github.com/etcd-io/etcd/issues/22442)
+                - small: 3 projects, 1 tester each, about 1 to 2 hours of runs
+                - reopened by this: full-queue hangs. Failed writes stay dropped, as the closest proof method can state them
+                - open: how to find out what a tester should vary; a proof makes one write down what it assumes about the environment
             - tried next: which safeguards could a proof remove to make a system faster? None found
                 - PostgreSQL, nginx & Redis under load (x86, sampled in user space, misses inlined code): safeguard-like functions take 0.5 to 21%; much is needed, & nginx's 20% (re-opening files) goes w/ a config line
                 - PostgreSQL's lock kept "just to be safe": w/ 1000 idle sessions & 8 busy ones, a version that skips the lock when it looks free gains 8% on `TRUNCATE`, 26% on `LOCK TABLE` alone; a memory barrier alone gains 1 to 2%. Its safety is argued for x86 only, not proved or tested. A patch & a small check of memory orders, not a research problem (opinion)
