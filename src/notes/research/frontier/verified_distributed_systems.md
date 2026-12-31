@@ -62,6 +62,9 @@ safety only, but larger or existing code
 - [Holt](https://arxiv.org/abs/2612.15270), preprint, Dec 2026: agents prove 9 Go systems, incl. etcd's Raft library
     - "SCW theorems cover only safety properties, not liveness"
         - SCW: a test-like client program proved never to fail
+    - bugs met while proving: [199 listed](https://github.com/mit-pdos/etcd-grove/blob/main/issues/INDEX.md) on Dec 31, each "with a valid failing Go test"; 102 block the proof, 137 not reported upstream (their counts; we ran 1 of the tests)
+        - e.g. etcd's log brings back an overwritten entry after a restart, so a committed write can be lost ([22442](https://github.com/etcd-io/etcd/issues/22442), found by a user too)
+        - our blind random tester, Dec 2026, found that same bug in etcd's log package within its 1st hour
 - [Grove](http://iris-project.org/pdfs/2023-sosp-grove.pdf), SOSP 2023: crashes, leases, reconfiguration together
 - [Tulip](https://pdos.csail.mit.edu/papers/tulip:sosp26.pdf), SOSP 2026: fast sharded transactions
     - "does not guarantee that, for example, all transactions will eventually either commit or abort"
