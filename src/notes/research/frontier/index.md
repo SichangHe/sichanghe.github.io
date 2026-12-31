@@ -14,7 +14,7 @@
             - in 4 of them (full queues, HTTP/2 windows, openraft overload, etcd failed writes) a small random tester or sweep found the bug in under minutes, but each was written knowing the bug. Ask first why such a tester would miss it, or look for what a proof makes possible instead of the bugs it finds (opinion)
             - tried next: which safeguards could a proof remove to make a system faster? None found
                 - PostgreSQL, nginx & Redis under load (x86, sampled in user space, misses inlined code): safeguard-like functions take 0.5 to 21%; much is needed, & nginx's 20% (re-opening files) goes w/ a config line
-                - PostgreSQL's lock kept "just to be safe": 1 memory barrier & a test w/o the lock gain 6% on `TRUNCATE` w/ 8 clients & 1000 mostly empty slots (28% on `LOCK TABLE` alone); an unsound version that skips more gains 13% on `TRUNCATE`. Ranges are wide, & it helps only when the other slots are idle or in other databases
+                - PostgreSQL's lock kept "just to be safe": w/ 1000 idle sessions & 8 busy ones, a version that skips the lock when it looks free gains 8% on `TRUNCATE`, 26% on `LOCK TABLE` alone; a memory barrier alone gains 1 to 2%. Its safety is argued for x86 only, not proved or tested. A patch & a small check of memory orders, not a research problem (opinion)
                 - not measured: ARM; checks inside the kernel; OpenJDK's stronger atomics, kept "unless we can prove that a weaker form is sufficiently safe"
     - when a new paper moves the frontier, change the page; do not append a list
 
