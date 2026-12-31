@@ -15,7 +15,7 @@
                 - tried the same day: 3 agents, told of no bug, each wrote a random tester for 1 of these projects (openraft, iroh-docs, etcd's log) at a version w/ its known bug. 0 of 3 found that bug
                 - why, for openraft & etcd: the author never varied what the bug needs (queue sizes, failing writes). All 3 found other serious faults, 1 of them [reported before](https://github.com/etcd-io/etcd/issues/22442)
                 - small: 3 projects, 1 tester each, about 1 to 2 hours of runs
-                - reopened by this: full-queue hangs. Failed writes stay dropped, as the closest proof method can state them
+                - rechecked for this reason: full-queue hangs & failed writes stay dropped, but on other grounds: a known design rule prevents the first in the case we studied, & the closest proof method can state the second
                 - our idea of letting a proof's assumptions choose what a tester varies died the same day: of 30 random issues from [etcd's proof project](https://github.com/mit-pdos/etcd-grove/blob/main/issues/INDEX.md), 13 need nothing from the environment, & 15 only faults that existing injectors vary (our reading of the summaries)
                     - nor is the missing piece mostly the right behaviour: for 12 of the 15 that do not show as a panic, hang or leak, a general check states it (linearizability, a simple reference model, same state after a restart)
                     - open: how to reach the bad moment, which a proof covers & a tester must hit

@@ -71,7 +71,9 @@ open, as far as our searches found
     - a cheap tester finds the full-queue kind, tried by us, Dec 2026: every queue set to size 1, random requests, a timeout
         - the openraft bug put back: a request hangs within seconds; fixed code: 0 hangs in 4,387 trials
         - [iroh 2346](https://github.com/n0-computer/iroh/pull/2346): found only if the client may send a request while it leaves an earlier reply stream unread, so what the server may assume about its clients decides whether it is a bug
-        - both testers were written after reading the bug reports
+        - both testers were written after reading the bug reports; 1 written blind for openraft missed the hang, as it never varied queue sizes
+        - our idea of proving on running code that tasks never wait on each other's full queue died, Dec 2026: for openraft 1 local textbook rule is enough, "a queue's only reader, while it waits, also reads its queue", & the [fix](https://github.com/databendlabs/openraft/commit/3629f7b4) follows it (our reading of its wait sites)
+            - open: we found no proof rule for `select!` over bounded queues; general liveness logics can likely encode it (guess)
         - the same between client & server (11 reports of stalls, incl. iroh: both sides writing before reading, or an unread HTTP/2 stream holding what others need): for 1, kubo, modelled by us, random clients w/ small windows hung it on the 2nd trial (by a tester written knowing the bug)
         - open: a real hang that no tester w/ shrunk queues & windows finds, because it shows only at sizes it cannot shrink
     - easy class left: a future kept but no longer polled while its task awaits something else ([Oxide's account](https://rfd.shared.oxide.computer/rfd/0609))
