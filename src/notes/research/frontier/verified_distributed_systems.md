@@ -111,7 +111,12 @@ open, as far as our searches found
         - open: a deployed system that stays stuck whatever its settings
 - a cluster that runs 2 releases during an upgrade
     - our idea of proving the protocol safe died, Dec 2026: hosts whose steps refine the same abstract step & read each other's messages alike compose (argued, not built). Not settled: showing 2 releases do read messages & stored data alike, where most upgrade failures are ([SOSP 2021](https://yonglezh-purdue.github.io/files/sosp21-upgrade.pdf))
+    - ChatGPT's idea of the same for shared documents edited offline died, Dec 2026: [Cambria](https://doi.org/10.1145/3447865.3457963), 2021, translates between versions of a document's format on Automerge (not opened by us)
     - open: an upgrade that changes the abstract protocol itself
+- a restart in the middle of setting up a group
+    - ChatGPT's idea died, Dec 2026: Apache Ratis lost a group that way, but [the fix](https://github.com/apache/ratis/pull/1564) was merged in Aug 2026
+- which reorderings that RDMA's memory model allows does real hardware show
+    - ChatGPT's idea of testing for them died, Dec 2026: [the model's authors](https://www.soundandcomplete.org/papers/OOPSLA2024/RDMA/rdma.pdf), OOPSLA 2024, plan automatic tests as future work, & [a 2026 paper](https://schmiste.github.io/icton26rdma.pdf) already shows the planned 1st experiment. Tests can't prove that hardware obeys a model
 - shared documents (CRDT engines such as yjs): an edit that arrives before those it depends on must wait, then be applied
     - real: HedgeDoc users "entirely lose their changes", cause "discarding operations during revision gap recovery" ([issue](https://github.com/hedgedoc/hedgedoc/issues/6342), [cause](https://github.com/hedgedoc/hedgedoc/releases/tag/1.10.8))
     - tried by us, Dec 2026, on y-octo: Verus on the waiting code took 80 min & met [a real bug](https://github.com/y-crdt/y-octo/issues/85); but trying all orders of 2 to 4 edits finds nearly all such bugs in seconds, so this part alone needs no proof
@@ -121,6 +126,8 @@ open, as far as our searches found
         - lost connections, old copies, a server that forgets: millions of random runs lost no edit in documented use
         - 4 old bugs of this kind put back: 2 found within seconds, 2 missed, at least 1 by a blind spot of our checker; small sample
         - what a proof still adds: all orders of events, & which faults are survived
+    - 2 edits, each valid, can merge into a document its format forbids; Yjs's editor binding then deletes: "A small remote edit has cascaded into the implicit deletion of a much larger structure" ([its caveats](https://github.com/yjs/y-prosemirror/blob/master/CAVEATS.md))
+        - ChatGPT's idea of a repair that loses nothing died, Dec 2026: the same page tells how (looser formats, special nodes for the forbidden case)
 - 1 proof from protocol through a multi-threaded runtime to the sockets
     - Shipwright assumes its runtime; Lion proves a runtime, not a protocol
 - circular liveness dependencies between separately proved components

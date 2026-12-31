@@ -64,6 +64,8 @@ open, as far as our searches found
 - lesson: 3 AI judges put a stealing proof at over 12 months; agents had the above in days, so time a pilot before calling a proof too big
 - waiters that cancel: the others are still woken, on running code
 - a verified I/O surface under such a runtime
+    - real: Tokio's `AsyncFd` "stops receiving renewed read readiness" w/ Mio's `poll` backend, not w/ epoll ([8620](https://github.com/tokio-rs/tokio/issues/8620), open)
+    - ChatGPT's idea of proving the handoff between Mio & Tokio died, Dec 2026: Mio's maintainers already work on that contract ([2029](https://github.com/tokio-rs/mio/issues/2029)), & it looks like Lion's method on a new part (the critic's opinion)
 - hangs between an app's own tasks, on any runtime
     - real: [openraft 2230](https://github.com/databendlabs/openraft/issues/2230), "We found a deadlocked RaftCore instance in production": 2 tasks, each waiting on the other's full queue
     - tried by us, Dec 2026: 1 rule by hand on 6 reported hangs & their fixes; told bug from fix in at most 3 w/o modelling the program
