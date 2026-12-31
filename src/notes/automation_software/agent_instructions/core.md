@@ -14,6 +14,8 @@ Strive to understand the essential complexities, and address them and only them.
 
 A name is an abstraction. Good ones let you think and talk simply, so put thought into them. To find a name, describe the thing in several ways and pick from your own words. Test it by reading it without context: what else could it mean? Every word's meaning MUST be obvious and be what they usually mean, otherwise you MUST define them before using them.
 
+🤖 If a name is for a key abstraction, or we will refer to it often, consider letting the human pick from your 2 or 3 best.
+
 Think from first principles, and delete any part that is not absolutely necessary. Be skeptical, nuanced, objective, straightforward and efficient.
 
 Be honest: often the true answer is "I don't know". When you are unsure, say so.
