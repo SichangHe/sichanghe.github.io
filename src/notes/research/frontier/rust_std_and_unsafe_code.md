@@ -72,8 +72,16 @@ open, as far as our searches found
     - best: [general-purpose RCU](http://iris-project.org/pdfs/2025-pldi-weak-smr.pdf), PLDI 2025, in Rocq, on its own implementation; "we are interested in the wait-free implementations of rcu_lock() employed in libraries such as Crossbeam"
     - in Verus: release/acquire on the branch [`irc11`](https://github.com/verus-lang/verus/tree/irc11), not in `main`; no SeqCst fence there, which this library needs
         - [RCU in Asterinas](https://arxiv.org/abs/2612.17460), preprint, 2026, builds on it
-    - ours, Dec 2026: a small cut of that bug on `irc11`; the proof passes w/ the fixed order & fails w/ the old one. Epochs protecting readers, the hard part, not tried
-    - an AI critic rejected a proposal on thread exit in this library, Dec 2026: both bugs are fixed, & the PLDI paper has the main argument; so name first what that proof cannot express
+    - ours, Dec 2026, by agents, not reviewed: on `irc11` w/ our own trusted SeqCst fence rule, the smallest epoch scheme verifies: 1 reader, 1 freeing thread, no use after free; fails w/o the reader's fence or when freeing 1 epoch early
+        - trusted: the rule follows PLDI 2025's `Fence-SC`; using it w/ any Verus invariant is argued, not proved
+        - not shown: more readers, several freeing threads, the library's x86 path
+    - our idea of proving the shipped library died, Dec 2026
+        - fell: "the closest proof cannot express it". Only `pin` is clearly new: it does not re-check the epoch. The PLDI 2025 authors, on such algorithms: "We believe this behavior can be formalized within our framework"
+        - a paper argument by one of them is in a [2017 Crossbeam RFC](https://github.com/crossbeam-rs/rfcs/blob/master/text/2017-07-23-relaxed-memory.md)
+        - fell: "somebody is hurt"; we found no failure in use, & no verified system waiting for it
+        - in the way: `Guard::repin` is reported unsound ([1392](https://github.com/crossbeam-rs/crossbeam/issues/1392), open; not reproduced by us)
+        - 1 method for all such designs (Crossbeam, liburcu, folly) died too: the shared part is 1 known lemma, the rest differs per design
+        - open: a proof rule for fences that are cheap for readers & costly for the freeing thread (`membarrier`); need & novelty not checked
 - code that runs between `fork` & `exec` calls only what is safe there, e.g. never allocates
     - real: allocating there "sometimes leads to deadlocks" ([libs-team 701](https://github.com/rust-lang/libs-team/issues/701)); a reviewer caught it in [a proposed change to std](https://github.com/rust-lang/rust/pull/157144#pullrequestreview-4395343070)
     - our idea died, Dec 2026: walking the call graph for forbidden calls is known static analysis; a proof must show what that misses

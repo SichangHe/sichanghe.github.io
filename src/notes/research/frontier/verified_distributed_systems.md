@@ -96,6 +96,16 @@ open, as far as our searches found
     - Raft w/ PreVote & CheckQuorum: live by a [prose argument](https://decentralizedthoughts.github.io/2020-12-12-raft-liveness-full-omission/)
     - open: a machine-checked version for code people deploy
 - liveness across membership change
+- recovery from overload that the system's own retries keep alive
+    - liveness proofs assume it away: [IronFleet](https://www.andrew.cmu.edu/user/bparno/papers/ironfleet.pdf) §5.1.4, eventually "no replica in Q receives packets at an overwhelming rate"
+    - on models only: [Farahbakhsh et al.](https://arxiv.org/abs/2606.00942), 2026, on paper; [Demirbas](https://muratbuffalo.blogspot.com/2026/09/metastability-as-failed-conditional.html), 2026, model checking & partial proofs
+    - our idea of proving it on running code died, Dec 2026
+        - IronFleet's Paxos has no message that causes more of its own kind (our reading), so the proof looks easy there
+        - openraft in our simulation: after a pause, a follower can stay behind for good, as a batch outlasts the 37.5 ms deadline & is sent again. A 1 s deadline or smaller batches cured all 4 cases tried, & a sweep w/ 3 nodes finds them
+        - open: a deployed system that stays stuck whatever its settings
+- a cluster that runs 2 releases during an upgrade
+    - our idea of proving it safe died, Dec 2026: if each host's steps refine the same abstract step, mixed hosts compose (argued, not built)
+    - open: an upgrade that changes the abstract protocol itself
 - shared documents (CRDT engines such as yjs): an edit that arrives before those it depends on must wait, then be applied
     - real: HedgeDoc users "entirely lose their changes", cause "discarding operations during revision gap recovery" ([issue](https://github.com/hedgedoc/hedgedoc/issues/6342), [cause](https://github.com/hedgedoc/hedgedoc/releases/tag/1.10.8))
     - tried by us, Dec 2026, on y-octo: Verus on the waiting code took 80 min & met [a real bug](https://github.com/y-crdt/y-octo/issues/85); but trying all orders of 2 to 4 edits finds nearly all such bugs in seconds, so this part alone needs no proof

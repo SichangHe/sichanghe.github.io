@@ -69,5 +69,13 @@ open, as far as our searches found
     - tried by us, Dec 2026: 1 rule by hand on 6 reported hangs & their fixes; told bug from fix in at most 3 w/o modelling the program
         - why: what blocks whom hides in `select!`, wrappers, futures nobody polls, reply order
     - easy class left: a future kept but no longer polled while its task awaits something else ([Oxide's account](https://rfd.shared.oxide.computer/rfd/0609))
+        - our idea of a contract & proof for it died, Dec 2026: [Rust RFC 4019](https://github.com/rust-lang/rfcs/pull/4019) is writing the contract, & a [lint prototype](https://farnoy.dev/posts/futurelock-linting) exists
+        - open: such futures kept in struct fields & not polled while a queue is full; we found no checker
 - 1 proof from the app's waiting code down to the scheduler: Jackdaw & Lion each assume the other's half
+    - tried by us, Dec 2026, 2 tasks & 1 queue on Lion: its theorem applies to the task that waits, but assumes the reply arrives; that the other task's reply wakes it cannot be stated, as the model has no queue between tasks
+        - missing (opinion): a queue model & a contract per wake-up, then known methods; plumbing, not a new method
+        - the server mistake we tried, replying only when a batch is full, is outside Lion's theorem, but a test w/ 1 request finds it
+- a future dropped midway (`select!`, timeout): in Verus the caller then knows nothing about the state it touched
+    - our idea of a contract for it died, Dec 2026: all 11 bugs we sampled fit "a condition holds at every `await`", as in crash proofs
+    - open: progress when a wait is cancelled & restarted again and again
 - searches did not read accepted-paper lists of PLDI, OOPSLA, POPL, EuroSys etc. page by page
