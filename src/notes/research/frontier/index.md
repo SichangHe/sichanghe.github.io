@@ -16,7 +16,7 @@
                 - why, for openraft & etcd: the author never varied what the bug needs (queue sizes, failing writes). All 3 found other serious faults, 1 of them [reported before](https://github.com/etcd-io/etcd/issues/22442)
                 - small: 3 projects, 1 tester each, about 1 to 2 hours of runs
                 - reopened by this: full-queue hangs. Failed writes stay dropped, as the closest proof method can state them
-                - open: how to find out what a tester should vary; a proof makes one write down what it assumes about the environment
+                - our idea of letting a proof's assumptions choose what a tester varies died the same day: of 30 random issues from [etcd's proof project](https://github.com/mit-pdos/etcd-grove/blob/main/issues/INDEX.md), 13 need nothing from the environment, & 15 only faults that existing injectors vary (our reading of the summaries)
             - tried next: which safeguards could a proof remove to make a system faster? None found
                 - PostgreSQL, nginx & Redis under load (x86, sampled in user space, misses inlined code): safeguard-like functions take 0.5 to 21%; much is needed, & nginx's 20% (re-opening files) goes w/ a config line
                 - PostgreSQL's lock kept "just to be safe": w/ 1000 idle sessions & 8 busy ones, a version that skips the lock when it looks free gains 8% on `TRUNCATE`, 26% on `LOCK TABLE` alone; a memory barrier alone gains 1 to 2%. Its safety is argued for x86 only, not proved or tested. A patch & a small check of memory orders, not a research problem (opinion)
