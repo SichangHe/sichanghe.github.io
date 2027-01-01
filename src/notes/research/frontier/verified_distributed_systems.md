@@ -101,6 +101,9 @@ open, as far as our searches found
     - [Omni-Paxos](http://omnipaxos.com/blog/how-omnipaxos-handles-partial-connectivity-and-why-other-protocols-cant/), EuroSys 2023: a leader needs only a majority it can talk to; authors say no other protocol "can overcome all these scenarios"
     - Raft w/ PreVote & CheckQuorum: live by a [prose argument](https://decentralizedthoughts.github.io/2020-12-12-raft-liveness-full-omission/)
     - open: a machine-checked version for code people deploy
+    - real: in a [3-site Kubernetes cluster](https://aenix.io/blog/2026/12/kubernetes-etcd-survive-losing-a-data-center/), Dec 2026, w/ 1 link cut, etcd at 1 site has no leader "for as long as the partition lasts", yet Kubernetes calls that API server healthy; seen in tests before real use
+        - their fix: move the leadership to the site that reaches both others
+    - ChatGPT's idea of a liveness proof for etcd's Raft here died, Jan 2027: no limit named that Lion's method cannot handle, so it is a known method on new code (the critic's opinion)
 - liveness across membership change
 - recovery from overload that the system's own retries keep alive
     - liveness proofs assume it away: [IronFleet](https://www.andrew.cmu.edu/user/bparno/papers/ironfleet.pdf) §5.1.4, eventually "no replica in Q receives packets at an overwhelming rate"

@@ -73,6 +73,9 @@ open, as far as our searches found; no order
 
 - trusted specs of OS calls & concurrent code that are possible but false
     - for plain functions the tools above do it; here results depend on state & interleaving, so a random test says little
+    - real: Linux developers write [machine-readable specs of system calls](https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2610.1/00474.html), Oct 2026, as the contract is now "written down only as prose"; a later version had to "Correct the syscall specs against the implementation", incl. error codes & lock descriptions
+    - ChatGPT's idea of checking these specs against the kernel's concurrent code died, Jan 2027: no harm from a wrong one shown, & [linux-formal](https://github.com/brauner/linux-formal) already models `close()` & `open()` races on file reference counts
+        - lesson: finding mistakes we put into a spec does not show that the checker finds real ones; here the spec mistakes corrected between versions could serve as real test cases (our guess, not tried)
 - are the assumptions of a liveness proof satisfiable & true of real environments?
     - if not satisfiable, the proof says nothing
     - Anchor covers only pre/postconditions (Floyd-Hoare logic)

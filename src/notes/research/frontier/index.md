@@ -9,6 +9,7 @@
     - quotes were checked against the paper unless marked "not checked"
     - when an idea dies, note here what it taught: which claim fell, by which source, what stays open; the next idea starts there
         - pattern in 5 ideas that died on 2026-12-30: 1 recent bug + a known proof method = no new result. Start from what the closest method cannot express, not from the bug
+        - 2027-01-01: told to start from the closest method's limit, ChatGPT gave up on 4 of 5 ideas itself: each time the need was real, but it found no limit that the problem runs into. So look for the limit first, then for people it hurts
         - ideas that died on 2026-12-31 died for mixed reasons: no deployed code reached the hole, its owners had written down the fix or assumption, or a test or setting was enough. Before reading papers, check that real code reaches the hole, & read the owner's list of limits & open pull requests
             - a written assumption may be a cost choice, not a missing method: look whether the closest proof could state it
             - in 4 of them (full queues, HTTP/2 windows, openraft overload, etcd failed writes) a small random tester or sweep found the bug in under minutes, but each was written knowing the bug. So "a cheap tester finds it" is a weak reason to drop an idea

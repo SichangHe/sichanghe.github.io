@@ -66,6 +66,9 @@ open, as far as our searches found
 - a verified I/O surface under such a runtime
     - real: Tokio's `AsyncFd` "stops receiving renewed read readiness" w/ Mio's `poll` backend, not w/ epoll ([8620](https://github.com/tokio-rs/tokio/issues/8620), open)
     - ChatGPT's idea of proving the handoff between Mio & Tokio died, Dec 2026: Mio's maintainers already work on that contract ([2029](https://github.com/tokio-rs/mio/issues/2029)), & it looks like Lion's method on a new part (the critic's opinion)
+- timers under futures that poll their children again w/o yielding
+    - real: Tokio's timers can then spin forever ([7883](https://github.com/tokio-rs/tokio/issues/7883)); a [fix](https://github.com/tokio-rs/tokio/pull/8146) is proposed, still open on Jan 1, 2027
+    - dropped by ChatGPT itself, Jan 2027: 1 reporter, & a fix on its way
 - hangs between an app's own tasks, on any runtime
     - real: [openraft 2230](https://github.com/databendlabs/openraft/issues/2230), "We found a deadlocked RaftCore instance in production": 2 tasks, each waiting on the other's full queue
     - tried by us, Dec 2026: 1 rule by hand on 6 reported hangs & their fixes; told bug from fix in at most 3 w/o modelling the program
@@ -89,4 +92,5 @@ open, as far as our searches found
 - a future dropped midway (`select!`, timeout): in Verus the caller then knows nothing about the state it touched
     - our idea of a contract for it died, Dec 2026: 11 bugs from a GitHub search all seem to fit "a condition holds at every `await`", as in crash proofs (judged from PR descriptions)
     - open: progress when a wait is cancelled & restarted again and again
+    - Oxide separates 1 future that is safe to drop from "cancel correctness as a global property" of a system ([RFD 400](https://rfd.shared.oxide.computer/rfd/0400)); ChatGPT found no new method for the global one, Jan 2027
 - searches did not read accepted-paper lists of PLDI, OOPSLA, POPL, EuroSys etc. page by page
