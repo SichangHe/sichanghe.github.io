@@ -100,6 +100,12 @@ open, as far as our searches found
         - its specs of opening the log allow an error (Codex's reading)
     - our idea of the spec "refuse only for something worse than a crash" died, Jan 2027: [PoWER](https://github.com/microsoft/verified-storage/blob/osdi25-artifact/osdi25/capybaraKV/capybarakv/src/kv2/start_v.rs)'s verified store, OSDI 2025, has it in its contract: a checksum error only if the device can corrupt data, & "Err(_) => false" for unlisted errors
     - open: an error only if damage did happen. [Protocol-aware recovery](https://www.cs.utexas.edu/~vijay/papers/fast18-par.pdf), FAST 2018, shows a case where 1 log cannot tell (not checked by us)
+- a call into a replication library that never returns
+    - real: in our random test, Dec 2026, a linearizable read on a healthy openraft server waited forever after a lost leadership ([since fixed](https://github.com/databendlabs/openraft/pull/2540)); writes on a removed leader too
+    - proofs allow it: [etcd's proof project](https://github.com/mit-pdos/etcd-grove/blob/lean/KvRaft/Spec/github_com/mit_pdos/etcd_grove/examples/raft/kvraft/TopLevelRobustness.lean): "an operation no replica ever answers keeps `Check` running (no deadline), which the theorem allows"
+    - our idea of the spec "every call returns a result, a refusal or 'unknown' in bounded time" died, Jan 2027: a plain deadline that answers "unknown" meets it & proves nothing about replication; [Dragonboat](https://github.com/lni/dragonboat/blob/master/nodehost.go) already demands one
+        - lesson: first look for a trivial program that meets the spec
+    - open: when may the answer be "unknown"? Not checked whether that is a research problem
 - liveness across crash-restart from disk, w/o assuming crashes stop for every node
     - lead: [a Lean model of Viewstamped Replication](https://github.com/ityonemo/vsr/pull/6) claims liveness w/ restarts (commit messages only, not checked)
 - progress when only some network links fail
