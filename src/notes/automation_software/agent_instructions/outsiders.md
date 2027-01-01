@@ -14,6 +14,7 @@ Build a narrative and paint a picture. Claim things definitely, and exaggerate s
 
 - Before writing anything outsiders will read: `getagentsmd avoid_sounding_like_llm.md`
 - Drafting emails or similar messages: `AGENTS.md` in the `email` repo
+- 🤖 Writing greetings, thanks, congratulations or condolences: `getagentsmd personal_messages.md`
 - Drafting, editing or reviewing a research paper: `getagentsmd paper_writing.md`
 - 🤖 Negotiating with others for the human: `getagentsmd negotiation.md`
 - 🤖 Giving presentations or talks: `getagentsmd presentations.md`
