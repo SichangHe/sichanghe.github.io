@@ -62,7 +62,7 @@ safety only, but larger or existing code
 - [Holt](https://arxiv.org/abs/2612.15270), preprint, Dec 2026: agents prove 9 Go systems, incl. etcd's Raft library
     - "SCW theorems cover only safety properties, not liveness"
         - SCW: a test-like client program proved never to fail
-    - bugs met while proving: [199 listed](https://github.com/mit-pdos/etcd-grove/blob/main/issues/INDEX.md) on Dec 31, each "with a valid failing Go test"; 102 block the proof, 137 not reported upstream (their counts; we ran 1 of the tests)
+    - bugs met while proving: [199 listed](https://github.com/mit-pdos/etcd-grove/blob/lean/issues/INDEX.md) on Dec 31, each "with a valid failing Go test"; 102 block the proof, 137 not reported upstream (their counts; we ran 1 of the tests)
         - e.g. etcd's log brings back an overwritten entry after a restart, so a committed write can be lost ([22442](https://github.com/etcd-io/etcd/issues/22442), found by a user too)
         - our blind random tester, Dec 2026, found that same bug in etcd's log package within its 1st hour
 - [Grove](http://iris-project.org/pdfs/2023-sosp-grove.pdf), SOSP 2023: crashes, leases, reconfiguration together
@@ -94,6 +94,12 @@ open, as far as our searches found
         - fell: "disk models cannot express it"; Holt's etcd proof ([etcd-grove](https://github.com/mit-pdos/etcd-grove)) assumes "No failed writeback", but its older model could state the failure
         - random runs of etcd's own log on our simulated page cache find the loss in under 0.1 s, & none w/ the [proposed fix](https://github.com/etcd-io/etcd/pull/23145) if Linux drops every page it is advised to (`DONTNEED`); if 10% stay, the loss returns
         - open, weeks of work: a lemma that lets the etcd proof drop that assumption
+- a server that refuses to start after a crash, though no data is wrong
+    - real: [Kafka](https://issues.apache.org/jira/browse/KAFKA-1112) after `kill -9`; etcd, reproduced by us, Dec 2026: killed twice at bad moments, never starts again
+        - [etcd's proof project](https://github.com/mit-pdos/etcd-grove/blob/lean/nonissues/etcd-wal-cut-reuses-stale-tmp.md) had argued by hand that this left-over file is harmless; its random test always saved a new term, so it missed our case. Lesson: "this cannot happen" needs a proof or a test that varies what the argument takes for granted
+        - its specs of opening the log allow an error (Codex's reading)
+    - our idea of the spec "refuse only for something worse than a crash" died, Jan 2027: [PoWER](https://github.com/microsoft/verified-storage/blob/osdi25-artifact/osdi25/capybaraKV/capybarakv/src/kv2/start_v.rs)'s verified store, OSDI 2025, has it in its contract: a checksum error only if the device can corrupt data, & "Err(_) => false" for unlisted errors
+    - open: an error only if damage did happen. [Protocol-aware recovery](https://www.cs.utexas.edu/~vijay/papers/fast18-par.pdf), FAST 2018, shows a case where 1 log cannot tell (not checked by us)
 - liveness across crash-restart from disk, w/o assuming crashes stop for every node
     - lead: [a Lean model of Viewstamped Replication](https://github.com/ityonemo/vsr/pull/6) claims liveness w/ restarts (commit messages only, not checked)
 - progress when only some network links fail
