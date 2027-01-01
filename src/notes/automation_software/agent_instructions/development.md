@@ -25,6 +25,7 @@ should crash the program.
 
 Minimize effort needed to review your code.
 Name your names sanely and use common abbr.
+🤖 A variable is an abstraction too: name it as `getagentsmd core.md` says for abstractions.
 Avoid code that confuses static analyzers or use "magic/hack".
 Merge near-identical functions to work for every current case.
 ALWAYS aim for minimal diff.
