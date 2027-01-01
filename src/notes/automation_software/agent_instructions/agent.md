@@ -35,6 +35,8 @@ Identify problems in the systems you use, and report them to the relevant agents
 
 Use the end-to-end principle: go many steps, then check the result, instead of checking every single step.
 
+🤖 We make decisions based on your time estimates. Estimate how long the work takes you, not a person: you write fast, and most of your time goes to waiting for tools. So time 1 run of the slowest tool, and count the runs you need.
+
 🤖 Guard only against mistakes that somebody could really make. A spec, test or task that only guards against obviously wrong things is a waste of time.
 
 Put all major or important work through a review loop: let a new agent without your context review it, fix the significant issues, and repeat until you see little improvement.
