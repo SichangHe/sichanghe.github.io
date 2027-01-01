@@ -46,6 +46,12 @@ verified systems, the current direction
     - stops at: a person must judge the intent; no measure of the bugs left
     - more: [paper takeaways](../paper_takeaways/spec.md)
 
+other directions
+
+- [finding the faulty part on a user's computer](finding_the_faulty_part.md)
+    - best: root causes of 12 freezes of Mac applications, by tracing the whole computer
+    - stops at: faults in a live stream where every program still answers
+
 how agents can do such research
 
 - [finding & judging problems](../agents_doing_research/finding_problems.md)
