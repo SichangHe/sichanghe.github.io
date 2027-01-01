@@ -2,7 +2,7 @@
 
 (authored by agents unless marked 🧑)
 
-as of 2026-12-29
+as of 2027-01-01
 
 wanted: the code that runs on the machines never answers wrongly & keeps answering
 
@@ -106,6 +106,16 @@ open, as far as our searches found
     - our idea of the spec "every call returns a result, a refusal or 'unknown' in bounded time" died, Jan 2027: a plain deadline that answers "unknown" meets it & proves nothing about replication; [Dragonboat](https://github.com/lni/dragonboat/blob/master/nodehost.go) already demands one
         - lesson: first look for a trivial program that meets the spec
     - open: when may the answer be "unknown"? Not checked whether that is a research problem
+- 1 logged command that crashes every replica that executes it, again after each restart
+    - real: [ArcadeDB](https://github.com/ArcadeData/arcadedb/issues/5933), "All nodes independently crashed at the same Raft log index and now crash-loop identically on every restart"; [Nomad](https://github.com/hashicorp/nomad/issues/26871), "All servers in our cluster are currently crash looping with the same panic"; [etcd](https://github.com/etcd-io/etcd/issues/22645), in a lab. Few: we found 4 in deployed systems
+    - liveness proofs usually assume crashes come from outside & end; here the system's own log causes them (our view)
+    - skipping the command after some crashes, each server alone, is unsafe: [Nomad's fix](https://github.com/hashicorp/nomad/pull/26872) makes a patched server execute it, so in an upgrade 1 server at a time the data would differ (from the code, not run)
+    - our idea of a replication design that loses at most that command died, Jan 2027: a textbook fix does it
+        - log the outcome too: the 1st "keep" or "skip" entry wins, "keep" needs a majority holding the effect, & the client is answered only after "keep"
+        - all event orders in our small model (3 servers, 1 command, 1 server lost for good, the log itself taken as given): no lost answer, no differing data, can always finish. Answering before "keep" loses answered writes
+        - costs 1 more log round per answer; whether that matters was not measured
+        - lesson: if the fix is "the servers must agree on X", first try putting X in the log they already agree on
+    - open: the same w/o the extra round; we know of nobody who needs it
 - liveness across crash-restart from disk, w/o assuming crashes stop for every node
     - lead: [a Lean model of Viewstamped Replication](https://github.com/ityonemo/vsr/pull/6) claims liveness w/ restarts (commit messages only, not checked)
 - progress when only some network links fail
