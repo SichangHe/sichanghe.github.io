@@ -50,7 +50,7 @@ other directions
 
 - [finding the faulty part on a user's computer](finding_the_faulty_part.md)
     - best: root causes of 12 freezes of Mac applications, by tracing the whole computer
-    - stops at: faults in a live stream where every program still answers
+    - a frozen picture in a live stream: existing tools named the broken part in our trial; why it broke stays open
 
 how agents can do such research
 

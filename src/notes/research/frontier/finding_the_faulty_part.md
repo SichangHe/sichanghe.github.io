@@ -23,11 +23,19 @@ how common: unknown. In 89 of 150 sampled public OBS reports nobody confirmed a 
 - language-model agents: [CUJBench](https://arxiv.org/pdf/2604.23455), 2026, on recorded failures of web services: "overall accuracy of 21.6%"; more tools led to "unfocused exploration rather than improved synthesis"
 - opened by 1 agent only: [driver delays on Windows](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/07/drivermine_asplos14.pdf), ASPLOS 2014; [X-ray](https://www.usenix.org/system/files/conference/osdi12/osdi12-final-33.pdf), OSDI 2012
 
+## our idea of small safe tests during the show died, Jan 2027
+
+"trace everything & name a likely culprit" was done before, so we asked: which small test tells 2 suspects apart without disturbing the live show? Existing tools were enough
+
+- trial: WebRTC video into OBS 32.2.0 & into a normal browser, 5 faults made on purpose + none (sender stops, packets to OBS lost, built-in browser paused, scene frozen, built-in browser overloaded)
+- rules fixed on 24 labelled runs named the right part in 24 of 24 blind runs
+    - w/ only what a user sees, 3 of the faults were told apart by CPU use alone, which holds for our machine only
+    - OBS's `--remote-debugging-port` opens its built-in browser: call statistics can be read from a running page w/o its help or a reload. Tried on our own page only
+- OBS's own statistics & log looked the same for all 4 faults that froze the picture
+- limits: Linux, no graphics card, made-up faults; says nothing on what broke in the real case
+- lesson: where the picture stops can be found today; a handy tool is missing, not a method
+
 ## what is open
 
-"trace everything & name a likely culprit" is not new. Left, both unproven guesses of ours:
-
-- which small test tells 2 suspects apart without disturbing the live show
-- following 1 video frame through programs that share no name for it: call → built-in browser → graphics card → OBS → stream
-
-what could kill both: existing counters & traces already show where frames stop. Test: break a known part on purpose, see if they name it (not run)
+- why the part stopped, once it is known which one
+- faults that leave no trace in any of these signals: not known whether streamers have them
