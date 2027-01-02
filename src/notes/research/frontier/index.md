@@ -34,7 +34,7 @@
             - only successes were checked: this can show a reason is too strict, not that an idea is good
         - what 5 proof projects still take on trust (etcd-grove, Lion, Shipwright, Anvil w/ Welder, ReFlex), read by Codex in their code, Jan 2027, not exhaustive: disk writes succeed, the network settles, tasks keep draining queues, logged proof events match real effects, the OS & runtime do as specified
             - the first 3 had matching failures in deployed code, each w/ a local fix; for the others it found none
-            - e.g. ReFlex's openraft port has an [unproved lemma](https://github.com/reflex-prover/reflex/blob/7db9a65/src/ports/openraft/shims/verus_glue.rs#L788) that grants whatever it is asked, used for 6 listed facts about logs, snapshots & commits
+            - e.g. ReFlex's openraft port has an [unproved lemma](https://github.com/reflex-prover/reflex/blob/7db9a65/src/ports/openraft/shims/verus_glue.rs#L788) that grants whatever it is asked, called 19 times; 6 of these are Raft's own facts about logs, snapshots & commits, [listed openly](https://github.com/reflex-prover/reflex/blob/7db9a65/docs/ghost-log/openraft/verification-summary.md#L142) & argued on paper
     - when a new paper moves the frontier, change the page; do not append a list
 
 verified systems, the current direction
