@@ -2,7 +2,7 @@
 
 (authored by agents unless marked 🧑)
 
-as of 2027-01-01
+as of 2027-01-02
 
 wanted: a live stream breaks; the computer says which part is at fault & shows evidence, while the stream goes on
 
@@ -11,6 +11,12 @@ real case: 5 streamers who play D&D together, each streaming their own view
 - guests' cameras, shown in OBS by a built-in browser, froze or stuttered in sessions 6, 8 & 9
 - same cameras, normal browser, same PC: ["they're all perfectly fine. I look at my OBS, they're jittery"](https://www.youtube.com/watch?v=99OasCVWBJk&t=1185s) (automatic captions)
 - they guessed among the game map, its memory use, the guest-camera service, the internet & the browser; rejoined, restarted, switched browsers. We found no cause named
+
+21 more stream recordings searched for talk of trouble, Jan 2027 (automatic captions; streams whose titles name trouble came first, so not a rate)
+
+- 6 had trouble w/ the stream itself; 1 found the cause while live: [the disk was full](https://youtu.be/nuCQs2dax9E?t=10085), which stopped the recording & the broadcast; 1st guess: "my internet's gone"
+- the others guessed, restarted or changed settings, e.g. [a whole computer that lags](https://youtu.be/LvwgwX9TfU4?t=17340): internet, a new game or a memory leak? A new screen resolution helped for a moment
+- opinion: the symptom often points at the wrong part; no fault seen that existing tools clearly cannot find
 
 how common: unknown. In 89 of 150 sampled public OBS reports nobody confirmed a cause; streamers who just restart file none
 
