@@ -102,6 +102,9 @@ open, as far as our searches found; no order
         - running the spec instead of reading it did not help: 8 more tries on 4 of the misses, each turning the spec into a small program that lists all runs of up to 4 steps: 0 of 4 found
             - in 3 of the 4, a program did list the harmful steps (failed read then a good one; new schedule then next domain; floating-point unit off then on), but no report named them
             - in the 4th, the program wrote "none" for the time returned, which hid the mistake
+        - better, but not settled: 1 agent writes what users expect w/o seeing the spec, another holds the spec against that list. Same 4 misses, 2 tries each: 2 of 4 found, each in 1 try (Perennial's time 0, seL4's schedule)
+            - the other 2: no list said what turning the floating-point unit back on should do; for the network read, Go's interface itself allows what hurts the HTTP parser, so only the client's code shows the harm
+            - weak evidence: we knew the mistakes when we described the operations to the agents. To be repeated on corrections not yet used
     - what is missing (our reading): what somebody outside the spec expects at the end of a run. Listing the runs is the easy part
     - small: 1 model, 6 cases picked by us; no human reviewers; no method run over a whole spec
     - real clients as the missing expectation: let a mock do anything the spec allows & run unchanged client code on it. An AI's idea, Jan 2027, not tried
