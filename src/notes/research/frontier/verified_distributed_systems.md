@@ -155,7 +155,12 @@ open, as far as our searches found
     - our pilot in Verus, 1 request at a time, slow follower, ticks for time: proved in minutes by ordinary induction; 3 planted mistakes each break it, & a promise "answered in the end" lets them pass
         - it must also say that requests are accepted, or a service that refuses all meets it
     - our trial on openraft, 3 servers in 1 process, leader's log writes delayed by 500 ms: it stayed leader & refused 19 of 61 writes; asking it to hand over cured that
-    - strongest objection: a new theorem by usual methods. Not tried: many requests at once, a slow leader, real time instead of ticks
+    - the 2 parts we expected to be hard, tried the same day on small models in Verus, each in minutes
+        - many requests at once, slow follower: a bound from the burst, the rate & the servers' speed. Assumes the slow follower can later catch up from a stored snapshot, else the kept log grows for ever
+        - slow leader: replaced for lack of progress, not of heartbeats. Each request is applied at most once, & answered in bounded time if the new leader stays
+        - a real trap: if the timeout is shorter than the work a healthy new leader needs, leaders change for ever & nobody is answered, w/ 2 healthy servers. Proved on the model; "answered in the end" excludes it too (our reading)
+    - strongest objection: a new guarantee by usual methods, as all 3 models needed only an invariant & a counter that goes down
+    - not tried: a proof on running code; real time instead of ticks; the timeout when nobody knows how long healthy work takes
 - a cluster that runs 2 releases during an upgrade
     - our idea of proving the protocol safe died, Dec 2026: hosts whose steps refine the same abstract step & read each other's messages alike compose (argued, not built). Not settled: showing 2 releases do read messages & stored data alike, where most upgrade failures are ([SOSP 2021](https://yonglezh-purdue.github.io/files/sosp21-upgrade.pdf))
     - ChatGPT's idea of the same for shared documents edited offline died, Dec 2026: [Cambria](https://doi.org/10.1145/3447865.3457963), 2021, translates between versions of a document's format on Automerge (not opened by us)
