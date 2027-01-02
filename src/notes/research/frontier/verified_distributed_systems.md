@@ -170,6 +170,10 @@ open, as far as our searches found
         - [TiKV](https://github.com/tikv/tikv/issues/18916), Sep 2025: 1 server's disk hangs, a customer saw a "failure lasting too long (>= 10min)", as a bug "prevents timely leader elections"
         - but a proof of the replication code alone would clearly have prevented none of the 4 outages read (GPT's judgment; we checked the 2 above at the source). The causes lie beside it: the disk of the server that answers requests, moving its role, clients' routing, overload
         - so the promise must cover a request's whole path. Masking such a disk in CockroachDB takes "hedged proposal evaluation", which a maker called "too complex a project for the benefit" ([comment](https://github.com/cockroachdb/cockroach/issues/129579#issuecomment-2312640699)); they chose to give the role away sooner
+        - the whole-path version, attacked by GPT, Jan 2027: the guarantee looks new, the method does not
+            - closest: [Performal](https://web.eecs.umich.edu/~manosk/assets/papers/performal-pldi23.pdf) bounds the time from a client's request to its reply on running code, but assumes "there are no other messages"; Shipwright & IronFleet promise only "eventually"
+            - a short lease alone is not enough: 1 fast request renews it while another hangs on the same disk
+            - false w/o limits on the faults: each new server in the role may turn slow in its turn. Needs e.g. 2 servers that stay healthy, a limit on bursts, & clients that try another address
         - no study found that counts how often 1 slow server harms users
 - storage for evidence against malicious peers in open shared documents: an AI's idea, rejected Jan 2027
     - attack known on paper ([Lavoie](https://arxiv.org/abs/2607.15185), 2026, not read by us); no deployed system found that suffers from it
