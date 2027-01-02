@@ -66,6 +66,8 @@ open, as far as our searches found
 - a verified I/O surface under such a runtime
     - real: Tokio's `AsyncFd` "stops receiving renewed read readiness" w/ Mio's `poll` backend, not w/ epoll ([8620](https://github.com/tokio-rs/tokio/issues/8620), open)
     - ChatGPT's idea of proving the handoff between Mio & Tokio died, Dec 2026: Mio's maintainers already work on that contract ([2029](https://github.com/tokio-rs/mio/issues/2029)), & it looks like Lion's method on a new part (the critic's opinion)
+        - checked again, Jan 2027, by GPT, now w/ any runtime & epoll, kqueue, poll or io_uring: still dead, for a better reason. 1 simple rule gives the whole guarantee: register the waiter, try the I/O, & ask for the event again after every "would block" before sleeping
+            - the 2 lost wake-ups above break this rule; we have no failure that it allows. Its cost is hardly measured
 - timers under futures that poll their children again w/o yielding
     - real: Tokio's timers can then spin forever ([7883](https://github.com/tokio-rs/tokio/issues/7883)); a [fix](https://github.com/tokio-rs/tokio/pull/8146) is proposed, still open on Jan 1, 2027
     - dropped by ChatGPT itself, Jan 2027: 1 reporter, & a fix on its way
