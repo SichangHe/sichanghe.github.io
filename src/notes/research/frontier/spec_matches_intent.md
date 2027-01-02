@@ -104,6 +104,9 @@ open, as far as our searches found; no order
             - in the 4th, the program wrote "none" for the time returned, which hid the mistake
     - what is missing (our reading): what somebody outside the spec expects at the end of a run. Listing the runs is the easy part
     - small: 1 model, 6 cases picked by us; no human reviewers; no method run over a whole spec
+    - real clients as the missing expectation: let a mock do anything the spec allows & run unchanged client code on it. An AI's idea, Jan 2027, not tried
+        - rejected by our AI critic: no cost to users shown, no search for earlier work; "using an existing client test as an oracle conflates missing specification guarantees with buggy or over-constrained client assumptions"
+        - would have to beat a pairing of [Clouseau](https://www.cs.purdue.edu/homes/bendy/papers/clouseau/clouseau.pdf), PLDI 2026, which makes test generators from specs, w/ a spec checker
 - do people judge formal specs correctly? we found no user study on formal specs
 
 search limits

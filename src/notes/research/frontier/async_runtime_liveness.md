@@ -98,4 +98,6 @@ open, as far as our searches found
     - our idea of a contract for it died, Dec 2026: 11 bugs from a GitHub search all seem to fit "a condition holds at every `await`", as in crash proofs (judged from PR descriptions)
     - open: progress when a wait is cancelled & restarted again and again
     - Oxide separates 1 future that is safe to drop from "cancel correctness as a global property" of a system ([RFD 400](https://rfd.shared.oxide.computer/rfd/0400)); ChatGPT found no new method for the global one, Jan 2027
+- a ready task stolen back & forth forever w/o running: an AI's idea for a proof, rejected by our AI critic, Jan 2027
+    - missing: a run on real Tokio that shows it, or what it costs. Get that before any proof
 - searches did not read accepted-paper lists of PLDI, OOPSLA, POPL, EuroSys etc. page by page

@@ -165,6 +165,9 @@ open, as far as our searches found
         - a leader that answers slowly: compare it w/ earlier leaders. [Aardvark](https://www.usenix.org/legacy/event/nsdi09/tech/full_papers/clement/clement.pdf), NSDI 2009, replaces one below "90% of the maximum throughput observed during the previous n views"
         - Aardvark also argues, on paper, that throughput stays "within a constant factor" w/ bad leaders, even lying ones. So for the leader this kind of promise is older than Copilot; its promise is on throughput, ours on each request's time
     - not tried: a proof on running code; real time instead of ticks
+    - objection of our AI critic to the same idea, Jan 2, 2027: nothing shows what slow servers cost in deployment, nor why a proof is the right fix; a model that assumes the progress ticks proves little
+- storage for evidence against malicious peers in open shared documents: an AI's idea, rejected Jan 2027
+    - attack known on paper ([Lavoie](https://arxiv.org/abs/2607.15185), 2026, not read by us); no deployed system found that suffers from it
 - a cluster that runs 2 releases during an upgrade
     - our idea of proving the protocol safe died, Dec 2026: hosts whose steps refine the same abstract step & read each other's messages alike compose (argued, not built). Not settled: showing 2 releases do read messages & stored data alike, where most upgrade failures are ([SOSP 2021](https://yonglezh-purdue.github.io/files/sosp21-upgrade.pdf))
     - ChatGPT's idea of the same for shared documents edited offline died, Dec 2026: [Cambria](https://doi.org/10.1145/3447865.3457963), 2021, translates between versions of a document's format on Automerge (not opened by us)
