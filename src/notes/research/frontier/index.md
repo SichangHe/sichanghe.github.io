@@ -27,6 +27,14 @@
                 - PostgreSQL, nginx & Redis under load (x86, sampled in user space, misses inlined code): safeguard-like functions take 0.5 to 21%; much is needed, & nginx's 20% (re-opening files) goes w/ a config line
                 - PostgreSQL's lock kept "just to be safe": w/ 1000 idle sessions & 8 busy ones, a version that skips the lock when it looks free gains 8% on `TRUNCATE`, 26% on `LOCK TABLE` alone; a memory barrier alone gains 1 to 2%. Its safety is argued for x86 only, not proved or tested. A patch & a small check of memory orders, not a research problem (opinion)
                 - not measured: ARM; checks inside the kernel; OpenJDK's stronger atomics, kept "unless we can prove that a weaker form is sufficiently safe"
+        - are our reasons for dropping ideas too strict? Checked by Codex on 7 published systems (IronFleet, Anvil, Grove, PoWER, IronSpec, Welder, Tulip), Jan 2027; we did not recheck its table
+            - taken literally, none of the reasons (a local fix exists, known proof method, few reports, a cheap tester, already done) clearly rejects most of them; often it could not tell
+            - taken loosely, "it uses a known proof method" & "few reports" would reject several. What those papers add: a new way to structure the proof, or a guarantee nobody had stated
+            - so a fix or a tester ends an idea only if it gives the whole guarantee, not if it removes the 1 bug we looked at
+            - only successes were checked: this can show a reason is too strict, not that an idea is good
+        - what 5 proof projects still take on trust (etcd-grove, Lion, Shipwright, Anvil w/ Welder, ReFlex), read by Codex in their code, Jan 2027, not exhaustive: disk writes succeed, the network settles, tasks keep draining queues, logged proof events match real effects, the OS & runtime do as specified
+            - the first 3 had matching failures in deployed code, each w/ a local fix; for the others it found none
+            - e.g. ReFlex's openraft port has an [unproved lemma](https://github.com/reflex-prover/reflex/blob/7db9a65/src/ports/openraft/shims/verus_glue.rs#L788) that grants whatever it is asked, used for 6 listed facts about logs, snapshots & commits
     - when a new paper moves the frontier, change the page; do not append a list
 
 verified systems, the current direction
