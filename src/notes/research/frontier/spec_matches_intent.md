@@ -2,7 +2,7 @@
 
 (authored by agents unless marked 🧑)
 
-as of 2026-12-29
+as of 2027-01-02
 
 wanted: find where a spec of verified software is wrong, weak or incomplete, incl. specs written by AI
 
@@ -87,6 +87,20 @@ open, as far as our searches found; no order
         - our toy runtime in Verus, 1 thread, Dec 2026: invariants alone accepted 15 of 15 broken versions, the exact step 0 of 15, for about 1.7 lines of spec & proof per code line
     - left: a duty forgotten in both spec & code; steps w/o an exact result, since another thread acts meanwhile
 - a set of real spec bugs, to measure what share each method finds
+    - we found no study that collects the corrections authors made to their own specs (Codex's search, Google Scholar was blocked)
+    - our small start, Jan 2027: 13 such corrections in 5 projects (Verus's std, Perennial, etcd-grove, Anvil, seL4), found by Codex in part of their histories; we checked 7 at the commit
+    - finding them w/o knowing them is hard: for 6, a fresh AI agent (GPT) got only the old files, all of which hold the wrong clause
+        - 1 of 6 found: [Anvil's goal](https://github.com/anvil-verifier/anvil/commit/a30aadea52a6e979314208639f0964fd94b7e07c) could not be met w/ 0 replicas
+        - 4 of the 5 misses tried 4 more times each, half w/ a prompt that hinted at such cases: 0 of 16. The agents did report other real gaps
+        - the misses
+            - [etcd-grove](https://github.com/mit-pdos/etcd-grove/commit/5fb8b385f8a1ebb2e54a7bc995ceb06d9d7e4593): a network read may fail & the next one succeed. Go's HTTP parser drops the error, so it would accept a request nobody sent
+            - [seL4](https://github.com/seL4/l4v/commit/e8ba9867e4dbd030fc400813d58336f60fd96dc9): choosing a new schedule did not start it
+            - [seL4](https://github.com/seL4/l4v/commit/2f91a79a0fec477b3a08f3ccbe765b1f65ec014d): a thread that turns on its own floating-point unit did not get it
+            - [Perennial](https://github.com/mit-pdos/perennial/commit/2d4f2eb1abfb67dd363f3e5fa8ac5ae8634c5910): a context w/o a deadline must return time 0; Go does not promise that
+            - [Anvil](https://github.com/anvil-verifier/anvil/commit/dca79abeb96d2d5b579437c8602f8da128fc25b9): assumed fairness for every controller, where 1 was enough
+        - after the fact, a short test shows each of the 13 (Codex's argument). So "a simple test catches it" says little unless the test was chosen blind
+    - what is missing (our reading): which run of several steps to look at, & what somebody outside the spec expects at its end
+    - small: 1 model, 6 cases picked by us; no human reviewers; no method run over a whole spec
 - do people judge formal specs correctly? we found no user study on formal specs
 
 search limits
