@@ -99,7 +99,10 @@ open, as far as our searches found; no order
             - [Perennial](https://github.com/mit-pdos/perennial/commit/2d4f2eb1abfb67dd363f3e5fa8ac5ae8634c5910): a context w/o a deadline must return time 0; Go does not promise that
             - [Anvil](https://github.com/anvil-verifier/anvil/commit/dca79abeb96d2d5b579437c8602f8da128fc25b9): assumed fairness for every controller, where 1 was enough
         - after the fact, a short test shows each of the 13 (Codex's argument). So "a simple test catches it" says little unless the test was chosen blind
-    - what is missing (our reading): which run of several steps to look at, & what somebody outside the spec expects at its end
+        - running the spec instead of reading it did not help: 8 more tries on 4 of the misses, each turning the spec into a small program that lists all runs of up to 4 steps: 0 of 4 found
+            - in 3 of the 4, a program did list the harmful steps (failed read then a good one; new schedule then next domain; floating-point unit off then on), but no report named them
+            - in the 4th, the program wrote "none" for the time returned, which hid the mistake
+    - what is missing (our reading): what somebody outside the spec expects at the end of a run. Listing the runs is the easy part
     - small: 1 model, 6 cases picked by us; no human reviewers; no method run over a whole spec
 - do people judge formal specs correctly? we found no user study on formal specs
 
