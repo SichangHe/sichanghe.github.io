@@ -81,7 +81,9 @@ open, as far as our searches found
         - fell: "somebody is hurt"; we found no failure in use, & no verified system waiting for it
         - in the way: `Guard::repin` is reported unsound ([1392](https://github.com/crossbeam-rs/crossbeam/issues/1392), open; not reproduced by us)
         - 1 method for all such designs (Crossbeam, liburcu, folly) was dropped (judgment): they share 1 known lemma but differ in fences & counting. A generic method exists only w/o weak memory ([Gotsman et al.](https://software.imdea.org/~gotsman/papers/recycling-esop13.pdf), ESOP 2013)
-        - open: a proof rule for fences that are cheap for readers & costly for the freeing thread (`membarrier`); need & novelty not checked
+        - open: a proof rule for fences that are cheap for readers & costly for the freeing thread (`membarrier`). Dropped as a direction, Jan 2027 (read by Codex, not by us)
+            - not done yet: C++ has [proposed wording](https://wg21.link/p1202r5), & [Lee et al.](https://iris-project.org/pdfs/2025-pldi-hp-revisited.pdf), PLDI 2025, measure such fences but do not say their proof covers them
+            - why dropped: folly & liburcu rely on it, but no memory error in them from it was found, nor a proof that waits for the rule. The 1 real mistake found was [in the kernel's own code](https://lkml.indiana.edu/2611.1/18394.html), where a check of small cases w/ the kernel's memory model applies
 - code that runs between `fork` & `exec` calls only what is safe there, e.g. never allocates
     - real: allocating there "sometimes leads to deadlocks" ([libs-team 701](https://github.com/rust-lang/libs-team/issues/701)); a reviewer caught it in [a proposed change to std](https://github.com/rust-lang/rust/pull/157144#pullrequestreview-4395343070)
     - our idea died, Dec 2026: walking the call graph for forbidden calls is known static analysis; a proof must show what that misses
