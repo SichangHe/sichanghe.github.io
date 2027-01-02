@@ -84,7 +84,12 @@ open, as far as our searches found
     - easy class left: a future kept but no longer polled while its task awaits something else ([Oxide's account](https://rfd.shared.oxide.computer/rfd/0609))
         - our idea of a contract & proof for it was dropped, Dec 2026: 16 of 17 real hangs break 1 simple rule, "no started future left unpolled across an `await`"; most were found by searching for the pattern's own words, which favours the rule. [Rust RFC 4019](https://github.com/rust-lang/rfcs/pull/4019), not accepted, proposes the contract in docs, & an early [lint](https://farnoy.dev/posts/futurelock-linting) flags the pattern; nothing proves it
         - open: such futures kept in struct fields & not polled while a queue is full; we found no checker. The rule misses 4 of the 5 cases in an AI-written [audit of OpenVMM](https://github.com/microsoft/openvmm/issues/4750), of which 1 was reproduced
-        - open: telling harmful from harmless. A crude text scan flags 13 places in Oxide's omicron, at least 8 of which cannot hang. Likely enough (argued, not built): each future declares the locks it may hold, then lock-order reasoning
+        - telling harmful from harmless, e.g. a paused future that holds a lock from one that only awaits a message: our idea of a contract for it died, Jan 2027
+            - the contract: each future declares what it may hold while suspended; its owner polls it, drops it, or waits for nothing that needs those things
+            - it can be stated & on 14 real cases never disagreed w/ what is known, but for 4 of them the true answer is unknown (Codex's reading of OpenVMM & omicron)
+            - what fell: "the simple rule is not enough". RFC 4019's rule, once woken a future is polled promptly or dropped, already covers futures in fields & an owner that returns; we found no real hang that needs more. Its cost: it forbids harmless pauses too
+            - fell too: "it needs a new method": the small model took 2 simple checks in Verus
+            - left is engineering: a checker that follows futures through fields & across functions. The lint's author calls that "tricky"
 - 1 proof from the app's waiting code down to the scheduler: Jackdaw & Lion each assume the other's half
     - tried by us, Dec 2026, 2 tasks & 1 queue on Lion: its theorem applies to the task that waits, but assumes the reply arrives; that the other task's reply wakes it cannot be stated, as the model has no queue between tasks
         - missing (opinion): a queue model & a contract per wake-up, then known methods; plumbing, not a new method

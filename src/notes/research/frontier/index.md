@@ -35,6 +35,7 @@
         - what 5 proof projects still take on trust (etcd-grove, Lion, Shipwright, Anvil w/ Welder, ReFlex), read by Codex in their code, Jan 2027, not exhaustive: disk writes succeed, the network settles, tasks keep draining queues, logged proof events match real effects, the OS & runtime do as specified
             - the first 3 had matching failures in deployed code, each w/ a local fix; for the others it found none
             - e.g. ReFlex's openraft port has an [unproved lemma](https://github.com/reflex-prover/reflex/blob/7db9a65/src/ports/openraft/shims/verus_glue.rs#L788) that grants whatever it is asked, called 19 times; 6 of these are Raft's own facts about logs, snapshots & commits, [listed openly](https://github.com/reflex-prover/reflex/blob/7db9a65/docs/ghost-log/openraft/verification-summary.md#L142) & argued on paper
+        - 2 more ideas died in 10 min each, Jan 2027 ([old data in a new release](verified_distributed_systems.md), [futures left unpolled](async_runtime_liveness.md)): in both, a stricter & simpler rule gives the whole guarantee, & no real failure needs the finer one. So before refining a contract, look for a failure or a cost that the strict one cannot avoid
     - when a new paper moves the frontier, change the page; do not append a list
 
 verified systems, the current direction
