@@ -36,6 +36,8 @@
             - the first 3 had matching failures in deployed code, each w/ a local fix; for the others it found none
             - e.g. ReFlex's openraft port has an [unproved lemma](https://github.com/reflex-prover/reflex/blob/7db9a65/src/ports/openraft/shims/verus_glue.rs#L788) that grants whatever it is asked, called 19 times; 6 of these are Raft's own facts about logs, snapshots & commits, [listed openly](https://github.com/reflex-prover/reflex/blob/7db9a65/docs/ghost-log/openraft/verification-summary.md#L142) & argued on paper
         - 2 more ideas died in 10 min each, Jan 2027 ([old data in a new release](verified_distributed_systems.md), [futures left unpolled](async_runtime_liveness.md)): in both, a stricter & simpler rule gives the whole guarantee, & no real failure needs the finer one. So before refining a contract, look for a failure or a cost that the strict one cannot avoid
+        - a promising trial died on fresh cases, Jan 2027 ([finding spec mistakes](spec_matches_intent.md)): 2 of 4 found, then 2 of 6, fewer than plain reading. The first trial used cases we knew; plain reading did better on the fresh ones
+            - so before believing a method: cases its author has not seen, the simplest alternative run beside it, & a pass rule written first that covers every outcome
     - when a new paper moves the frontier, change the page; do not append a list
 
 verified systems, the current direction

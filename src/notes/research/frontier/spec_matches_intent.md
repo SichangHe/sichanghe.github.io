@@ -102,11 +102,15 @@ open, as far as our searches found; no order
         - running the spec instead of reading it did not help: 8 more tries on 4 of the misses, each turning the spec into a small program that lists all runs of up to 4 steps: 0 of 4 found
             - in 3 of the 4, a program did list the harmful steps (failed read then a good one; new schedule then next domain; floating-point unit off then on), but no report named them
             - in the 4th, the program wrote "none" for the time returned, which hid the mistake
-        - better, but not settled: 1 agent writes what users expect w/o seeing the spec, another holds the spec against that list. Same 4 misses, 2 tries each: 2 of 4 found, each in 1 try (Perennial's time 0, seL4's schedule)
-            - the other 2: no list said what turning the floating-point unit back on should do; for the network read, Go's interface itself allows what hurts the HTTP parser, so only the client's code shows the harm
-            - weak evidence: we knew the mistakes when we described the operations to the agents. To be repeated on corrections not yet used
-    - what is missing (our reading): what somebody outside the spec expects at the end of a run. Listing the runs is the easy part
-    - small: 1 model, 6 cases picked by us; no human reviewers; no method run over a whole spec
+        - 1 agent writes what users expect w/o seeing the spec, another holds the spec against that list: 2 of the same 4 misses found, but the repeat below killed it
+    - repeat on 6 corrections not used before, 2 tries each, pass rule written down first, Jan 2027: plain reading found 3, the method w/ expectations 2. Dropped
+        - both found: [an empty family counts as a partition of any set](https://github.com/asterinas/vostd/pull/862); [an allocator axiom that proves false](https://github.com/asterinas/vostd/issues/957)
+        - only plain reading: [CompCert's ARM `cmn`](https://github.com/AbsInt/CompCert/issues/605) sets the carry flag wrongly for 0
+        - neither: [Cedar](https://github.com/cedar-policy/cedar-spec/pull/648), a caller that skips 1 setup step; Asterinas: [weak memory order](https://github.com/asterinas/vostd/issues/988) & [mappings beyond the known memory](https://github.com/asterinas/vostd/issues/975)
+        - why it failed: the list says the usual thing ("sets comparison flags"), so the wrong clause agrees w/ it. It also draws attention away: of the first side findings, 20 were real w/ plain reading, 6 w/ the list (scored by GPT)
+        - lesson: the first result looked good as we knew the mistakes when we wrote the prompts
+    - what is left to explain (our reading): reading finds clauses wrong by themselves; it misses those wrong only for a certain caller, machine or setup
+    - small: 1 model, 12 cases, 4 of the last 6 from 1 project; no human reviewers; no method run over a whole spec
     - real clients as the missing expectation: let a mock do anything the spec allows & run unchanged client code on it. An AI's idea, Jan 2027, not tried
         - rejected by our AI critic: no cost to users shown, no search for earlier work; "using an existing client test as an oracle conflates missing specification guarantees with buggy or over-constrained client assumptions"
         - would have to beat a pairing of [Clouseau](https://www.cs.purdue.edu/homes/bendy/papers/clouseau/clouseau.pdf), PLDI 2026, which makes test generators from specs, w/ a spec checker
