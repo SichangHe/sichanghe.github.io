@@ -139,6 +139,13 @@ open, as far as our searches found
 - a cluster that runs 2 releases during an upgrade
     - our idea of proving the protocol safe died, Dec 2026: hosts whose steps refine the same abstract step & read each other's messages alike compose (argued, not built). Not settled: showing 2 releases do read messages & stored data alike, where most upgrade failures are ([SOSP 2021](https://yonglezh-purdue.github.io/files/sosp21-upgrade.pdf))
     - ChatGPT's idea of the same for shared documents edited offline died, Dec 2026: [Cambria](https://doi.org/10.1145/3447865.3457963), 2021, translates between versions of a document's format on Automerge (not opened by us)
+    - our idea of a contract that a new release keeps the old one's data & messages, also on rollback, died, Jan 2027
+        - the hole is real: in PoWER's small verified log we swapped the meaning of 2 stored constants; all proofs still pass (84 verified), though the new release can read an old log as empty. Proved about the recovery functions, if both stored headers are valid; no old/new pair of programs was run
+        - what fell: "it needs a new method". Keep the old release's read function in the proof & prove the new one equal to it on every byte string, also those the old release should never write: 2 s of Verus for the small log. Keep writing the old format until nobody may roll back any more
+        - translating state & calls between releases was specified in [Upstart](https://csis.pace.edu/~marchese/CS865/Papers/upgrade_software.pdf), w/o a proof of crashes; [Hayden et al.](https://natefoster.org/papers/dsu-correct-vstte12.pdf), 2012, check updates of 1 running program against what clients should see (both read by Codex, not by us)
+        - no contract between 2 releases found in CapybaraKV, etcd-grove, Grove, IronFleet, VeriBetrKV, Anvil (Codex's reading, not exhaustive). CapybaraKV refuses a journal whose version is not 1
+        - real: etcd 3.5 kept its member list in 2 places that could differ; 3.6 switched to the other one: [1](https://etcd.io/blog/2025/upgrade_from_3.5_to_3.6_issue/), [2](https://etcd.io/blog/2025/upgrade_from_3.5_to_3.6_issue_followup/), [3](https://etcd.io/blog/2025/zombie_members_upgrade/). Equality on every stored state would have shown the difference (argued, not tried)
+        - not covered: old data that breaks an invariant the new proof needs, a crash during conversion, rollback after new-format writes
     - open: an upgrade that changes the abstract protocol itself
 - a restart in the middle of setting up a group
     - ChatGPT's idea died, Dec 2026: Apache Ratis lost a group that way, but [the fix](https://github.com/apache/ratis/pull/1564) was merged in Aug 2026
