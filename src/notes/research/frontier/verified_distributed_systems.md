@@ -166,6 +166,11 @@ open, as far as our searches found
         - Aardvark also argues, on paper, that throughput stays "within a constant factor" w/ bad leaders, even lying ones. So for the leader this kind of promise is older than Copilot; its promise is on throughput, ours on each request's time
     - not tried: a proof on running code; real time instead of ticks
     - objection of our AI critic to the same idea, Jan 2, 2027: nothing shows what slow servers cost in deployment, nor why a proof is the right fix; a model that assumes the progress ticks proves little
+        - the cost is real: [CockroachDB](https://github.com/cockroachdb/cockroach/issues/129579), Aug 2024, 1 half-broken disk: "caused transient unavailability for ~20 hour until the disk problem was finally detected by the disk stall detector. This impacted all the customers on the cluster during that window"
+        - [TiKV](https://github.com/tikv/tikv/issues/18916), Sep 2025: 1 server's disk hangs, a customer saw a "failure lasting too long (>= 10min)", as a bug "prevents timely leader elections"
+        - but a proof of the replication code alone would clearly have prevented none of the 4 outages read (GPT's judgment; we checked the 2 above at the source). The causes lie beside it: the disk of the server that answers requests, moving its role, clients' routing, overload
+        - so the promise must cover a request's whole path. Masking such a disk in CockroachDB takes "hedged proposal evaluation", which a maker called "too complex a project for the benefit" ([comment](https://github.com/cockroachdb/cockroach/issues/129579#issuecomment-2312640699)); they chose to give the role away sooner
+        - no study found that counts how often 1 slow server harms users
 - storage for evidence against malicious peers in open shared documents: an AI's idea, rejected Jan 2027
     - attack known on paper ([Lavoie](https://arxiv.org/abs/2607.15185), 2026, not read by us); no deployed system found that suffers from it
 - a cluster that runs 2 releases during an upgrade
