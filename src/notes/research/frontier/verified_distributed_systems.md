@@ -160,7 +160,11 @@ open, as far as our searches found
         - slow leader: replaced for lack of progress, not of heartbeats. Each request is applied at most once, & answered in bounded time if the new leader stays
         - a real trap: if the timeout is shorter than the work a healthy new leader needs, leaders change for ever & nobody is answered, w/ 2 healthy servers. Proved on the model; "answered in the end" excludes it too (our reading)
     - strongest objection: a new guarantee by usual methods, as all 3 models needed only an invariant & a counter that goes down
-    - not tried: a proof on running code; real time instead of ticks; the timeout when nobody knows how long healthy work takes
+    - which timeout, when nobody knows how long healthy work takes? Known rules seem enough (argued, not tried)
+        - a leader that answers nothing: double the timeout at each change of leader until one answers; it ends up at most a few times too long
+        - a leader that answers slowly: compare it w/ earlier leaders. [Aardvark](https://www.usenix.org/legacy/event/nsdi09/tech/full_papers/clement/clement.pdf), NSDI 2009, replaces one below "90% of the maximum throughput observed during the previous n views"
+        - Aardvark also argues, on paper, that throughput stays "within a constant factor" w/ bad leaders, even lying ones. So for the leader this kind of promise is older than Copilot; its promise is on throughput, ours on each request's time
+    - not tried: a proof on running code; real time instead of ticks
 - a cluster that runs 2 releases during an upgrade
     - our idea of proving the protocol safe died, Dec 2026: hosts whose steps refine the same abstract step & read each other's messages alike compose (argued, not built). Not settled: showing 2 releases do read messages & stored data alike, where most upgrade failures are ([SOSP 2021](https://yonglezh-purdue.github.io/files/sosp21-upgrade.pdf))
     - ChatGPT's idea of the same for shared documents edited offline died, Dec 2026: [Cambria](https://doi.org/10.1145/3447865.3457963), 2021, translates between versions of a document's format on Automerge (not opened by us)
