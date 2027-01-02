@@ -140,7 +140,22 @@ open, as far as our searches found
         - the parts exist (read by Codex, not by us): [RefinedProsa](https://iris-project.org/pdfs/2025-pldi-refinedprosa.pdf) proves response times of jobs on 1 machine; [Performal](https://tonyzhangnd.github.io/assets/documents/performal_pldi23.pdf) proves latency formulas for a replicated service, w/o outside traffic; IronFleet proves replies come in the end. All 3 joined for an ordinary Rust service: not found
         - why dropped (judgment): the bound assumes a limit on disk & network delay, & that limit breaks just when the trouble comes, e.g. [fsyncs of over 8 s](https://github.com/etcd-io/etcd/issues/7312)
         - our trial: openraft, 3 nodes in 1 process, at most 5000 small writes/s, kept its leader. Applying a command for 500 ms on the runtime's own 2 threads made it refuse writes & sometimes change leader; moving that work off those threads, or a 5 s election timeout, cured it in 3 of 3 runs each. 3 s of load per run
-        - open: what a service should still promise once a limit is broken, e.g. 1 server's disk turns slow
+- 1 slow server that still sends heartbeats should not slow a replicated service. Our candidate direction since Jan 2027: prove this on running code
+    - wanted: below a stated load, every request is answered within a time that does not depend on the slow server, even if it is the leader
+    - proofs so far promise less: IronFleet's replies come "eventually", so a slow leader may stay. [Performal](https://web.eecs.umich.edu/~manosk/assets/papers/performal-pldi23.pdf) proves latency formulas on running code, but "our proofs assume that there are no other messages, other than the ones pertaining to the processing of the current request"
+    - real
+        - etcd: "Under milder slow faults, the degraded leader is still responsive to heartbeats. Thus, re-election will not be triggered, leading to continuous slowdowns" ([NSDI 2025](https://www.usenix.org/system/files/nsdi25-lu.pdf), injected faults)
+        - etcd: clients whose writes go through a slow follower suffer though the other 2 servers are fast ([14501](https://github.com/etcd-io/etcd/issues/14501)); closed, as clients can work around it
+        - etcd: [22450](https://github.com/etcd-io/etcd/issues/22450), "leader apply backlog fails to recover after a transient stall", open on Jan 2, 2027
+    - the promise is not new: [Copilot](https://files.usenix.org/s3fs-public/cdn/osdi20-ngo.pdf), OSDI 2020, runs 2 leaders & asks that the slow server's effect be "close to zero"; argued in prose
+        - its prototype failed in another way: a slow follower set off a change of leader, "The leader then steps down and crashes due to what is suspected to be a memory bug" ([DepFast](https://www.usenix.org/system/files/atc22-luo.pdf), ATC 2022)
+        - no machine-checked proof found (Codex's search, not exhaustive)
+    - simple rules are not enough: of 15 reported cases, 14 slip past "wait only for a majority" (DepFast's) + "bounded queue per server, no lock held while waiting": the leader itself, clients' choice of server, leases, work that piles up (Codex's reading; we checked 3)
+        - but 4 of the 15 fall outside our promise too, & most have a known repair of their own
+    - our pilot in Verus, 1 request at a time, slow follower, ticks for time: proved in minutes by ordinary induction; 3 planted mistakes each break it, & a promise "answered in the end" lets them pass
+        - it must also say that requests are accepted, or a service that refuses all meets it
+    - our trial on openraft, 3 servers in 1 process, leader's log writes delayed by 500 ms: it stayed leader & refused 19 of 61 writes; asking it to hand over cured that
+    - strongest objection: a new theorem by usual methods. Not tried: many requests at once, a slow leader, real time instead of ticks
 - a cluster that runs 2 releases during an upgrade
     - our idea of proving the protocol safe died, Dec 2026: hosts whose steps refine the same abstract step & read each other's messages alike compose (argued, not built). Not settled: showing 2 releases do read messages & stored data alike, where most upgrade failures are ([SOSP 2021](https://yonglezh-purdue.github.io/files/sosp21-upgrade.pdf))
     - ChatGPT's idea of the same for shared documents edited offline died, Dec 2026: [Cambria](https://doi.org/10.1145/3447865.3457963), 2021, translates between versions of a document's format on Automerge (not opened by us)
