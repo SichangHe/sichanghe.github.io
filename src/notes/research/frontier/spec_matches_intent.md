@@ -111,9 +111,11 @@ open, as far as our searches found; no order
         - lesson: the first result looked good as we knew the mistakes when we wrote the prompts
     - what is left to explain (our reading): reading finds clauses wrong by themselves; it misses those wrong only for a certain caller, machine or setup
     - small: 1 model, 12 cases, 4 of the last 6 from 1 project; no human reviewers; no method run over a whole spec
-    - real clients as the missing expectation: let a mock do anything the spec allows & run unchanged client code on it. An AI's idea, Jan 2027, not tried
-        - rejected by our AI critic: no cost to users shown, no search for earlier work; "using an existing client test as an oracle conflates missing specification guarantees with buggy or over-constrained client assumptions"
-        - would have to beat a pairing of [Clouseau](https://www.cs.purdue.edu/homes/bendy/papers/clouseau/clouseau.pdf), PLDI 2026, which makes test generators from specs, w/ a spec checker
+    - real clients as the missing expectation: let a mock do anything the spec allows & run unchanged client code on it. An AI's idea, dropped Jan 2027
+        - checked on paper by GPT for 9 of the corrections, nothing run: client code or a test that existed at the time would have shown 4, below the 5 we had set (Anvil w/ 0 replicas, the HTTP parser, Cedar's command line, Asterinas's own kernel test)
+        - the other 5: no client yet did the harmful thing, e.g. no thread turned its own floating-point unit back on
+        - so it adds to reading, as 3 of the 4 were missed by blind readers, but is no answer alone. We found no published work that does exactly this; nearest: [DREAM](https://arxiv.org/html/2612.06221) runs DNS clients against what the RFCs allow, to judge the clients
+    - we stop here, Jan 2027: 4 ways tried, none finds most of them
 - do people judge formal specs correctly? we found no user study on formal specs
 
 search limits
